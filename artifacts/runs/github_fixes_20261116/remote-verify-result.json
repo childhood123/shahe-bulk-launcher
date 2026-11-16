@@ -1,0 +1,14 @@
+{
+  "exitCode": 0,
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "remote": "971d2280fde81b331faf551a06239d12dbb656db",
+  "previousCommit": "ca67d7fe61bc832a5451b336e59059bf47fb5f8d",
+  "remoteBranch": "沙河批量打开器",
+  "sourceFiles": 144,
+  "originalFilesPreserved": 447,
+  "originalHead": "4e8752630de9f4543a888f8bd71711d811eda085",
+  "deliveryWorktreeClean": true,
+  "originalIndexEmpty": true
+}

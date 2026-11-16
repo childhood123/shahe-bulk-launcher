@@ -1,0 +1,33 @@
+[delivery/github-fixes-20261116 971d228] fix: keep pending launch batches synchronized with active targets
+ 35 files changed, 8332 insertions(+), 30 deletions(-)
+ create mode 100644 artifacts/runs/active_launch_targets_20261116/code-review.md
+ create mode 100644 artifacts/runs/active_launch_targets_20261116/green/command.json
+ create mode 100644 artifacts/runs/active_launch_targets_20261116/green/result.json
+ create mode 100644 artifacts/runs/active_launch_targets_20261116/green/test.log
+ create mode 100644 artifacts/runs/active_launch_targets_20261116/green/tests.trx
+ create mode 100644 artifacts/runs/active_launch_targets_20261116/probes/python-active-targets.py
+ create mode 100644 artifacts/runs/active_launch_targets_20261116/python-active-targets-result.json
+ create mode 100644 artifacts/runs/active_launch_targets_20261116/python-active-targets.log
+ create mode 100644 artifacts/runs/active_launch_targets_20261116/red-details/command.json
+ create mode 100644 artifacts/runs/active_launch_targets_20261116/red-details/result.json
+ create mode 100644 artifacts/runs/active_launch_targets_20261116/red-details/test.log
+ create mode 100644 artifacts/runs/active_launch_targets_20261116/red-details/tests.trx
+ create mode 100644 artifacts/runs/github_fixes_20261116/compile-result.json
+ create mode 100644 artifacts/runs/github_fixes_20261116/compile.log
+ create mode 100644 artifacts/runs/github_fixes_20261116/final-full/command.json
+ create mode 100644 artifacts/runs/github_fixes_20261116/final-full/result.json
+ create mode 100644 artifacts/runs/github_fixes_20261116/final-full/test.log
+ create mode 100644 artifacts/runs/github_fixes_20261116/final-full/tests.trx
+ create mode 100644 artifacts/runs/github_fixes_20261116/final-release-result.json
+ create mode 100644 artifacts/runs/github_fixes_20261116/final-release.log
+ create mode 100644 artifacts/runs/github_fixes_20261116/final-source-check-result.json
+ create mode 100644 artifacts/runs/github_fixes_20261116/previous-actual-staged.txt
+ create mode 100644 artifacts/runs/github_fixes_20261116/previous-commit.log
+ create mode 100644 artifacts/runs/github_fixes_20261116/previous-staged-check.log
+ create mode 100644 artifacts/runs/github_fixes_20261116/previous-staged-files.txt
+ create mode 100644 artifacts/runs/github_fixes_20261116/python-full-result.json
+ create mode 100644 artifacts/runs/github_fixes_20261116/python-full.log
+ create mode 100644 artifacts/runs/github_fixes_20261116/python-reference-result.json
+ create mode 100644 artifacts/runs/github_fixes_20261116/python-reference.log
+ create mode 100644 csharp/ShaheLauncher.Tests/ActiveLaunchTargetUpdatesContractTests.cs
+ create mode 100644 docs/superpowers/plans/2026-11-16-active-launch-targets.md
