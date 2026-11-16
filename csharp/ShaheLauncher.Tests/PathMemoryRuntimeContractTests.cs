@@ -92,6 +92,67 @@ namespace ShaheLauncher.Tests
         }
 
         [TestMethod]
+        public void PathMemoryMenuRebuildTracksEmptyHistoryAndDisplayChanges()
+        {
+            RunInSta(() =>
+            {
+                string root = CreateTemporaryDirectory();
+                object form = null;
+                try
+                {
+                    Type formType = RequireMainFormType();
+                    form = CreateForm(formType, root);
+                    SetHistory(formType, form, new object[0]);
+                    ReflectionTestHelpers.InvokeInstance(form, "InitializeUi");
+                    SetProperty(formType, form, "ConfirmMessageCallback",
+                        new Func<string, string, MessageBoxButtons, MessageBoxIcon, DialogResult>(
+                            (text, title, buttons, icon) => DialogResult.Yes));
+                    AssertPathMemoryMenuState(form, false, "隐藏路径");
+
+                    string appPath = CreateExecutable(root, "A.exe");
+                    SetHistory(formType, form, new[] { CreateHistoryItem(appPath, "应用A") });
+                    InvokePrivate(form, "UpdateAppPathList");
+                    AssertPathMemoryMenuState(form, true, "隐藏路径");
+
+                    InvokePrivate(form, "ExecuteApplicationAction", "memory_toggle_path_display");
+                    AssertPathMemoryMenuState(form, true, "显示路径");
+                    ListView appList = GetProperty<ListView>(formType, form, "AppPathList");
+                    Assert.AreEqual("应用A", appList.Items[0].Text);
+                    Assert.AreEqual(appPath, appList.Items[0].Tag);
+
+                    InvokePrivate(form, "ExecuteApplicationAction", "memory_toggle_path_display");
+                    AssertPathMemoryMenuState(form, true, "隐藏路径");
+                    InvokePrivate(form, "ExecuteApplicationAction", "memory_clear_all");
+                    AssertPathMemoryMenuState(form, false, "隐藏路径");
+                    Assert.AreEqual(0, appList.Items.Count);
+                }
+                finally
+                {
+                    Destroy(form);
+                    DeleteDirectory(root);
+                }
+            });
+        }
+
+        private static void AssertPathMemoryMenuState(object form, bool hasRememberedPath, string toggleText)
+        {
+            using (var menu = (ContextMenu)InvokePrivate(form, "BuildAppPathContextMenu"))
+            {
+                var items = menu.MenuItems.Cast<MenuItem>().Where(item => item.Text != "-")
+                    .ToDictionary(VisibleText);
+                Assert.IsTrue(items["选择应用"].Enabled);
+                Assert.IsTrue(items["粘贴 .exe 或文件路径"].Enabled);
+                Assert.IsTrue(items["调整记忆数"].Enabled);
+                Assert.IsTrue(items[toggleText].Enabled);
+                Assert.IsFalse(items.ContainsKey(toggleText == "隐藏路径" ? "显示路径" : "隐藏路径"));
+                foreach (string text in new[] { "路径记忆备注", "删除当前记忆", "复制完整路径", "清空所有路径记忆" })
+                {
+                    Assert.AreEqual(hasRememberedPath, items[text].Enabled, text);
+                }
+            }
+        }
+
+        [TestMethod]
         public void AppPathHistoryViewUsesDisplayTextTagsAndRestoresSelectionChecksWithoutScanning()
         {
             RunInSta(() =>
@@ -288,7 +349,7 @@ namespace ShaheLauncher.Tests
 
         private static object CreateHistoryItem(string path, string note)
         {
-            Type itemType = Assembly.Load("ShaheLauncher.Core").GetType(
+            Type itemType = Assembly.Load("Core").GetType(
                 "ShaheLauncher.Core.AppPaths.AppHistoryItem", true);
             object item = Activator.CreateInstance(itemType);
             SetProperty(itemType, item, "Path", path);
@@ -307,7 +368,7 @@ namespace ShaheLauncher.Tests
 
         private static object CreateForm(Type formType, string root)
         {
-            Type runtimeType = Assembly.Load("ShaheLauncher.Core")
+            Type runtimeType = Assembly.Load("Core")
                 .GetType("ShaheLauncher.Core.Runtime.LauncherRuntime", true);
             string executable = Path.Combine(root, "沙河批量打开器.exe");
             object runtime = Activator.CreateInstance(

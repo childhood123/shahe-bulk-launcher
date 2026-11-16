@@ -407,7 +407,7 @@ namespace ShaheLauncher.Tests
 
         private static Type RequireRunnerType()
         {
-            Type type = Assembly.Load("ShaheLauncher.Core").GetType(RunnerTypeName, false);
+            Type type = Assembly.Load("Core").GetType(RunnerTypeName, false);
             Assert.IsNotNull(type, RunnerTypeName + " must exist");
             return type;
         }

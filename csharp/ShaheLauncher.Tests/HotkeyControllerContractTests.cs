@@ -216,7 +216,7 @@ namespace ShaheLauncher.Tests
         private static Type RequireType(string name)
         {
             Type type = Assembly.Load("沙河批量打开器").GetType(name, false)
-                ?? Assembly.Load("ShaheLauncher.Core").GetType(name, false);
+                ?? Assembly.Load("Core").GetType(name, false);
             Assert.IsNotNull(type, name + " must exist");
             return type;
         }

@@ -16,12 +16,18 @@ namespace ShaheLauncher.Tests
         private static readonly object EnvironmentLock = new object();
 
         [TestMethod]
+        public void UsesCoreAssemblyNameWithoutProjectPrefix()
+        {
+            Assert.AreEqual("Core", typeof(ShaheLauncher.Core.Constants.LauncherConstants).Assembly.GetName().Name);
+        }
+
+        [TestMethod]
         public void ExposesExactScalarConstantsAndChoices()
         {
             Type type = RequireConstantsType();
 
             Assert.AreEqual(@"C:\Sandbox\Administrator", GetField(type, "OldDefaultSandboxRoot"));
-            Assert.AreEqual("4.0.51", GetField(type, "AppVersion"));
+            Assert.AreEqual("4.0.53", GetField(type, "AppVersion"));
             Assert.AreEqual("https://raw.gitcode.com/childhood123/shahe-bulk-launcher-releases/raw/main/update.json", GetField(type, "UpdateManifestUrl"));
             Assert.AreEqual("off", GetField(type, "LogOutputOff"));
             Assert.AreEqual("detailed", GetField(type, "LogOutputDetailed"));
@@ -157,7 +163,7 @@ namespace ShaheLauncher.Tests
 
         private static Type RequireConstantsType()
         {
-            Type type = Assembly.Load("ShaheLauncher.Core").GetType(ConstantsTypeName, false);
+            Type type = Assembly.Load("Core").GetType(ConstantsTypeName, false);
             Assert.IsNotNull(type, ConstantsTypeName + " must exist");
             return type;
         }

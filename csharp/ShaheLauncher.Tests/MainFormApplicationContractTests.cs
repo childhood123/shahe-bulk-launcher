@@ -490,7 +490,9 @@ namespace ShaheLauncher.Tests
             int run = programSource.IndexOf("Application.Run", StringComparison.Ordinal);
             int release = programSource.LastIndexOf(".Release()", StringComparison.Ordinal);
 
-            Assert.IsTrue(cleanup >= 0 && cleanup < guard, "legacy cleanup must run before the guard");
+            Assert.IsTrue(check < cleanup && cleanup < visualStyles, "cleanup must be scheduled only after acquiring the single-instance guard");
+            int background = programSource.IndexOf("Task.Run", check, StringComparison.Ordinal);
+            Assert.IsTrue(check < background && background < cleanup, "cleanup retries must not block the startup thread");
             Assert.IsTrue(guard < check && check < visualStyles, "single-instance rejection must happen before WinForms initialization");
             Assert.IsTrue(visualStyles < initialize && initialize < run, "the form must initialize before Application.Run");
             Assert.IsTrue(run < release, "the guard must be released after the message loop");
@@ -1751,7 +1753,7 @@ namespace ShaheLauncher.Tests
 
         private static object CreateForm(Type formType, string root)
         {
-            Type runtimeType = Assembly.Load("ShaheLauncher.Core")
+            Type runtimeType = Assembly.Load("Core")
                 .GetType("ShaheLauncher.Core.Runtime.LauncherRuntime", true);
             string executable = Path.Combine(root, "沙河批量打开器.exe");
             object runtime = Activator.CreateInstance(

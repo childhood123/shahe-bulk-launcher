@@ -146,6 +146,48 @@ namespace ShaheLauncher.Tests
             });
         }
 
+        [DataTestMethod]
+        [DataRow(false, false)]
+        [DataRow(false, true)]
+        [DataRow(true, false)]
+        [DataRow(true, true)]
+        public void MixedGroupSelectionKeepsManagementAndScheduledTargetsToIndividualUsers(bool launch, bool userChecked)
+        {
+            MigrationRuntimeTestHelpers.WithForm((root, form) =>
+            {
+                Prepare(root, form);
+                AddGroup(form, "常用", "用户A", "用户B");
+                var list = form.SandboxList;
+                list.SetRangeAutoCheckEnabled(false);
+                list.ReplaceItemTexts(new[] { "[分组] 常用", "用户C", "用户D" }, new[] { 0 });
+                list.CheckItem(0, true);
+                list.CheckItem(1, userChecked);
+                Select(list, userChecked ? 2 : 1);
+                var targets = (IList<string>)MigrationRuntimeTestHelpers.Invoke(form, "GetBatchTargetSandboxes");
+                CollectionAssert.AreEqual(new[] { "用户C" }, targets.ToArray(),
+                    "管理动作只用勾选的普通用户；没有勾选普通用户时回退到焦点用户，不展开组成员。");
+
+                Action elapsed = null;
+                var dispatched = new List<string>();
+                form.ShowScheduleDelayCallback = (title, prompt, defaultValue) => 30;
+                form.LaunchCallbacks.ScheduleDelayed = (delay, action) => { elapsed = action; return null; };
+                form.LaunchCallbacks.LaunchSelectedSandboxes = (names, apps) => dispatched.AddRange(names);
+                form.LaunchCallbacks.CloseSandboxProcesses = name => { dispatched.Add(name); return "all_closed"; };
+                form.LaunchCallbacks.DeleteActiveLaunchReferencesByDisplay = names => { };
+                form.LaunchCallbacks.RefreshProcessUi = full => { };
+                MigrationRuntimeTestHelpers.Invoke(form, launch ? "ScheduleLaunch" : "ScheduleClose");
+
+                Assert.AreEqual(1, form.LaunchState.Jobs.Count);
+                CollectionAssert.AreEqual(new[] { "用户C" }, form.LaunchState.Jobs.Values.Single().SandboxTargets.ToArray());
+                Assert.AreEqual(0, dispatched.Count, "设置定时任务不能立即执行。");
+                Assert.IsNotNull(elapsed);
+                elapsed();
+                CollectionAssert.AreEqual(new[] { "用户C" }, dispatched.ToArray(),
+                    "定时到期也只能对选定普通用户执行，不能包含组名、组成员或未勾选的焦点用户。");
+                Assert.AreEqual(0, form.LaunchState.Jobs.Count);
+            });
+        }
+
         private static void Prepare(string root, MainForm form)
         {
             form.InitializeUi();

@@ -147,23 +147,23 @@
         "resolved": "5.0.0",
         "contentHash": "ZD9TMpsmYJLrxbbmdvhwt9YEgG5WntEnZ/d1eH8JBX9LBp+Ju8BSBhUGbZMNVHHomWo2KVImJhTDl2hIgw/6MA=="
       },
-      "shahelauncher.auditrunner": {
-        "type": "Project",
-        "dependencies": {
-          "ShaheLauncher.Core": "[1.0.0, )"
-        }
-      },
-      "shahelauncher.core": {
+      "Core": {
         "type": "Project",
         "dependencies": {
           "Newtonsoft.Json": "[13.0.1, )",
           "Portable.BouncyCastle": "[1.9.0, )"
         }
       },
+      "shahelauncher.auditrunner": {
+        "type": "Project",
+        "dependencies": {
+          "Core": "[1.0.0, )"
+        }
+      },
       "沙河批量打开器": {
         "type": "Project",
         "dependencies": {
-          "ShaheLauncher.Core": "[1.0.0, )"
+          "Core": "[1.0.0, )"
         }
       }
     }

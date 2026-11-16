@@ -187,7 +187,7 @@ namespace ShaheLauncher.Tests
 
         private static Type RequireRuntimeType()
         {
-            Type type = Assembly.Load("ShaheLauncher.Core").GetType(RuntimeTypeName, false);
+            Type type = Assembly.Load("Core").GetType(RuntimeTypeName, false);
             Assert.IsNotNull(type, RuntimeTypeName + " must exist");
             return type;
         }

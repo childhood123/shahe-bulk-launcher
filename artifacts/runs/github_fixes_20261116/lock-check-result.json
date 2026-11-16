@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "changed": [
+    "csharp/ShaheLauncher.App/packages.lock.json",
+    "csharp/ShaheLauncher.AuditRunner/packages.lock.json",
+    "csharp/ShaheLauncher.Tests/packages.lock.json"
+  ],
+  "externalPackagesUnchanged": true
+}

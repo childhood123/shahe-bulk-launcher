@@ -553,27 +553,33 @@ namespace ShaheLauncher.Core.Speech
                             return;
                         }
 
-                        // Loading the native interface can be slow. Settings or a newer volume
-                        // result may have invalidated this request in the meantime.
+                        // Native calls may be slow; keep the state lock available to enqueue or disable hints.
                         lock (_assistDedupLock)
                         {
                             if (IsWindowClosing() || DestroyStarted
                                 || hintGeneration != _assistHintGeneration
                                 || (volumeResult && volumeGeneration != _assistVolumeGeneration)
                                 || !CommonUtilities.ParseBoolSetting(GetValue(SpeechAssistHints, "enabled", false), false)) return;
-                            SpeechAssistBackend runtime = _assistSpeechRuntime;
-                            if (runtime == null) return;
-                            try
-                            {
-                                if (interrupt)
-                                {
-                                    try { runtime.Silence?.Invoke(); }
-                                    catch { }
-                                }
-                                runtime.Output?.Invoke(content, interrupt);
-                            }
-                            catch { }
                         }
+                        SpeechAssistBackend runtime = _assistSpeechRuntime;
+                        if (runtime == null) return;
+                        try
+                        {
+                            if (interrupt)
+                            {
+                                try { runtime.Silence?.Invoke(); }
+                                catch { }
+                            }
+                            lock (_assistDedupLock)
+                            {
+                                if (IsWindowClosing() || DestroyStarted
+                                    || hintGeneration != _assistHintGeneration
+                                    || (volumeResult && volumeGeneration != _assistVolumeGeneration)
+                                    || !CommonUtilities.ParseBoolSetting(GetValue(SpeechAssistHints, "enabled", false), false)) return;
+                            }
+                            runtime.Output?.Invoke(content, interrupt);
+                        }
+                        catch { }
                     }
                 }, CancellationToken.None, TaskContinuationOptions.None, TaskScheduler.Default);
             }

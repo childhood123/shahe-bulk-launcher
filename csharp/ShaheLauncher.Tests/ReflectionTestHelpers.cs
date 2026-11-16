@@ -9,7 +9,7 @@ namespace ShaheLauncher.Tests
     {
         public static Type RequireType(string typeName)
         {
-            Type type = Assembly.Load("ShaheLauncher.Core").GetType(typeName, false);
+            Type type = Assembly.Load("Core").GetType(typeName, false);
             Assert.IsNotNull(type, typeName + " must exist");
             return type;
         }

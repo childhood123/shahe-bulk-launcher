@@ -16,6 +16,64 @@ namespace ShaheLauncher.Tests
     [TestCategory("Scheduling")]
     public sealed class LaunchEntryPreflightRuntimeContractTests
     {
+        [DataTestMethod]
+        [DataRow("selected")]
+        [DataRow("scheduled")]
+        [DataRow("group")]
+        public void AsyncLaunchReportsHistorySaveFailureWithoutStartingSession(string entry)
+        {
+            MigrationRuntimeTestHelpers.WithForm((root, form) =>
+            {
+                form.InitializeUi();
+                string app = PrepareFiles(root, form);
+                SetMaps(form, "Box1", "Box1");
+                form.SandboxList.SandboxDisplayNameScanner = () => new[] { "Box1" };
+                form.SandboxList.Items.Add(new System.Windows.Forms.ListViewItem("Box1") { Checked = true });
+                form.AppPathList.BeginProgrammaticUpdate();
+                form.AppPathList.ReplaceItems(new[] { app }, new[] { app }, new[] { 0 }, 0);
+                form.AppPathList.EndProgrammaticUpdate();
+                Directory.CreateDirectory(form.ConfigurationDirectory);
+                File.WriteAllText(form.ConfigurationStorePath, "[config]\r\nvalue=original\r\n[broken\r\n");
+                byte[] before = File.ReadAllBytes(form.ConfigurationStorePath);
+                var messages = new List<string>();
+                var logs = new List<string>();
+                form.LogOutputMode = "detailed";
+                form.ShowMessageCallback = (text, title, icon) => messages.Add(title + ": " + text);
+                form.LogOperationCallback = logs.Add;
+                int starts = 0;
+                form.LaunchCallbacks.StartAppInSandbox = (name, path, directory) => { starts++; return true; };
+                Action prepare = null;
+                form.LaunchCallbacks.RunBackground = action => prepare = action;
+                IntPtr handle = form.Handle;
+                if (entry == "selected")
+                {
+                    form.LaunchSelectedCallback();
+                    Assert.IsNotNull(prepare);
+                    prepare(); // Keep the production PostToUi -> SafeCallAfter boundary.
+                }
+                else if (entry == "scheduled")
+                    form.SafeCallAfter(() => form.LaunchCallbacks.LaunchSelectedSandboxes(
+                        new[] { "Box1" }, new object[] { new LaunchAppTarget { Path = app, Directory = root } }));
+                else
+                    form.SafeCallAfter(() => form.LaunchGroupCallback(new[] { "Box1" }));
+                bool drained = false;
+                form.SafeCallAfter(() => drained = true);
+                var timeout = System.Diagnostics.Stopwatch.StartNew();
+                while (!drained && timeout.ElapsedMilliseconds < 3000)
+                    System.Windows.Forms.Application.DoEvents();
+                Assert.IsTrue(drained, "UI continuation was not dispatched");
+                Assert.IsTrue(messages.Any(text => text.Contains("保存失败")), "History save failure was silently swallowed");
+                StringAssert.Contains(form.StatusLabel.Text, "保存失败");
+                Assert.IsTrue(logs.Any(text => text.Contains("保存失败")));
+                Assert.AreEqual(0, starts);
+                Assert.IsFalse(form.LaunchState.IsLaunching);
+                Assert.IsFalse(form.IsLaunching);
+                Assert.IsTrue(form.LaunchButton.Enabled);
+                Assert.AreEqual(0, form.LaunchState.LaunchSessionId);
+                CollectionAssert.AreEqual(before, File.ReadAllBytes(form.ConfigurationStorePath));
+            });
+        }
+
         [TestMethod]
         public void MainLaunchRejectsMissingApplicationBeforeStartingSession()
         {

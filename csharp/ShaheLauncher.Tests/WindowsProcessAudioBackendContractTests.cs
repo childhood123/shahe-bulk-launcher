@@ -161,7 +161,7 @@ namespace ShaheLauncher.Tests
 
         private static Type RequireBackendType()
         {
-            Type type = Assembly.Load("ShaheLauncher.Core").GetType(BackendTypeName, false);
+            Type type = Assembly.Load("Core").GetType(BackendTypeName, false);
             Assert.IsNotNull(type, BackendTypeName + " must exist");
             return type;
         }

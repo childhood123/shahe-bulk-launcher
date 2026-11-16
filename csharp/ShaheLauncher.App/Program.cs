@@ -35,7 +35,6 @@ namespace ShaheLauncher.App
             TaskScheduler.UnobservedTaskException += (sender, eventArgs) => runtime.AppendDailyLog("后台任务异常: " + eventArgs.Exception);
             runtime.AppendDailyLog("程序入口: 版本=" + LauncherConstants.AppVersion + "，PID=" + Process.GetCurrentProcess().Id
                 + "，目录=" + runtime.GetAppDirectory() + "，系统=" + Environment.OSVersion + "，CLR=" + Environment.Version);
-            runtime.CleanupLegacyReleaseArtifacts();
 
             var single = new SingleInstanceGuard("SandboxLauncher");
             if (!single.Check())
@@ -47,6 +46,15 @@ namespace ShaheLauncher.App
 
             try
             {
+                Task.Run(async () =>
+                {
+                    for (int attempt = 0; attempt < 30; attempt++)
+                    {
+                        if (!runtime.CleanupLegacyReleaseArtifacts()) return;
+                        await Task.Delay(1000).ConfigureAwait(false);
+                    }
+                    runtime.AppendDailyLog("更新残留仍被占用，保留到下次启动重试");
+                });
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
                 using (var form = new MainForm(runtime))

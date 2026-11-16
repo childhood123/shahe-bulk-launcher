@@ -468,6 +468,7 @@ namespace ShaheLauncher.App
             return new ProcessActionCallbacks
             {
                 GetSandboxPids = GetSandboxPids,
+                GetSandboxPidsFromSnapshot = GetSandboxPidsFromSnapshot,
                 GetAllSandboxPids = GetAllSandboxPids,
                 GetSandboxProcessMap = SandboxieClient.GetSandboxProcessMapViaApi,
                 ScanSandboxNames = GetKnownSandboxNames,
@@ -748,7 +749,12 @@ namespace ShaheLauncher.App
 
         private IEnumerable<int> GetSandboxPids(string sandboxName)
         {
-            IDictionary<string, IList<int>> processMap = SandboxieClient.GetSandboxProcessMapViaApi();
+            return GetSandboxPidsFromSnapshot(sandboxName, SandboxieClient.GetSandboxProcessMapViaApi());
+        }
+
+        private IEnumerable<int> GetSandboxPidsFromSnapshot(
+            string sandboxName, IDictionary<string, IList<int>> processMap)
+        {
             return SandboxieClient.GetSandboxPids(
                 sandboxName,
                 GetSandboxDisplayMaps(),
@@ -4276,8 +4282,18 @@ namespace ShaheLauncher.App
             {
                 return;
             }
-            if (!LaunchScheduler.BeginLaunch(LaunchState, targets, apps, LaunchCallbacks))
+            try
             {
+                if (!LaunchScheduler.BeginLaunch(LaunchState, targets, apps, LaunchCallbacks))
+                {
+                    return;
+                }
+            }
+            catch (SettingsSaveException error)
+            {
+                LogOperationSafe("操作保存失败: 启动沙盒" + Environment.NewLine + error);
+                SafeSetStatusLabel(error.Message);
+                ShowMessageCallback?.Invoke(error.Message, "保存失败", MessageBoxIcon.Error);
                 return;
             }
 

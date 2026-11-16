@@ -1,0 +1,4 @@
+{
+  "command": "dotnet restore csharp/ShaheBulkLauncher.sln --locked-mode",
+  "exitCode": 1
+}

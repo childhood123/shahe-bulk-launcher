@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -406,7 +407,7 @@ namespace ShaheLauncher.Tests
         }
 
         [TestMethod]
-        public void CheckableListAnnouncementsToggleAndClearMatchPython()
+        public void CheckableListAnnouncementsOmitGroupPrefixAndPreserveToggleAndClear()
         {
             RunInSta(() =>
             {
@@ -421,7 +422,7 @@ namespace ShaheLauncher.Tests
                 ReflectionTestHelpers.InvokeInstance(list, "AnnounceItemState", 0);
                 Assert.AreEqual("已选中 用户1 【运行中】 用户 已置顶", list.AccessibleName);
                 ReflectionTestHelpers.InvokeInstance(list, "AnnounceItemState", 1);
-                Assert.AreEqual("未选中 [分组] 常用 分组", list.AccessibleName);
+                Assert.AreEqual("未选中 常用 分组", list.AccessibleName);
                 ReflectionTestHelpers.InvokeInstance(list, "ToggleItem", 1);
                 Assert.IsTrue(list.Items[1].Checked);
                 ReflectionTestHelpers.InvokeInstance(list, "ToggleItem", 0);
@@ -485,6 +486,75 @@ namespace ShaheLauncher.Tests
                 }
             });
         }
+
+        [TestMethod]
+        public void NativeGroupNamesOmitOnlyAddedPrefixAcrossRefreshAndHandleRecreation()
+        {
+            RunInSta(() =>
+            {
+                using (var list = new ShaheLauncher.App.UI.Controls.CheckableListCtrl())
+                {
+                    list.ReplaceItemTexts(new[] { "[分组] sss", "用户A 【空闲中】", "[分组] 分组原名" }, new[] { 0, 2 });
+                    Assert.AreEqual("sss", ReadNativeItemName(list, 0));
+                    Assert.AreEqual("用户A 【空闲中】", ReadNativeItemName(list, 1));
+                    Assert.AreEqual("分组原名", ReadNativeItemName(list, 2));
+                    Assert.AreEqual("[分组] sss", list.Items[0].Text);
+                    list.CheckItem(0, true);
+                    list.AnnounceItemState(0);
+                    Assert.AreEqual("已选中 sss 分组", list.AccessibleName);
+                    Assert.AreEqual(list.AccessibleName, ReadNativeItemName(list, -1));
+                    Assert.IsTrue(list.Items[0].Checked);
+                    Guid iid = new Guid("618736e0-3c3d-11cf-810c-00aa00389b71");
+                    object result;
+                    Marshal.ThrowExceptionForHR(AccessibleObjectFromWindow(list.Handle, 0xfffffffc, ref iid, out result));
+                    try
+                    {
+                        var native = (Accessibility.IAccessible)result;
+                        using (var baseline = new ShaheLauncher.App.UI.Controls.SingleColumnListCtrl("对照", 200, true))
+                        {
+                            baseline.Items.Add("[分组] sss");
+                            object original;
+                            Marshal.ThrowExceptionForHR(AccessibleObjectFromWindow(baseline.Handle, 0xfffffffc, ref iid, out original));
+                            try
+                            {
+                                var originalNative = (Accessibility.IAccessible)original;
+                                Assert.AreEqual(originalNative.get_accRole(1), native.get_accRole(1));
+                                Assert.AreEqual(originalNative.get_accDefaultAction(1), native.get_accDefaultAction(1));
+                            }
+                            finally { if (Marshal.IsComObject(original)) Marshal.ReleaseComObject(original); }
+                        }
+                        Assert.AreNotEqual(0, Convert.ToInt32(native.get_accState(1)) & (int)AccessibleStates.Checked);
+                        list.CheckItem(0, false);
+                        Assert.IsFalse(list.Items[0].Checked);
+                        Assert.AreEqual(0, Convert.ToInt32(native.get_accState(1)) & (int)AccessibleStates.Checked);
+                    }
+                    finally { if (Marshal.IsComObject(result)) Marshal.ReleaseComObject(result); }
+                    list.ReplaceItemTexts(new[] { "用户B 【运行中】", "[分组] 新名称" }, new[] { 1 });
+                    Assert.AreEqual("用户B 【运行中】", ReadNativeItemName(list, 0));
+                    Assert.AreEqual("新名称", ReadNativeItemName(list, 1));
+                    typeof(Control).GetMethod("RecreateHandle", BindingFlags.NonPublic | BindingFlags.Instance)
+                        .Invoke(list, null);
+                    Assert.AreEqual("新名称", ReadNativeItemName(list, 1));
+                    list.ClearItems();
+                    list.SetSpecialItemIndexes(new int[0]);
+                    list.Items.Add("[分组] 普通用户名");
+                    Assert.AreEqual("[分组] 普通用户名", ReadNativeItemName(list, 0));
+                }
+            });
+        }
+
+        private static string ReadNativeItemName(ListView list, int index)
+        {
+            Guid iid = new Guid("618736e0-3c3d-11cf-810c-00aa00389b71");
+            object result;
+            Marshal.ThrowExceptionForHR(AccessibleObjectFromWindow(list.Handle, 0xfffffffc, ref iid, out result));
+            try { return ((Accessibility.IAccessible)result).get_accName(index + 1); }
+            finally { if (Marshal.IsComObject(result)) Marshal.ReleaseComObject(result); }
+        }
+
+        [DllImport("oleacc.dll")]
+        private static extern int AccessibleObjectFromWindow(IntPtr hwnd, uint objectId,
+            ref Guid iid, [MarshalAs(UnmanagedType.Interface)] out object result);
 
         private static void SetProperty(Type type, object target, string name, object value)
         {

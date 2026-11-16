@@ -1,23 +1,41 @@
 # 沙河批量打开器项目结构
 
-## 当前执行摘要（2026-11-12）
+## 当前执行摘要（2026-11-15）
 
-- **唯一当前执行计划：** `docs/superpowers/plans/2026-11-12-assist-speech-results.md`。用户已确认附加朗读范围，并进一步明确全选/全都不选不朗读，其他操作的菜单和快捷键共用辅助接口反馈。当前接入简短真实结果及既有开关。前一全功能压力计划保留为历史及未完成发布验收索引；候选源码已推送，真实操作门禁未全部满足，公开发布仍待验收，旧30轮循环仍停止。精确证据、版本和提交以末尾最新记录为准。
-- **当前结论：用户要求的所有功能压测尚未完成。** 六项确认缺陷均有修复与失败/通过证据，最新候选自动化全量、Release、实际安装机制已通过；不等于全部真实功能已压测。真实菜单、键盘/托盘、完整读屏、运行中沙盒外部效果及完整UI更新链仍未关闭。当前未找到系统级全局快捷键注册接线，Python也仅有窗口加速键，不能擅自称已实现/通过或新增功能。旧查漏报告的已修缺陷以本摘要和最新记录推进，未验收边界继续保留；新版本未公开发布，整体迁移未完成。
-- **最新交付：** 用户指定的 GitCode 命令行发布已完成，公开绿色包和在线清单现为 4.0.50，包含“全部进程操作遗漏用户”修复。原始 4.0.49 已完成到该在线新包的实际安装和重启；发布后旧版能检测新版、新版不重复提示。完整发布与升级证据见末尾 `RELEASE-4.0.50-20261109`，本地交付在 `release/4.0.50/`。
+- **唯一当前执行计划：** `docs/superpowers/plans/2026-11-15-gitcode-4.0.53.md`，用户已确认落盘；版本/全量/构建、绿色包门禁、隔离包主窗口烟雾、GitCode包与清单推送、公开包下载和原始旧客户端线上检测及收尾核对均完成。三项运行时修复计划保留为历史。精确结果以文末 `GITCODE-4053-20261115` 为准，整体软件验收仍未完成。
+- **当前结论：用户要求的所有功能压测尚未完成。** 本轮已完成大规模进程/存储/服务/界面对象压力、全部现有功能契约分组重复，以及真实计时器、注册表/跨进程配置、内置安装和音频补验；实际数字与原始失败均在末尾。用户明确暂时不便手工操作，先完成其余测试；真实菜单、键盘/托盘、完整读屏、运行中沙盒外部效果及完整UI更新链继续未验收。全局快捷键未找到系统注册接线，Python也仅有窗口加速键，不擅自新增。新交接报告为 `docs/migration/2026-11-13-full-acceptance.md`，入口矩阵为本轮coverage-inventory.md；整体迁移未完成。
+- **最新交付：** GitCode公开绿色包及在线清单现为4.0.53，更新日志为“解决了一些影响使用的bug”，非强制更新。原始4.0.52客户端已实际发现新版，包下载哈希及文案/URL/大小均核对通过；包和清单提交、SHA256、大小仅以文末 `GITCODE-4053-20261115` 为权威。首次原客户端及独立curl清单请求HTTP403，后续原客户端成功，暂时网关失败风险继续保留。
+- **最新更新清理结论：** 此前本地候选中的更新残留及继承工作目录修复已随本次4.0.53一同发布。原始旧版安装候选的清理和保护文件证据仍见 `UPDATE-CLEANUP-FIX-20261114`；本次新版完成包内主窗口烟雾和线上检测/下载校验，未重跑完整替换/重启及UI更新按钮验收。旧“线上包不含清理修复”的描述仅适用于此前4.0.52。
 - **最新运行审计：** 用户配合在候选原始界面的隔离宿主中实际按键，分组空格勾选/取消、Enter进入、Back返回、整组启动目标及空选择保护已有输入消息和状态日志；整组启动只包含组内成员。桌面工具自动观察/输入仍受阻，实际按键来自用户；外部启动由捕获回调记录，不计真实Sandboxie进程创建。组内单选启动、正常退出及完整读屏继续按末尾GROUP-ACCEPTANCE最新证据推进，其余菜单/托盘/更新验收仍保留。此前候选启动记录与工具故障作为历史保留。
-- **最新自动化验证：** 当前全量、专项压力、补充重复集成、逐入口覆盖及只读校正补验的权威计数和路径见末尾 `FULL-ONCE-20261112`。原始汇总保留夹具中断当时的状态，continuation补验明确说明该场景当前已完成；未重复已通过项目或整个套件。产品失败与真实受阻不因夹具补验通过而关闭。原分组修复证据保留在 `GROUP-SELECTION-20261112`；旧30轮循环仍为 `stopped-by-user`。
-- **本次实际补验：** 无截图计时器、专用注册表/跨进程配置、内置安装、Sandboxie只读查询及朗读/互斥证据保留。定时旧目标、非默认音频及路由后控制、配置并发读写、异常清单原失败均已转GREEN；路径菜单已修为立即释放，原生资源循环通过。原始旧版可实际安装当前候选并启动新主程序，配置/日志保留，系统自启动项快照恢复成功。多流/全暂停反馈、设备拔插、其他框架及真实UI/运行中沙盒边界仍保留。
+- **最新自动化验证：** 当前4.0.53发布源码的版本/更新回归、C#全量、隔离Release构建、包门禁及烟雾均通过，精确数量/返回码/日志见文末 `GITCODE-4053-20261115`。本轮三项修复的RED/GREEN及Python对照/编译证据保留于 `RUNTIME-REVIEW-FIXES-20261115`；既有批量创建原生输入的间歇性历史风险不因本次通过认定根因已修复。
+- **本次实际补验：** 无截图计时器、专用注册表/跨进程配置、内置安装、Sandboxie只读查询、4场景OS单实例竞争及朗读/互斥证据保留。非默认音频、WMP路由后控制、两个目标的全部设备切换、暂停会话、配置并发读写、异常清单原失败均已有实际记录；路径菜单已修为立即释放，原生资源循环通过。原始旧版可实际安装当前候选并启动新主程序，配置/日志保留，系统自启动项快照恢复成功。多流/全暂停反馈、设备拔插、其他框架及真实UI/运行中沙盒外部效果仍保留。
 - **旧版更新边界：** 原始 4.0.47 的在线检测、下载校验通过，但安装 4.0.49 被旧外置 updater 的包格式要求阻断；旧程序和配置保持原样，证据 `LEGACY-UPDATE-20261109`。本轮没有恢复该旧兼容设计。
 - **4.0.49 内置更新结论：** 先完成同版安装演练，随后完成 4.0.49 → 4.0.50 的原始主 EXE 内置安装、真实下载、替换和新版主窗口启动，配置及日志标记保留。早先“跨版本待验收”已被本轮新证据推进；首次发布后在线请求出现过 403，后续 curl 与两版原始客户端均通过，失败记录保留。
 - **已完成与可运行状态：** 既有定位、朗读文案、用户列表进程菜单和 4.0.49 绿色包已实现并有验证；C# 有主窗口启动及正常退出证据。GitHub 源码/Release 和 GitCode 包/清单已有发布证据；GitHub 仓库已于 2026-11-06 改为公开，仓库主页和 `v4.0.49` Release 可匿名访问。
 - **必须保留的未完成项：** 查漏报告未被本轮最新证据关闭的确认差异、候选边界、原版共有缺陷、版本边界及真实运行验收。还原回退/服务异常保护的隔离验证通过，正式服务及运行中沙盒外部验收未做；保存失败反馈的重新授权修复已有定向与全量证据，但不承诺恢复已变更的全部内存状态。旧 4.0.47 外置更新器仍不能安装不含 updater.exe 的新包。
 - **历史冲突处理：** 下方 2026-10-24 摘要、E01–E10 和旧计划中的未提交/未发布描述是历史快照；源码、发布和升级结论以末尾新证据为准。旧 Alt+P 菜单通过记录不适用于已删除进程栏的新界面；设置行 Enter/Escape 已有证据，不重测。
-- **后续边界：** 既有GitCode交付完成；用户本次明确授权验收通过后发布下一版，不能把未修失败项当通过。修改/启动/终止限定所属隔离测试对象，正式Sandboxie查询只读，不停止正式程序或读屏、不修改正式配置、不改Python。音频不同框架及端点的通过/失败分别保留，真实菜单验收仍未完成，整体迁移未完成。主目录现有未提交改动保留，修复按已确认计划执行。
+- **后续边界：** 用户授权的本轮三项修复及GitCode绿色包/清单发布已完成，不推GitHub；源码版本与测试改动留在主目录当前工作树，已有未提交改动保留。未停止正式程序、读屏或Sandboxie服务，未修改正式配置。完整真实菜单/按键/托盘/读屏及UI更新替换链未验收项仍保留，整体迁移未完成。
+
+## PACKAGE-LAYOUT-LOCAL-20261113：4.0.51 本地程序集和包布局调整
+
+- 用户已确认只将本地 Core 程序集文件从 `ShaheLauncher.Core.dll` 改为 `Core.dll`，并从本地绿色包排除 `沙河批量打开器.exe.config`；用户随后明确“不用推新版”。本轮不改 `AppVersion=4.0.51`，不推 GitCode、不改在线 `update.json`，公开4.0.51保持原发布内容。
+- 已建立本轮计划 `docs/superpowers/plans/2026-11-13-package-layout-local.md`。初次RED命令的PowerShell参数拼接错误，将 `BaseOutputPath` 拆成多个MSBuild参数，导致MSB1008、未运行测试；这只是测试夹具/命令错误，不作为产品结论。日志和结果 `artifacts/runs/package_layout_local_20261113/red/test.log`、`result.json`，修正命令后重新取有效RED。
+- 有效程序集名RED：使用修正后的隔离 Release 测试命令，仅运行 `UsesCoreAssemblyNameWithoutProjectPrefix`，退出1，总计1、通过0、失败1、跳过0；实际程序集身份仍为 `ShaheLauncher.Core`，说明生产项目尚未改为 `Core`。证据 `artifacts/runs/package_layout_local_20261113/red-valid/test.log`、`tests.trx`、`result.json`。
+- Core程序集改名后定向GREEN：`ShaheLauncher.Core.csproj` 已输出 `Core.dll`；常量和更新链筛选测试退出0，总计53、通过53、失败0、跳过0。覆盖程序集身份、反射加载、内置更新临时副本、更新运行器和更新结果基线。证据 `artifacts/runs/package_layout_local_20261113/targeted-green/test.log`、`tests.trx`、`result.json`。
+- 本地布局后首次C#全量：退出1，总计660、通过659、失败1、跳过0。唯一失败为既有 `SandboxieLifecycleAuditRunnerTests.BatchCreateValuesAreSetByAccessibleNamesNotWindowOrder`，错误为WinForms无障碍子控件句柄/索引顺序断言（Actual包含 `UpDownButtons`/`UpDownEdit` 句柄变化），未指向程序集加载或本轮目录名改动。证据 `artifacts/runs/package_layout_local_20261113/full/test.log`、`tests.trx`、`result.json`；仅针对该失败项诊断，不重复整套测试。
+- 全量失败单项诊断：只运行 `BatchCreateValuesAreSetByAccessibleNamesNotWindowOrder`，仍退出1、总计1、通过0、失败1、跳过0，但失败根因变为既有测试在窗口句柄创建前调用 `Invoke`（`Control.MarshaledInvoke`），属于WinForms测试夹具生命周期问题，不是Core程序集改名或包布局问题。证据 `artifacts/runs/package_layout_local_20261113/failure-diagnosis/test.log`、`tests.trx`、`result.json`；本轮不扩展修复无关测试夹具。
+- 本地布局Release构建：执行隔离 `dotnet build csharp/ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=artifacts/runs/package_layout_local_20261113/bin/`，退出0，警告0、错误0；输出包含 `Core.dll`，未生成 `ShaheLauncher.Core.dll`。证据 `artifacts/runs/package_layout_local_20261113/release/build.log`、`result.json`。
+- 本地布局发布目录：从上述隔离 Release 输出执行 `dotnet publish csharp/ShaheLauncher.App/ShaheLauncher.App.csproj --configuration Release --no-build --no-restore --property:Platform=x64 --property:IncludeLegacyUpdateCompatibility=false`，退出0，发布目录生成在 `artifacts/runs/package_layout_local_20261113/publish/`。构建输出仍带有 `沙河批量打开器.exe.config`，下一步只在本地 ZIP 组装时排除它，不改 .NET Framework 构建产物。证据 `artifacts/runs/package_layout_local_20261113/publish.log`、`publish-result.json`。
+- 本地包门禁首次执行无效：`package.ps1` 退出1，原因是新脚本多行 `-or` 表达式被PowerShell解析成命令，未形成有效包结果；未推送远端。无效运行日志为 `artifacts/runs/package_layout_local_20261113/package.log`，修正脚本后重新执行。
+- 本地绿色包门禁GREEN：修正门禁脚本后生成 `artifacts/runs/package_layout_local_20261113/delivery/shahe-bulk-launcher-4.0.51-local-layout-win-x64.zip`，退出0，大小 `3021803` 字节，SHA256 `4D88009CC65B2CD2EECA7349F66C25E2A88D9CB27EA89B4A60242663A4799114`。包内使用 `Core.dll`，旧 `ShaheLauncher.Core.dll`、`沙河批量打开器.exe.config`、PDB、测试、Python和updater均未进入；`Configurations/`和`logs/`为空。证据 `artifacts/runs/package_layout_local_20261113/package-final.log`、`package-result.json`。
+- 本地绿色包烟雾命令首次无效：一行PowerShell启动命令括号拼接错误，ParserError，未启动软件、未产生测试进程、未改变包；记录 `artifacts/runs/package_layout_local_20261113/smoke-command-error.log`（由本轮命令输出保存），改用独立脚本重新执行。
+- 本地绿色包启动烟雾：从无 `.config` 的本地 ZIP 解压到隔离目录，启动精确 EXE PID `15356`，等待4秒仍存活，确认可以启动；`configPresent=false`。`CloseMainWindow` 返回true但8秒内未退出，随后仅强制清理本轮精确PID，残留0，退出0但不能写成正常UI退出通过。证据 `artifacts/runs/package_layout_local_20261113/smoke.log`、`smoke-result.json`；真实读屏/菜单/运行中沙盒仍未由本轮补齐。
+- 本地最终静态检查首次断言无效：`git diff --check`退出0，源码中没有旧 `Assembly.Load("ShaheLauncher.Core")` 或旧 DLL 引用，ZIP实际条目也正确；但检查器把打包脚本中用于拒绝旧文件的字符串误计为旧包命中，最终布尔断言退出1。证据 `artifacts/runs/package_layout_local_20261113/final-check.log`、`final-check-result.json`；修正后只按ZIP实际条目重验。
+- 本地布局最终检查GREEN：修正断言后 `git diff --check`退出0；源码无旧 Core 程序集加载/文件引用，发布程序集身份为 `Core`，本地ZIP含 `Core.dll`、不含 `ShaheLauncher.Core.dll` 和 `沙河批量打开器.exe.config`，共15项；GitCode发布仓库本地副本工作树干净且仍停在原远端头 `c087c23779e1d21a5b24d146f2a658997d3c6685`，证明本轮没有改在线发布。证据 `artifacts/runs/package_layout_local_20261113/final-check-corrected-result.json`、`final-check-corrected.log`。
 
 ### 文档阅读顺序
 
-1. `AGENTS.md` → 本节当前摘要 → `docs/superpowers/plans/2026-11-12-assist-speech-results.md` → 末尾 `ASSIST-SPEECH-20261112`。本次按已批准附加朗读范围执行；前一全功能计划及其发布待办保留，旧30轮循环不恢复。
+1. `AGENTS.md` → 本文顶部当前摘要 → `docs/superpowers/plans/2026-11-15-gitcode-4.0.53.md` → 文末 `GITCODE-4053-20261115`；三项修复见 `RUNTIME-REVIEW-FIXES-20261115`；上一轮见 `UPDATE-CLEANUP-FIX-20261114`，问题基线追溯 `UPDATE-CLEANUP-20261114`。分组前置朗读修复和GitCode交付已完成；全功能压力、布局及辅助朗读计划保留为历史，旧30轮循环不恢复。菜单分类仍为独立待确认任务。
 2. `docs/migration/2026-11-09-user-list-acceptance.md` 保存本轮逐功能验收结论；`docs/migration/2026-10-25-python-csharp-audit.md` 保存迁移问题台账，全文阅读记录仍在 `docs/migration/2026-10-25-python-full-read.md`。
 3. 本文末尾 `FULL-ONCE-20261112` 与 `docs/migration/2026-11-12-all-functions-stress.md` 是本轮全功能测试交接入口；`GROUP-SELECTION-20261112` 保留分组修复证据。旧压力、用户列表修复、U1 验收和 Python 全文阅读均按历史索引追溯，不重启已完成工作。
 
@@ -1883,7 +1901,8 @@ csharp/
 - 2026-10-21 GAP-09 最终提交前差异检查：在当前摘要同步、真实生产 UI 对话框验证和修复后二进制启动烟雾证据写入后，`git diff --check` 返回码 `0`，无空白错误；仅输出工作区既有 LF/CRLF 转换提示。证据：`artifacts/runs/csharp_non_update_gaps_20261020/gap09/diff-final-preplan-20261021_190822_517-result.json` 和同名前缀 `.log`。
 
 - 2026-10-21 GAP-09 提交状态补记：本地 HEAD 为 cd8b3e147d946d87d49a2630fcb2a93d04d2474b；此前 git push origin HEAD:fix/non-update-gaps-20261020 返回码 0，独立模块已推送。回退命令 git revert cd8b3e147d946d87d49a2630fcb2a93d04d2474b。后续 ls-remote 因网络失败未取得独立远端核对，不把它写成验证通过；原始待提交历史保留，本轮顶部摘要已更正。
-`n- GAP-10 前置静态审计：`python artifacts/runs/python_to_csharp_remaining_audit_20261021/source-comparison.py` 返回码 `0`；覆盖 Python 模块与 C# 生产文件，候选字符串仅为人工核查线索，不构成产品缺陷结论。证据：`artifacts/runs/python_to_csharp_remaining_audit_20261021/source-comparison-candidates.json`。
+
+- GAP-10 前置静态审计：`python artifacts/runs/python_to_csharp_remaining_audit_20261021/source-comparison.py` 返回码 `0`；覆盖 Python 模块与 C# 生产文件，候选字符串仅为人工核查线索，不构成产品缺陷结论。证据：`artifacts/runs/python_to_csharp_remaining_audit_20261021/source-comparison-candidates.json`。
 
 - GAP-10 red：命令 `dotnet test csharp\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\gap10\bin\ --logger trx;LogFileName=red.trx --results-directory D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\gap10 --filter FullyQualifiedName~AppPathDialogTextRuntimeContractTests`；返回码 1，通过 0、失败 11、跳过 0。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/gap10/red.log`、`red-result.json`；如为 C# 测试，另有同名 TRX。
 
@@ -2014,7 +2033,8 @@ csharp/
 - 2026-10-21 REVIEW-03 完成：Ctrl+F5/`refresh_process_state` 现在只刷新可见运行状态，不再触发完整沙盒列表刷新；恢复 Python 的“正在刷新进程状态/没有可刷新的进程状态/已刷新进程状态”反馈，并用异步完成回调收口。定向 GREEN 2/2、受影响 98/98、C# 全量最终 320/320、Python 29/29、compileall 0、Release x64 0 警告/0 错误；证据：`artifacts/runs/csharp_non_update_gaps_20261020/review03/`。真实键盘输入仍待 AUDIT-04。
 
 - REVIEW-04 red：命令 `dotnet test csharp\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review04\bin\ --logger trx;LogFileName=red.trx --results-directory D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review04 --filter FullyQualifiedName~CloseProcessFeedbackRuntimeContractTests`；返回码 1，通过 0、失败 7、跳过 0。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/review04/red.log`、`red-result.json`；如为 C# 测试，另有同名 TRX。
-`n- REVIEW-04 首次 RED 中四个真实服务入口失败分别命中缺失朗读/无目标错误全表刷新；三个私有方法测试因辅助反射仅允许 public 而失败，不计为产品 RED。已修正测试访问方式后重新运行。
+
+- REVIEW-04 首次 RED 中四个真实服务入口失败分别命中缺失朗读/无目标错误全表刷新；三个私有方法测试因辅助反射仅允许 public 而失败，不计为产品 RED。已修正测试访问方式后重新运行。
 
 - REVIEW-04 red-valid：命令 `dotnet test csharp\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review04\bin\ --logger trx;LogFileName=red-valid.trx --results-directory D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review04 --filter FullyQualifiedName~CloseProcessFeedbackRuntimeContractTests`；返回码 1，通过 2、失败 5、跳过 0。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/review04/red-valid.log`、`red-valid-result.json`；如为 C# 测试，另有同名 TRX。
 
@@ -2029,7 +2049,8 @@ csharp/
 - REVIEW-04 compile：命令 `python -m compileall -q shahe_bulk_launcher tests`；返回码 0，计数不适用。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/review04/compile.log`、`compile-result.json`；如为 C# 测试，另有同名 TRX。
 
 - REVIEW-04 release：命令 `dotnet build csharp\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review04\bin\`；返回码 0，计数不适用。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/review04/release.log`、`release-result.json`；如为 C# 测试，另有同名 TRX。
-`n- 2026-10-22 文档范围纠正：此前 GAP-10 提交纳入了超出本模块范围的既有项目结构差异；复核发现一条 2026-10-15 GREEN 历史被后来复核记录替换，现已原文恢复并保留较新记录。未改写或回退用户代码。阅读顺序入口更正为顶部唯一活动计划；活动计划正文仍等待先前展示差异的明确确认，未写入。REVIEW-01 至 REVIEW-03 初次自动化通过不覆盖本轮发现的忙时启动状态、官方沙盒缓存和刷新状态覆盖边界，仍需分别修正。
+
+- 2026-10-22 文档范围纠正：此前 GAP-10 提交纳入了超出本模块范围的既有项目结构差异；复核发现一条 2026-10-15 GREEN 历史被后来复核记录替换，现已原文恢复并保留较新记录。未改写或回退用户代码。阅读顺序入口更正为顶部唯一活动计划；活动计划正文仍等待先前展示差异的明确确认，未写入。REVIEW-01 至 REVIEW-03 初次自动化通过不覆盖本轮发现的忙时启动状态、官方沙盒缓存和刷新状态覆盖边界，仍需分别修正。
 
 - REVIEW-04 Python 源码 AST 行为探针：命令 `python artifacts/runs/csharp_non_update_gaps_20261020/review04/python-close-feedback-probe.py`，返回码 0；实际输出见 `artifacts/runs/csharp_non_update_gaps_20261020/review04/python-probe.log`，计数见 `python-probe-result.json`。
 
@@ -2038,12 +2059,16 @@ csharp/
 - REVIEW-04 范围差异检查：返回码 0，计数不适用；命令和输出见 `artifacts/runs/csharp_non_update_gaps_20261020/review04/diff-result.json` 与 `diff.log`。全工作树原有 GAP-09 日志空白改动仍保留，不纳入本模块。
 
 - REVIEW-04 full-final：命令 `dotnet vstest D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review04\bin\x64\Release\net48\ShaheLauncher.Tests.dll /Platform:x64 /Logger:trx;LogFileName=full-final.trx /ResultsDirectory:D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review04`；返回码 0，通过 329、失败 0、跳过 0。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/review04/full-final.log`、`full-final-result.json`；如为 C# 测试，另有同名 TRX。
-`n- 2026-10-22 REVIEW-04 收口：完成关闭当前/全部成功朗读、无目标仅状态刷新和部分失败不误报；定向、受影响、两次全量、Python unittest、Python 源码行为探针、compileall、隔离 Release 与差异检查的实际计数见上述本模块记录。代码评审未发现生产差异，已补当前用户部分关闭/零关闭测试。未在真实进程上再次执行关闭或验证扬声器输出，这些外部验收仍按 AUDIT 保留。已重新核对活动计划：GAP-10 真实交互、VOICE-02、AUDIT-01 至 AUDIT-08、最终发布仍待办；未修改需用户确认的计划正文。
-`n- REVIEW-04 暂存差异检查初次返回 2：验证脚本末尾多一个空行；已仅清理该脚本末尾空行，随后暂存检查返回 0。未改动原始测试日志。
-`n- REVIEW-04 提交/推送：独立提交 232d1a3，origin/fix/non-update-gaps-20261020 推送返回 0；回退命令 git revert 232d1a3。当前进入 REVIEW-01 启动边界修正，之后 REVIEW-02、REVIEW-03，再继续 REVIEW-05。
+
+- 2026-10-22 REVIEW-04 收口：完成关闭当前/全部成功朗读、无目标仅状态刷新和部分失败不误报；定向、受影响、两次全量、Python unittest、Python 源码行为探针、compileall、隔离 Release 与差异检查的实际计数见上述本模块记录。代码评审未发现生产差异，已补当前用户部分关闭/零关闭测试。未在真实进程上再次执行关闭或验证扬声器输出，这些外部验收仍按 AUDIT 保留。已重新核对活动计划：GAP-10 真实交互、VOICE-02、AUDIT-01 至 AUDIT-08、最终发布仍待办；未修改需用户确认的计划正文。
+
+- REVIEW-04 暂存差异检查初次返回 2：验证脚本末尾多一个空行；已仅清理该脚本末尾空行，随后暂存检查返回 0。未改动原始测试日志。
+
+- REVIEW-04 提交/推送：独立提交 232d1a3，origin/fix/non-update-gaps-20261020 推送返回 0；回退命令 git revert 232d1a3。当前进入 REVIEW-01 启动边界修正，之后 REVIEW-02、REVIEW-03，再继续 REVIEW-05。
 
 - REVIEW-01 边界 red：命令 `dotnet test csharp\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review01-boundaries\bin\ --logger trx;LogFileName=red.trx --results-directory D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review01-boundaries --filter FullyQualifiedName~LaunchEntryPreflightRuntimeContractTests`；返回码 1，计数不适用。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/review01-boundaries/red.log`、`red-result.json`；如为 C# 测试，另有同名 TRX。
-`n- REVIEW-01 边界首次 red 是测试对只读 SandboxRoot 的赋值编译错误，未执行测试，不计产品 RED；改用既有 SetSandboxRoot 后重跑。
+
+- REVIEW-01 边界首次 red 是测试对只读 SandboxRoot 的赋值编译错误，未执行测试，不计产品 RED；改用既有 SetSandboxRoot 后重跑。
 
 - REVIEW-01 边界 red-valid：命令 `dotnet test csharp\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review01-boundaries\bin\ --logger trx;LogFileName=red-valid.trx --results-directory D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review01-boundaries --filter FullyQualifiedName~LaunchEntryPreflightRuntimeContractTests`；返回码 1，通过 2、失败 6、跳过 0。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/review01-boundaries/red-valid.log`、`red-valid-result.json`；如为 C# 测试，另有同名 TRX。
 
@@ -2072,12 +2097,16 @@ csharp/
 - REVIEW-01 边界 full-final3：命令 `dotnet test csharp\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review01-boundaries\bin\ --logger trx;LogFileName=full-final3.trx --results-directory D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review01-boundaries`；返回码 0，通过 335、失败 0、跳过 0。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/review01-boundaries/full-final3.log`、`full-final3-result.json`；如为 C# 测试，另有同名 TRX。
 
 - REVIEW-01 差异检查：命令 `git diff --check -- REVIEW-01 files`，返回码 0，计数不适用；日志与索引：`artifacts/runs/csharp_non_update_gaps_20261020/review01-boundaries/diff.log`、`diff-result.json`。
-`n- REVIEW-01 边界验证纠正：`full-final` 与 `full-final2` 各有 1 个既有 AuditRunner 前台窗口测试失败，单项重跑通过；随后 `full-final3` 返回码 0、通过 335、失败 0，作为本模块最终全量证据。误用 `dotnet test --no-parallel` 产生 MSBuild 未知开关错误，无 TRX，仅保留为失败命令记录，不计产品结果。
-`n- REVIEW-01 提交/推送：独立提交 c3ffdf2，origin/fix/non-update-gaps-20261020 推送返回 0；回退命令 git revert c3ffdf2。当前进入 REVIEW-02 Sandboxie 启动恢复。
-`n- REVIEW-02 RED：新增官方集合缓存失效和 reload 异常仍重试的运行时契约，先运行定向测试确认当前实现失败；结果见 review02-retry/red。
+
+- REVIEW-01 边界验证纠正：`full-final` 与 `full-final2` 各有 1 个既有 AuditRunner 前台窗口测试失败，单项重跑通过；随后 `full-final3` 返回码 0、通过 335、失败 0，作为本模块最终全量证据。误用 `dotnet test --no-parallel` 产生 MSBuild 未知开关错误，无 TRX，仅保留为失败命令记录，不计产品结果。
+
+- REVIEW-01 提交/推送：独立提交 c3ffdf2，origin/fix/non-update-gaps-20261020 推送返回 0；回退命令 git revert c3ffdf2。当前进入 REVIEW-02 Sandboxie 启动恢复。
+
+- REVIEW-02 RED：新增官方集合缓存失效和 reload 异常仍重试的运行时契约，先运行定向测试确认当前实现失败；结果见 review02-retry/red。
 
 - REVIEW-02 red：命令 `dotnet test csharp\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review02-retry\bin\ --logger trx;LogFileName=red.trx --results-directory D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review02-retry --filter FullyQualifiedName~SandboxieLaunchCallbackRuntimeContractTests|FullyQualifiedName~InvalidNameRetryContinuesWhenReloadThrows`；返回码 1，计数不适用。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/review02-retry/red.log`、`red-result.json`；如为 C# 测试，另有同名 TRX。
-`n- REVIEW-02 RED 初次返回为测试夹具编译错误（缺少 System.IO.Path），不计产品 RED；已补既有标准库引用后重跑。
+
+- REVIEW-02 RED 初次返回为测试夹具编译错误（缺少 System.IO.Path），不计产品 RED；已补既有标准库引用后重跑。
 
 - REVIEW-02 red-valid：命令 `dotnet test csharp\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review02-retry\bin\ --logger trx;LogFileName=red-valid.trx --results-directory D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review02-retry --filter FullyQualifiedName~SandboxieLaunchCallbackRuntimeContractTests|FullyQualifiedName~InvalidNameRetryContinuesWhenReloadThrows`；返回码 1，通过 1、失败 2、跳过 0。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/review02-retry/red-valid.log`、`red-valid-result.json`；如为 C# 测试，另有同名 TRX。
 
@@ -2096,8 +2125,10 @@ csharp/
 - REVIEW-02 差异检查：命令 `git diff --check -- REVIEW-02 files`，返回码 0，计数不适用；日志与索引：`artifacts/runs/csharp_non_update_gaps_20261020/review02-retry/diff.log`、`diff-result.json`。
 
 - REVIEW-02 完成：启动恢复回调首次查询和失败重试均使用刷新后的官方沙盒集合；reload 使用 Start.exe 有界同步执行，回调异常仍允许第二次 dispatch。定向 3/3、Sandboxie/SandboxAdmin/Application 受影响 122/122、C# 全量 337/337、Python 29/29、compileall 0、Release x64 0 警告/0 错误；证据目录 `artifacts/runs/csharp_non_update_gaps_20261020/review02-retry`。未执行真实 Sandboxie 启动。
-`n- REVIEW-02 提交/推送：独立提交 c895d6a，origin/fix/non-update-gaps-20261020 推送返回 0；回退命令 git revert c895d6a。当前进入 REVIEW-03 状态完成保护。
-`n- REVIEW-03 RED：新增后台刷新完成覆盖新状态的运行时契约，先运行定向测试确认当前实现失败；结果见 review03-status/red。
+
+- REVIEW-02 提交/推送：独立提交 c895d6a，origin/fix/non-update-gaps-20261020 推送返回 0；回退命令 git revert c895d6a。当前进入 REVIEW-03 状态完成保护。
+
+- REVIEW-03 RED：新增后台刷新完成覆盖新状态的运行时契约，先运行定向测试确认当前实现失败；结果见 review03-status/red。
 
 - REVIEW-03 red：命令 `dotnet test csharp\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review03-status\bin\ --logger trx;LogFileName=red.trx --results-directory D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review03-status --filter FullyQualifiedName~ProcessRefreshFeedbackRuntimeContractTests`；返回码 1，通过 2、失败 1、跳过 0。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/review03-status/red.log`、`red-result.json`；如为 C# 测试，另有同名 TRX。
 
@@ -2116,8 +2147,10 @@ csharp/
 - REVIEW-03 差异检查：命令 `git diff --check -- REVIEW-03 files`，返回码 0，计数不适用；日志与索引：`artifacts/runs/csharp_non_update_gaps_20261020/review03-status/diff.log`、`diff-result.json`。
 
 - REVIEW-03 完成：完成回调增加 Python 同等当前状态保护，保留正常完成、无可刷新状态和后续用户状态三类行为。定向 3/3、Application/Processes 受影响 106/106、C# 全量 338/338、Python 29/29、compileall 0、Release x64 0 警告/0 错误；证据目录 `artifacts/runs/csharp_non_update_gaps_20261020/review03-status`。未执行真实键盘刷新审计。
-`n- REVIEW-03 提交/推送：独立提交 b8e783e，origin/fix/non-update-gaps-20261020 推送返回 0；回退命令 git revert b8e783e。当前进入 REVIEW-05 当前用户未选择文案。
-`n- REVIEW-05 RED：新增七个当前用户动作的真实分派测试，确认现有共用入口仍返回旧文案；结果见 review05-text/red。
+
+- REVIEW-03 提交/推送：独立提交 b8e783e，origin/fix/non-update-gaps-20261020 推送返回 0；回退命令 git revert b8e783e。当前进入 REVIEW-05 当前用户未选择文案。
+
+- REVIEW-05 RED：新增七个当前用户动作的真实分派测试，确认现有共用入口仍返回旧文案；结果见 review05-text/red。
 
 - REVIEW-05 red：命令 `dotnet test csharp\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review05-text\bin\ --logger trx;LogFileName=red.trx --results-directory D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review05-text --filter FullyQualifiedName~CurrentSandboxSelectionTextRuntimeContractTests`；返回码 1，通过 0、失败 1、跳过 0。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/review05-text/red.log`、`red-result.json`；如为 C# 测试，另有同名 TRX。
 
@@ -2136,15 +2169,18 @@ csharp/
 - REVIEW-05 差异检查：命令 `git diff --check -- REVIEW-05 files`，返回码 0，计数不适用；日志与索引：`artifacts/runs/csharp_non_update_gaps_20261020/review05-text/diff.log`、`diff-result.json`。
 
 - REVIEW-05 完成：共用当前用户动作入口的未选中提示恢复为 Python 文案「请先在用户列表中选中一个用户」，七个动作逐项验证回调未执行。定向 1/1、Application/Processes/SandboxAdmin 受影响 115/115、C# 全量 339/339、Python 29/29、compileall 0、Release x64 0 警告/0 错误；证据目录 `artifacts/runs/csharp_non_update_gaps_20261020/review05-text`。
-`n- REVIEW-05 提交/推送：独立提交 d133117，origin/fix/non-update-gaps-20261020 推送返回 0；回退命令 git revert d133117。当前进入 REVIEW-06 更新检查/启动反馈。
-`n- REVIEW-06 RED：新增手动检查清理旧提示/检查中状态与 updater 准备失败反馈的运行时契约，先运行定向测试确认当前实现失败；结果见 review06-update-ui/red。
+
+- REVIEW-05 提交/推送：独立提交 d133117，origin/fix/non-update-gaps-20261020 推送返回 0；回退命令 git revert d133117。当前进入 REVIEW-06 更新检查/启动反馈。
+
+- REVIEW-06 RED：新增手动检查清理旧提示/检查中状态与 updater 准备失败反馈的运行时契约，先运行定向测试确认当前实现失败；结果见 review06-update-ui/red。
 
 - REVIEW-06 red：命令 `dotnet test csharp\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review06-update-ui\bin\ --logger trx;LogFileName=red.trx --results-directory D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review06-update-ui --filter FullyQualifiedName~UpdateFeedbackRuntimeContractTests`；返回码 1，通过 0、失败 2、跳过 0。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/review06-update-ui/red.log`、`red-result.json`；如为 C# 测试，另有同名 TRX。
 
 - REVIEW-06 green：命令 `dotnet test csharp\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review06-update-ui\bin\ --logger trx;LogFileName=green.trx --results-directory D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review06-update-ui --filter FullyQualifiedName~UpdateFeedbackRuntimeContractTests`；返回码 1，通过 1、失败 1、跳过 0。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/review06-update-ui/green.log`、`green-result.json`；如为 C# 测试，另有同名 TRX。
 
 - REVIEW-06 green2：命令 `dotnet test csharp\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review06-update-ui\bin\ --logger trx;LogFileName=green2.trx --results-directory D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review06-update-ui --filter FullyQualifiedName~UpdateFeedbackRuntimeContractTests`；返回码 0，通过 2、失败 0、跳过 0。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/review06-update-ui/green2.log`、`green2-result.json`；如为 C# 测试，另有同名 TRX。
-`n- REVIEW-06 初次 GREEN 返回码 1、通过 1、失败 1：测试窗体未调用 Show，导致仅可见性断言失败，属于夹具问题，不计产品回归。补调用 Show 后 green2 返回码 0、通过 2、失败 0；日志/TRX 在 review06-update-ui。
+
+- REVIEW-06 初次 GREEN 返回码 1、通过 1、失败 1：测试窗体未调用 Show，导致仅可见性断言失败，属于夹具问题，不计产品回归。补调用 Show 后 green2 返回码 0、通过 2、失败 0；日志/TRX 在 review06-update-ui。
 
 - REVIEW-06 affected：命令 `dotnet vstest D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review06-update-ui\bin\x64\Release\net48\ShaheLauncher.Tests.dll /Platform:x64 /Logger:trx;LogFileName=affected.trx /ResultsDirectory:D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\review06-update-ui /TestCaseFilter:TestCategory=Application|TestCategory=Updates`；返回码 0，通过 136、失败 0、跳过 0。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/review06-update-ui/affected.log`、`affected-result.json`；如为 C# 测试，另有同名 TRX。
 
@@ -2161,16 +2197,20 @@ csharp/
 - REVIEW-06 差异检查：命令 `git diff --check -- REVIEW-06 files`，返回码 0，计数不适用；日志与索引：`artifacts/runs/csharp_non_update_gaps_20261020/review06-update-ui/diff.log`、`diff-result.json`。
 
 - REVIEW-06 完成：手动检查更新先记录、隐藏旧提示并显示检查中状态；更新器准备、启动成功、不可用和异常路径恢复 Python 状态/日志/标题/说明，并设置工作目录。定向 2/2、Application/Updates 受影响 136/136、C# 全量 341/341、Python 29/29、Python 文案探针 7/7、compileall 0、Release x64 0 警告/0 错误；证据目录 `artifacts/runs/csharp_non_update_gaps_20261020/review06-update-ui`。未启动真实更新器，真实发布验收仍在 AUDIT-07。
-`n- REVIEW-06 提交/推送：独立提交 ed6cb3c，origin/fix/non-update-gaps-20261020 推送返回 0；回退命令 git revert ed6cb3c。当前进入 VOICE-02 读屏配置与 lib 运行时目录。
-`n- VOICE-02 RED：新增 lib 配置回退和 PATH 运行时契约，先运行定向测试确认当前 C# 缺失；结果见 artifacts/runs/csharp_non_update_gaps_20261020/voice02/red。
+
+- REVIEW-06 提交/推送：独立提交 ed6cb3c，origin/fix/non-update-gaps-20261020 推送返回 0；回退命令 git revert ed6cb3c。当前进入 VOICE-02 读屏配置与 lib 运行时目录。
+
+- VOICE-02 RED：新增 lib 配置回退和 PATH 运行时契约，先运行定向测试确认当前 C# 缺失；结果见 artifacts/runs/csharp_non_update_gaps_20261020/voice02/red。
 
 - VOICE-02 red：命令 `dotnet test csharp\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\voice02\bin\ --logger trx;LogFileName=red.trx --results-directory D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\voice02 --filter FullyQualifiedName~ReadsPackagedReaderIniDefaultsFromLibDirectory|FullyQualifiedName~AddsLibDirectoryToPathBeforeLoadingAssistBackend`；返回码 1，计数不适用。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/voice02/red.log`、`red-result.json`；如为 C# 测试，另有同名 TRX。
-`n- VOICE-02 RED 初次返回为测试夹具缺少 ShaheLauncher.Core.Speech 引用，未执行测试；已补既有命名空间引用后重跑。
+
+- VOICE-02 RED 初次返回为测试夹具缺少 ShaheLauncher.Core.Speech 引用，未执行测试；已补既有命名空间引用后重跑。
 
 - VOICE-02 red-valid：命令 `dotnet test csharp\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\voice02\bin\ --logger trx;LogFileName=red-valid.trx --results-directory D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\voice02 --filter FullyQualifiedName~ReadsPackagedReaderIniDefaultsFromLibDirectory|FullyQualifiedName~AddsLibDirectoryToPathBeforeLoadingAssistBackend`；返回码 1，通过 0、失败 2、跳过 0。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/voice02/red-valid.log`、`red-valid-result.json`；如为 C# 测试，另有同名 TRX。
 
 - VOICE-02 green：命令 `dotnet test csharp\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\voice02\bin\ --logger trx;LogFileName=green.trx --results-directory D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\voice02 --filter FullyQualifiedName~ReadsPackagedReaderIniDefaultsFromLibDirectory|FullyQualifiedName~AddsLibDirectoryToPathBeforeLoadingAssistBackend`；返回码 0，通过 2、失败 0、跳过 0。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/voice02/green.log`、`green-result.json`；如为 C# 测试，另有同名 TRX。
-`n- VOICE-02 GREEN：lib INI 回退与 PATH 运行时定向测试返回码 0，通过 2、失败 0、跳过 0；日志/TRX 在 artifacts/runs/csharp_non_update_gaps_20261020/voice02/green。
+
+- VOICE-02 GREEN：lib INI 回退与 PATH 运行时定向测试返回码 0，通过 2、失败 0、跳过 0；日志/TRX 在 artifacts/runs/csharp_non_update_gaps_20261020/voice02/green。
 
 - VOICE-02 affected：命令 `dotnet vstest D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\voice02\bin\x64\Release\net48\ShaheLauncher.Tests.dll /Platform:x64 /Logger:trx;LogFileName=affected.trx /ResultsDirectory:D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\voice02 /TestCaseFilter:TestCategory=Speech|TestCategory=Application|TestCategory=Updates`；返回码 0，通过 167、失败 0、跳过 0。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/voice02/affected.log`、`affected-result.json`；如为 C# 测试，另有同名 TRX。
 
@@ -2207,7 +2247,8 @@ csharp/
 - AUDIT-01 启动/关闭最终烟雾：使用隔离 show_tray=false 和 WM_CLOSE fallback，返回码 3；结果 `artifacts/runs/csharp_non_update_gaps_20261020/audit01/startup-final/startup-window-smoke.json`。覆盖句柄、标题、启动耗时、关闭方法、退出码；不覆盖定位/键盘/读屏。
 
 - AUDIT-01 启动烟雾最终复核（扫描完成等待）：返回码 3；结果 `artifacts/runs/csharp_non_update_gaps_20261020/audit01/startup-final2/startup-window-smoke.json`。首次初始化竞态已由探针等待扫描结果消除；仍只覆盖启动/句柄/标题/正常关闭。
-`n- AUDIT-01 有效 RED：首次隔离发布目录关闭返回 .NET Runtime 1026，事件堆栈为 Application.Run/Control.CreateHandle/ObjectDisposedException；新增 Program 首次显示时机契约，先运行定向测试确认当前入口未延迟显示。证据在 audit01/startup-final2 与 MainFormApplicationContractTests。
+
+- AUDIT-01 有效 RED：首次隔离发布目录关闭返回 .NET Runtime 1026，事件堆栈为 Application.Run/Control.CreateHandle/ObjectDisposedException；新增 Program 首次显示时机契约，先运行定向测试确认当前入口未延迟显示。证据在 audit01/startup-final2 与 MainFormApplicationContractTests。
 
 - VOICE-02 audit01-red：命令 `dotnet test csharp\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\voice02\bin\ --logger trx;LogFileName=audit01-red.trx --results-directory D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\voice02 --filter FullyQualifiedName~ProgramDefersFirstShowUntilApplicationRun`；返回码 1，通过 0、失败 1、跳过 0。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/voice02/audit01-red.log`、`audit01-red-result.json`；如为 C# 测试，另有同名 TRX。
 
@@ -2224,7 +2265,8 @@ csharp/
 - AUDIT-01 启动烟雾最终复核（就绪标记）：返回码 3；结果 `artifacts/runs/csharp_non_update_gaps_20261020/audit01/startup-after-program-fix3/startup-window-smoke.json`。
 
 - AUDIT-01 启动烟雾最终复核（关闭 fallback）：返回码 0；结果 `artifacts/runs/csharp_non_update_gaps_20261020/audit01/startup-after-program-fix4/startup-window-smoke.json`。
-`n- AUDIT-01 有效 RED/GREEN 结论：首次启动关闭异常来自 Program 在 Application.Run 前调用 InitializeApplication(true) 造成首次初始化竞态；将首次显示延迟到 Application.Run 后，隔离烟雾最终返回码 0、主窗口句柄/标题/正常退出通过。中间模态框、配置和关闭消息均已在探针中隔离/校准，未修改用户安装目录。
+
+- AUDIT-01 有效 RED/GREEN 结论：首次启动关闭异常来自 Program 在 Application.Run 前调用 InitializeApplication(true) 造成首次初始化竞态；将首次显示延迟到 Application.Run 后，隔离烟雾最终返回码 0、主窗口句柄/标题/正常退出通过。中间模态框、配置和关闭消息均已在探针中隔离/校准，未修改用户安装目录。
 
 - VOICE-02 audit01-affected：命令 `dotnet vstest D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\voice02\bin\x64\Release\net48\ShaheLauncher.Tests.dll /Platform:x64 /Logger:trx;LogFileName=audit01-affected.trx /ResultsDirectory:D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\voice02 /TestCaseFilter:TestCategory=Application|TestCategory=Lifecycle|TestCategory=Tray`；返回码 0，通过 120、失败 0、跳过 0。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/voice02/audit01-affected.log`、`audit01-affected-result.json`；如为 C# 测试，另有同名 TRX。
 
@@ -2239,10 +2281,12 @@ csharp/
 - AUDIT-01 差异检查：命令 `git diff --check -- AUDIT01 files`，返回码 0，计数不适用；日志 `artifacts/runs/csharp_non_update_gaps_20261020/audit01/diff.log`。
 
 - AUDIT-01 完成：隔离发布目录启动取得主窗口句柄/标题，等待就绪后正常退出返回码 0；首次关闭异常定位为 Program 在 Application.Run 前显示窗体的初始化竞态，已改为 InitializeApplication(false) 后创建托盘再进入消息循环，并用真实隔离烟雾复核。工具合约 6/6、Application/Lifecycle/Tray 受影响 120/120、C# 全量 344/344、Python 29/29、compileall 0、Release x64 0 警告/0 错误；证据目录 `artifacts/runs/csharp_non_update_gaps_20261020/audit01`。定位、多窗口和键盘/读屏仍未验证。
-`n- AUDIT-02 开始：建立路径记忆备注/删除/清空/上下文菜单证据目录，先运行受影响契约；真实 UI 输入仅在取得有效句柄和焦点证据后计入。
+
+- AUDIT-02 开始：建立路径记忆备注/删除/清空/上下文菜单证据目录，先运行受影响契约；真实 UI 输入仅在取得有效句柄和焦点证据后计入。
 
 - AUDIT-02 affected：命令 `dotnet vstest D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\audit02\bin\x64\Release\net48\ShaheLauncher.Tests.dll /Platform:x64 /Logger:trx;LogFileName=affected.trx /ResultsDirectory:D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\audit02 /TestCaseFilter:TestCategory=AppPaths|TestCategory=SettingsService|TestCategory=Application`；返回码 1，计数不适用。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/audit02/affected.log`、`affected-result.json`；如为 C# 测试，另有同名 TRX。
-`n- AUDIT-02 affected 初次未执行：隔离 audit02 输出目录尚未构建，vstest 找不到程序集；不计产品结果，先执行隔离 Release 构建。
+
+- AUDIT-02 affected 初次未执行：隔离 audit02 输出目录尚未构建，vstest 找不到程序集；不计产品结果，先执行隔离 Release 构建。
 
 - AUDIT-02 release：命令 `dotnet build csharp\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\audit02\bin\`；返回码 0，计数不适用。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/audit02/release.log`、`release-result.json`；如为 C# 测试，另有同名 TRX。
 
@@ -2259,12 +2303,14 @@ csharp/
 - AUDIT-02 完成：现行 Release 隔离启动加载 999 条 JSON 路径历史，窗口/就绪/自然退出/无残留均通过；C# 备注、当前删除、全部清空、上下文菜单和数量限制契约 32/32，Python 29/29，compileall 0，隔离 Release 0 警告/0 错误。真实备注/删除/清空键盘输入未取得稳定焦点证据，仍列为 AUDIT-04/08 风险；不把历史 UI 日志替代本轮结论。证据目录 `artifacts/runs/csharp_non_update_gaps_20261020/audit02`。
 
 - AUDIT-02 差异检查：返回码 0，日志 `artifacts/runs/csharp_non_update_gaps_20261020/audit02/diff.log`，计数不适用。
-`n- AUDIT-03 RED：AuditRunner 命令行接受 verify-clean 但运行器返回 unsupported；新增隔离只读运行时契约，要求独立报告且三份输入字节不变。
+
+- AUDIT-03 RED：AuditRunner 命令行接受 verify-clean 但运行器返回 unsupported；新增隔离只读运行时契约，要求独立报告且三份输入字节不变。
 
 - AUDIT-03 red：命令 `dotnet test csharp\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\audit03\bin\ --logger trx;LogFileName=red.trx --results-directory D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\audit03 --filter FullyQualifiedName~VerifyCleanProducesReadOnlyOwnershipReport`；返回码 1，通过 0、失败 1、跳过 0。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/audit03/red.log`、`red-result.json`；如为 C# 测试，另有同名 TRX。
 
 - AUDIT-03 green：命令 `dotnet test csharp\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\audit03\bin\ --logger trx;LogFileName=green.trx --results-directory D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\audit03 --filter FullyQualifiedName~VerifyCleanProducesReadOnlyOwnershipReport`；返回码 1，通过 0、失败 1、跳过 0。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/audit03/green.log`、`green-result.json`；如为 C# 测试，另有同名 TRX。
-`n- AUDIT-03 首次 GREEN 中 verify-clean 已生成只读报告且输入未变，但测试按小写 JSON 属性断言失败；JavaScriptSerializer 输出模型属性为 `Kind`，修正测试断言后重跑，不改生产行为。
+
+- AUDIT-03 首次 GREEN 中 verify-clean 已生成只读报告且输入未变，但测试按小写 JSON 属性断言失败；JavaScriptSerializer 输出模型属性为 `Kind`，修正测试断言后重跑，不改生产行为。
 
 - AUDIT-03 green2：命令 `dotnet test csharp\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\audit03\bin\ --logger trx;LogFileName=green2.trx --results-directory D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\audit03 --filter FullyQualifiedName~VerifyCleanProducesReadOnlyOwnershipReport`；返回码 0，通过 1、失败 0、跳过 0。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/audit03/green2.log`、`green2-result.json`；如为 C# 测试，另有同名 TRX。
 
@@ -2279,7 +2325,8 @@ csharp/
 - AUDIT-03 full：命令 `dotnet test csharp\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\audit03\bin\ --logger trx;LogFileName=full.trx --results-directory D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\audit03`；返回码 0，通过 345、失败 0、跳过 0。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/audit03/full.log`、`full-result.json`；如为 C# 测试，另有同名 TRX。
 
 - AUDIT-03 真实只读 verify-clean：返回码 3；目标、配置、Sandboxie.ini 使用精确 SHA-256，报告路径见 `artifacts/runs/csharp_non_update_gaps_20261020/audit03/verify-clean.log` 与生成的 `auditrunner-verify-clean-*.json`。返回 blocked 时只代表清洁门禁未满足，不执行清理。
-`n- AUDIT-03 后续 RED：batch-rename/batch-delete 命令已登记但运行器无对应方法；新增最终阶段运行时契约和重命名后所有权状态校验。
+
+- AUDIT-03 后续 RED：batch-rename/batch-delete 命令已登记但运行器无对应方法；新增最终阶段运行时契约和重命名后所有权状态校验。
 
 - AUDIT-03 final-stages-red：命令 `dotnet test csharp\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\audit03\bin\ --logger trx;LogFileName=final-stages-red.trx --results-directory D:\mycodex\git\artifacts\runs\csharp_non_update_gaps_20261020\audit03 --filter FullyQualifiedName~LifecycleRenameAndDeleteStagesAreImplementedByCompiledRunner`；返回码 1，通过 0、失败 1、跳过 0。日志与命令索引：`artifacts/runs/csharp_non_update_gaps_20261020/audit03/final-stages-red.log`、`final-stages-red-result.json`；如为 C# 测试，另有同名 TRX。
 
@@ -5187,7 +5234,17 @@ csharp/
 - App首轮GREEN未通过：`test.ps1 -Stage app-green -Filter FullyQualifiedName~AssistSpeechMenuRuntimeContractTests` 退出1，总计26、通过25、失败1、跳过0。仅固定刷新快捷键（MainForm 的 `refresh` 分派）未走手动刷新朗读回调；菜单、列表F5、置顶成功/失败、进程刷新、音量菜单/快捷键、设置开关及全选/全不选静默均通过。日志/TRX/计数 `artifacts/runs/assist_speech_results_20261112/app-green/`。
 - App接线GREEN复验：固定刷新快捷键补到手动刷新结果回调后，`test.ps1 -Stage app-green-2 -Filter FullyQualifiedName~AssistSpeechMenuRuntimeContractTests` 退出0，总计26、通过26、失败0、跳过0。菜单、快捷键和列表F5进真实操作路径；置顶成功/保存失败、用户/进程手动刷新完成与失败、无选择提示、开关立即生效均通过；全选/全都不选仍0条辅助朗读。证据 `artifacts/runs/assist_speech_results_20261112/app-green-2/`。
 - App GREEN 后同步前再次校验：8个既有目标文件在主目录仍与本轮前快照SHA256一致，4个新测试文件在主目录不存在；退出0，避免覆盖用户期间的无关改动。校验结果 `artifacts/runs/assist_speech_results_20261112/pre-sync-current-check.json`。
-
+- 受影响回归GREEN：在同步后的主工作区运行 `test.ps1 -Stage affected`，筛选本轮 Speech/Process/Launch/App、菜单、设置和既有相关契约，退出0，总计204、通过204、失败0、跳过0。完整筛选参数、日志、TRX和结果 `artifacts/runs/assist_speech_results_20261112/affected/`。
+- 目标源码/测试文件编码检查：读取本轮12个C#文件并检查UTF-8 replacement character，退出0，replacementCount=0；结果无异常，未修改文件。
+- 当前C#全量GREEN：主工作区执行 `test.ps1 -Stage full -Filter ''`，Release x64、无Restore、隔离BaseOutputPath，退出0，总计657、通过657、失败0、跳过0，耗时41秒；包含本轮新增辅助朗读和启动/进程结果契约。证据 `artifacts/runs/assist_speech_results_20261112/full/`（test.log、tests.trx、result.json）。这只是自动化全量，不替代真实键盘、读屏听感、运行中沙盒及公开包验收。
+- Release x64构建GREEN：在主工作区执行 `dotnet build csharp/ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=artifacts/runs/assist_speech_results_20261112/release/bin/`，退出0，警告0、错误0；日志和结果 `artifacts/runs/assist_speech_results_20261112/release/build.log`、`result.json`，输出隔离且未停止用户程序。
+- `git diff --check` 首次执行退出2：除既有LF/CRLF提示外，仅报告 `PROJECT_STRUCTURE.md:5194: new blank line at EOF`，未发现代码空白错误；该文档空行随后移除，待复验。
+- `git diff --check` 复验退出0；仅保留Git的既有LF/CRLF换行提示，无空白错误。证据 `artifacts/runs/assist_speech_results_20261112/diff-check-final2.log`、`diff-check-final2-result.json`。
+- 审查异常边界RED首次执行未形成有效测试：新增2项回归后，`test.ps1 -Stage review-red -Filter 'FullyQualifiedName~CallbackFailureAfterSuccessfulStartStillCompletesTheLaunchResult|FullyQualifiedName~SuccessfulVolumeChangeStillSpeaksWhenRememberedVolumeCannotBeSaved'` 退出1，产品编译未完成，原因是新增启动测试遗漏 `System.Threading.Tasks` using（1条CS0246）；不是产品结论。日志 `artifacts/runs/assist_speech_results_20261112/review-red/`，先补测试编译依赖。
+- 审查异常边界有效RED：修正测试编译依赖后，`test.ps1 -Stage review-red-2 -Filter 'FullyQualifiedName~CallbackFailureAfterSuccessfulStartStillCompletesTheLaunchResult|FullyQualifiedName~SuccessfulVolumeChangeStillSpeaksWhenRememberedVolumeCannotBeSaved'` 退出1，总计2、通过0、失败2、跳过0。复现：启动成功后GetVolumeMemoryKey异常使Task.WaitAll抛出、无完成收尾；音量实际改为55%后SaveSettings异常导致最终朗读丢失。证据 `artifacts/runs/assist_speech_results_20261112/review-red-2/`。
+- 审查修复GREEN首次执行未成：`test.ps1 -Stage review-green -Filter 'FullyQualifiedName~CallbackFailureAfterSuccessfulStartStillCompletesTheLaunchResult|FullyQualifiedName~SuccessfulVolumeChangeStillSpeaksWhenRememberedVolumeCannotBeSaved'` 退出1，产品编译失败2条CS1061；ProcessActionCallbacks没有Log属性，新增保存失败记录调用尚未接入回调。未形成产品测试结论。日志 `artifacts/runs/assist_speech_results_20261112/review-green/`。
+- 审查修复定向复验仍有1项测试夹具问题：`review-green-2` 编译通过，2总计1通过1失败；启动异常测试中 `RunLaunchTaskAsync` 已在线程内完成回调，测试随后再次调用Complete造成重复朗读，非产品失败。音量保存失败回归已通过。修正测试避免重复完成回调后再复验。证据 `artifacts/runs/assist_speech_results_20261112/review-green-2/`。
+- 审查异常边界GREEN：修正完成回调测试夹具后，`test.ps1 -Stage review-green-3 -Filter 'FullyQualifiedName~CallbackFailureAfterSuccessfulStartStillCompletesTheLaunchResult|FullyQualifiedName~SuccessfulVolumeChangeStillSpeaksWhenRememberedVolumeCannotBeSaved'` 退出0，总计2、通过2、失败0、跳过0。启动成功后的非启动回调异常现在仍能清理状态并播报最终结果；音量实际修改后保存记忆失败仍播报真实55%，状态单独说明设置保存失败。证据 `artifacts/runs/assist_speech_results_20261112/review-green-3/`。
 - 复审修复同步核对：上一轮先发现5个目标文件仍与隔离工作树不同，随后已完成复制；本次按SHA256再次核对 `MainForm.cs`、`ProcessActionService.cs`、`LaunchScheduler.cs` 及2个新增异常回归测试文件，5/5一致，退出0。证据 `artifacts/runs/assist_speech_results_20261112/review-sync-final.json`。
 - 复审后受影响回归：执行 `artifacts/runs/assist_speech_results_20261112/test.ps1 -Stage affected-post-review -Filter 'FullyQualifiedName~AssistSpeechMenuRuntimeContractTests|FullyQualifiedName~AssistSpeechQueueContractTests|FullyQualifiedName~ProcessAssistResultsContractTests|FullyQualifiedName~LaunchAssistResultsContractTests|FullyQualifiedName~SpeechServiceContractTests|FullyQualifiedName~SpeechSelectionRuntimeContractTests|FullyQualifiedName~ProcessActionServiceContractTests|FullyQualifiedName~ProcessAudioAsyncContractTests|FullyQualifiedName~CloseProcessFeedbackRuntimeContractTests|FullyQualifiedName~ProcessMenuRuntimeContractTests|FullyQualifiedName~MainFormApplicationContractTests|FullyQualifiedName~UiControlsCSharpContractTests|FullyQualifiedName~LaunchSchedulerContractTests'`，退出0，总计206、通过206、失败0、跳过0，耗时17秒。新增异常边界、辅助朗读菜单/快捷键、进程和启动结果及既有回归全部通过；证据 `artifacts/runs/assist_speech_results_20261112/affected-post-review/`。
 - 复审后C#全量测试：执行 `artifacts/runs/assist_speech_results_20261112/test.ps1 -Stage full-post-review`，Release x64、无Restore、隔离BaseOutputPath，退出0，总计659、通过659、失败0、跳过0，耗时38秒。证据 `artifacts/runs/assist_speech_results_20261112/full-post-review/`。
@@ -5196,3 +5253,447 @@ csharp/
 - 计划更新后最终差异门禁：再次执行 `git diff --check`，退出0；仍只有既有工作区LF/CRLF转换提示，没有空白错误。证据 `artifacts/runs/assist_speech_results_20261112/diff-check-final/diff-check.log`、`result.json`。
 - 辅助朗读功能独立提交并推送：仅本轮14个源文件、测试文件、当前计划和项目结构记录已暂存，`git diff --cached --check`退出0；提交 `0800cf2b01912706c2ade9a71871ca9f55cbf7f0`（`feat: add concise assist speech results`）已推送到 GitHub `沙河批量打开器`，push退出0。回退命令 `git revert 0800cf2`。远端核对退出0，分支头与提交一致；证据 `artifacts/runs/assist_speech_results_20261112/remote-verify.log`、`remote-verify.json`。本轮未更新公开包或GitCode。
 - 计划与交付记录收尾：文档提交 `d30f119b2b0a531a70573a3817c191153c703cb5`（`docs: record assist speech delivery`）已推送，远端核对退出0且当时分支头为该提交；证据 `artifacts/runs/assist_speech_results_20261112/remote-final-verify.log`、`remote-final-verify.json`。本轮源码提交仍可用 `git revert 0800cf2` 回退，文档提交可用 `git revert d30f119` 回退。
+- GITCODE-PUBLIC-20261113 发布准备：使用已通过本轮 Release x64 构建的当前 C# 输出执行 `dotnet publish csharp/ShaheLauncher.App/ShaheLauncher.App.csproj --configuration Release --no-build --no-restore --property:Platform=x64 --property:BaseOutputPath=artifacts/runs/assist_speech_results_20261112/release-post-review/bin/ --property:IncludeLegacyUpdateCompatibility=false --output artifacts/runs/gitcode_public_4.0.51_20261113/publish`，退出0，发布目录已生成。日志和结果 `artifacts/runs/gitcode_public_4.0.51_20261113/publish.log`、`publish-result.json`。
+- GITCODE-PUBLIC-20261113 包门禁：生成 4.0.51 绿色包 `artifacts/runs/gitcode_public_4.0.51_20261113/delivery/shahe-bulk-launcher-4.0.51-win-x64.zip`，打包退出0，大小 `3022112` 字节，SHA256 `2E066EBB91CAD07D0F0014EC5D131A08B0077D8A059480C6E4DD6DB344E9DB79`。`Configurations/`、`logs/`为空，未包含 Python、测试程序集、PDB 或独立 updater；主EXE SHA256 `385FADB80D6E6DAB168B1DC66BC1BA7DC2493DCADE13086D21A7AA0D208141FB`，Core DLL SHA256 `D8A42D5B496316E1EE14C0CB11C312894778D209CC2678CB473F6F5FF9B08B45`。证据 `artifacts/runs/gitcode_public_4.0.51_20261113/package.log`、`package-result.json`。
+- GITCODE-PUBLIC-20261113 GitCode仓库准备：匿名/已配置凭据克隆 `https://gitcode.com/childhood123/shahe-bulk-launcher-releases.git` 成功，退出0；本地发布仓库工作树干净，当前远端基线记录在 `artifacts/runs/gitcode_public_4.0.51_20261113/gitcode-clone-result.json`、`gitcode-clone.log`。下一步仅向其 `main` 分支提交本轮 ZIP。
+- GITCODE-PUBLIC-20261113 包文件暂存：将新包复制到发布仓库并按 SHA256/大小复核，文件 `shahe-bulk-launcher-4.0.51-win-x64.zip` 为 `3022112` 字节、SHA256 `2E066EBB91CAD07D0F0014EC5D131A08B0077D8A059480C6E4DD6DB344E9DB79`；`git diff --cached --check` 退出0，暂存清单只有该ZIP。证据 `artifacts/runs/gitcode_public_4.0.51_20261113/package-staged-result.json`。
+- GITCODE-PUBLIC-20261113 包提交：GitCode发布仓库提交 `11cd467`（`release: publish 4.0.51 package`）成功，提交只包含 `shahe-bulk-launcher-4.0.51-win-x64.zip`；证据 `artifacts/runs/gitcode_public_4.0.51_20261113/package-commit.log`、`package-commit-result.json`。提交回退命令为 `git revert 11cd467`，尚未推送前不更新在线清单。
+- GITCODE-PUBLIC-20261113 ZIP推送：`git push origin main` 退出0，GitCode远端从 `7a0f156` 更新到 `11cd467`。已读取远端提交中的 blob `ab15c3308fc9055921d01d9995d4dcf2e9de8bed`，内容地址为 `https://raw.gitcode.com/childhood123/shahe-bulk-launcher-releases/blobs/ab15c3308fc9055921d01d9995d4dcf2e9de8bed/shahe-bulk-launcher-4.0.51-win-x64.zip`；证据 `artifacts/runs/gitcode_public_4.0.51_20261113/package-push.log`、`package-push-result.json`、`package-remote-identity.json`。在线清单仍保持4.0.50，待本轮清单提交。
+- GITCODE-PUBLIC-20261113 清单生成：本地生成并解析 `update.json` 成功，退出0；清单版本为4.0.51，包地址指向已推送 blob，大小 `3022112` 字节，SHA256 `2E066EBB91CAD07D0F0014EC5D131A08B0077D8A059480C6E4DD6DB344E9DB79`，内容校验有效但尚未推送。证据 `artifacts/runs/gitcode_public_4.0.51_20261113/manifest-staged-result.json`。
+- GITCODE-PUBLIC-20261113 清单提交：`update.json` 的 staged diff check 退出0，提交 `c087c23`（`release: update 4.0.51 manifest`）成功；本地提交只修改清单中的版本、说明和4.0.51包引用，尚未推送。证据 `artifacts/runs/gitcode_public_4.0.51_20261113/manifest-commit.log`、`manifest-commit-result.json`，回退命令 `git revert c087c23`。
+- GITCODE-PUBLIC-20261113 清单推送：`git push origin main` 退出0，远端从 `11cd467` 更新到 `c087c23`；证据 `artifacts/runs/gitcode_public_4.0.51_20261113/manifest-push.log`、`manifest-push-result.json`。首次匿名在线校验读取 `update.json?t=<当前时间戳>` 返回 HTTP 403，未把在线验证写成通过；失败结果和请求日志 `artifacts/runs/gitcode_public_4.0.51_20261113/online-verify-result.json`、`online-manifest-download.log`。
+- GITCODE-PUBLIC-20261113 在线端点诊断：受控请求矩阵重新读取同一公开 `update.json`，普通 curl、生产 User-Agent、浏览器 User-Agent、Referer、无时间戳和 `no-cache` 六种请求均返回 HTTP 200，响应均为568字节，退出0。首次403属于单次请求环境/策略波动，未改变远端内容；证据 `artifacts/runs/gitcode_public_4.0.51_20261113/online-retry-matrix/matrix-result.json` 及各请求头/响应体。
+- GITCODE-PUBLIC-20261113 在线下载初次断言：清单 HTTP 200、版本4.0.51，ZIP HTTP 200、下载退出0、大小3022112、实际SHA256 `2E066EBB91CAD07D0F0014EC5D131A08B0077D8A059480C6E4DD6DB344E9DB79`，远端main为 `c087c23`；但验证脚本的期望哈希字符串误写一字符，最终布尔断言退出1。该结果不是远端或包失败，保留为无效夹具失败，证据 `artifacts/runs/gitcode_public_4.0.51_20261113/online-final-result.json`。
+- GITCODE-PUBLIC-20261113 在线最终校验：修正验证夹具的期望哈希后，对已下载的公开清单和 ZIP 复核退出0，版本4.0.51、包大小3022112、清单SHA256和下载SHA256均为 `2E066EBB91CAD07D0F0014EC5D131A08B0077D8A059480C6E4DD6DB344E9DB79`，远端main为 `c087c23`；ZIP共16项，`Configurations/`和`logs/`各1个空目录，禁止文件0项。证据 `artifacts/runs/gitcode_public_4.0.51_20261113/online-final-corrected-result.json`、`online-final-update.json`、`online-final-package.zip`。本轮公开包发布完成，包回退 `git revert 11cd467`，清单回退 `git revert c087c23`。
+- GITCODE-PUBLIC-20261113 收尾门禁：GitCode发布仓库工作树干净，远端 `main` 为 `c087c23779e1d21a5b24d146f2a658997d3c6685`；主项目 `git diff --check` 退出0，仅有既有LF/CRLF转换提示，无空白错误。证据 `artifacts/runs/gitcode_public_4.0.51_20261113/project-diff-final-result.json`、`project-diff-final.log`。
+
+### PACKAGE-LAYOUT-LOCAL-20261113 续办与证据更正
+
+- 重新读取活动计划、原TRX/日志和相关源码。全量测试的编号格式断言失败与单项诊断的窗口句柄异常均保留；现有证据不足以认定两者同一根因，也不足以排除本轮变更影响。此前“属于既有夹具问题、不是改名问题”的确定判断撤回；当前仍有未通过项，不满足活动计划全量通过标准。
+- Release原始 `release/build.log` 明确为0个警告、0个错误、退出0；同目录 `result.json` 的 warnings/errors=1 是按关键词匹配行数生成的错误元数据，并非编译诊断数。原记录不覆盖，以原始日志为准。
+- 旧烟雾只证明隔离进程短时存活，未采集主窗口内容，且强制清理，不能认定主窗口可用或正常退出通过。将通过授权桌面工具补查，不使用旧脚本的关闭窗口方法。
+- 本轮未进行 GitCode 上传或在线清单写入；本地发布克隆的HEAD只能证明本地副本状态，不能作为新一次远端核验。此前“本地HEAD证明在线未改变”的推断撤回。保持用户“不推新版”的范围。
+- 桌面补验：通过 `node_repl` 的 `sky.launch_app` 启动新鲜解压的 `artifacts/runs/package_layout_local_20261113/smoke-ui-followup/沙河批量打开器.exe`，PID 7660；`sky.get_window_state(include_screenshot:false, include_text:true)` 实际读取到“扫描成功”和Sandboxie安装位置，未进入主窗口。首次点击前缺少geometry，工具报 `CUA_GEOMETRY_UNAVAILABLE`；按工具要求重新观察截图时报 `CUA_EXECUTION_FAILED`，恢复枚举报 `CUA_TURN_NOT_ACTIVE`，未重复输入或使用shell UI自动化。精确核对PID及路径后强制清理，清理退出0、残留0；主窗口及正常退出仍未验收，不计成功。结果 `artifacts/runs/package_layout_local_20261113/smoke-ui-followup-result.json`。本轮只补未通过项，未重复定向/全量测试；本地包仍是待完成验收的候选。
+- 续办收尾：活动计划按实际结果恢复全量与完整烟雾待办，未改完成标准；当前阅读入口已纠正为本地布局计划。严格UTF-8解码和替换字符检查通过，`git diff --check -- PROJECT_STRUCTURE.md csharp` 退出0；证据 `artifacts/runs/package_layout_local_20261113/continuation-doc-check-result.json`、`continuation-diff-check.log`。本次续办未新增生产源码修改、未提交或推送、未再次运行已通过测试。
+
+### FULL-ACCEPTANCE-20261113：当前全软件压力与验收续办
+
+- 用户明确重新要求全软件压力测试和完整验收。本次复用已确认的全功能计划、负载与逐组记录规则；三名子代理只读核查动作入口、证据覆盖和单项失败，主代理负责串行执行。当前目标为含Core.dll且无主EXE配置文件的本地候选及对应源码；不推新版，旧停止循环不恢复，不以内部动作调用替代真实输入、读屏或Sandboxie效果。隔离证据目录为 `artifacts/runs/full_acceptance_20261113/`。
+- 初始源码快照 `source-baseline.json`、已有改动 `git-status-before.txt`、主进程快照 `launcher-processes-before.json` 及自启动项备份 `autorun-before.json` 已保存。桌面复核使用本轮 `desktop/portable/沙河批量打开器.exe`，PID1124；读取到启动扫描提示后，只发一次Return，工具报 `CUA_EXECUTION_FAILED`，随后只读恢复报 `CUA_TURN_NOT_ACTIVE`。结果为受阻1、通过0、产品失败0，不继续盲目输入；精确进程清理完毕，自启动项与启动前一致。证据 `artifacts/runs/full_acceptance_20261113/desktop/result.json`，状态码2表示工具受阻；其余不依赖桌面项目继续。
+- 存储压力探针编译：`pwsh -NoProfile -File artifacts/runs/full_acceptance_20261113/run-probe.ps1 -Group storage -Stage build -Attempt 01` 退出0，测试计数不适用。只适配本轮隔离根及Core.dll引用，保留原负载和断言，引用本地候选publish产物且未复制exe.config；证据 `artifacts/runs/full_acceptance_20261113/storage/build-01/command-result.json`、`build.log`。这只证明探针编译，不计业务通过。
+- 存储压力执行：同运行器 `-Group storage -Stage run -Attempt 01 -MaxSeconds 300` 退出1，29场景通过26、失败3、未运行0，耗时163.08秒，PID2208正常结束且无残留。失败为settings-failure-feedback、restore-failure-copy-lock、restore-failure-duplicate-ini，根因待核对当前行为与旧夹具；配置千轮往返及并发、历史千轮、日志20000条、1000文件10轮备份还原等已完成负载。证据 `artifacts/runs/full_acceptance_20261113/storage/run-01/command-result.json`、stdout/stderr日志和data下results.json。失败未抹除，后续只复验失败/未覆盖项。
+- 用户表示暂时不便手工按键，先完成其余测试；真实输入验收保留待办，不继续要求用户配合，也不换用shell UI自动化规避工具阻断。
+- 进程压力探针编译：`pwsh -NoProfile -File artifacts/runs/full_acceptance_20261113/run-probe.ps1 -Group process -Stage build -Attempt 01` 退出0，测试计数不适用，候选Core.dll引用及隔离根已适配。证据 `artifacts/runs/full_acceptance_20261113/process/build-01/command-result.json`、build.log；尚不计功能通过。
+- 存储原失败分类核对：设置服务在写入失败时抛出明确的SettingsSaveException，旧探针未捕获，故未执行后续“文件保留、不得提示成功”断言。还原源码先准备文件及合并INI，再停止服务，copy-lock/duplicate-ini预检失败时零停启是预期保护；旧探针无条件要求restart一次不适用。仅调整本轮探针以检查明确异常及失败反馈，并要求预检失败零服务调用；保留原始失败、原数据/INI/非选中用户保护断言，不改产品。
+- 进程压力执行：同运行器 `-Group process -Stage run -Attempt 01 -MaxSeconds 300` 退出0，13场景全部通过、失败0、未运行0，84.995秒，PID10828正常结束、无残留。1000用户/5000模拟PID的目标集合和当前/全部动作、异常回调、管理及编码/只读/删除查询保护通过；外部进程和音频采用回调，不等于真实沙盒/真实音频验收。证据 `artifacts/runs/full_acceptance_20261113/process/run-01/command-result.json`、stdout.log和data/result.json。
+- 存储诊断探针重新编译：同运行器 `-Group storage -Stage build -Attempt diagnostic` 退出0；只更新本轮夹具的失败反馈/预检服务断言并增加failed-only入口，未改产品或原始结果。证据 `artifacts/runs/full_acceptance_20261113/storage/build-diagnostic/command-result.json`、build.log，测试计数不适用。
+- 存储失败专项补验：同运行器 `-Group storage -Stage run -Attempt diagnostic -Scenario failed-only -MaxSeconds 60` 退出0，仅原3项重新执行、通过3、失败0、未运行0。明确保存失败、文件保留、无虚假成功，预检还原失败保留原数据/INI/未选用户且服务零停启均通过；原29项结果保留，已通过的26项不重复。证据 `artifacts/runs/full_acceptance_20261113/storage/run-diagnostic/command-result.json`、stdout.log、data下results.json。
+- 后台服务压力探针编译：同运行器 `-Group services -Stage build -Attempt 01` 退出0；候选Core.dll和主EXE引用、无exe.config；测试计数不适用。证据 `artifacts/runs/full_acceptance_20261113/services/build-01/command-result.json`、build.log。
+- 后台服务压力执行：同运行器 `-Group services -Stage run -Attempt 01 -MaxSeconds 300` 退出1，6场景通过5、失败1、未运行0；清单1000次、隔离安装20轮、更新偏好20轮、定时目标1000组和多并发批量调度通过。朗读1000请求的输出/去重/关闭后不输出等业务断言通过，唯一旧断言将IsWindowClosing调用次数等同请求数失败；按新增辅助朗读的状态复核代码核对后，只更新测试等待依据为生产队列Task完成，不改业务断言。证据 `artifacts/runs/full_acceptance_20261113/services/run-01/command-result.json`、stdout.log、data/summary.json及speech-1000.json；不计真实网络、定时沙盒启动或实际读屏输出。
+- 朗读诊断探针编译：同运行器 `-Group services -Stage build -Attempt diagnostic` 退出0，计数不适用；移除旧baseline解析回退、使用当前探针目录依赖，队列等待改为实际Task完成且保留输出/重复/关闭和释放断言。证据 `artifacts/runs/full_acceptance_20261113/services/build-diagnostic/command-result.json`、build.log。
+- 朗读失败专项补验：同运行器 `-Group services -Stage run -Attempt diagnostic -Scenario speech-only -MaxSeconds 90` 退出0，通过1、失败0、未运行0；1000请求中750条恰好输出一次、关闭后的250条不输出、后端只加载/释放一次、释放后无输出均通过。未重跑前5个通过场景，未使用实际读屏。证据 `artifacts/runs/full_acceptance_20261113/services/run-diagnostic/command-result.json`、data/speech-1000.json、data/summary.json。
+- UI对象压力编译：同运行器 `-Group ui -Stage build -Attempt 01` 退出0，测试计数不适用。隐藏控件/菜单接线/生命周期/延迟回调探针不发送桌面按键、不Show主窗体、不运行正式初始化、不使用真实剪贴板/沙盒/读屏；不作为真实输入替代。证据 `artifacts/runs/full_acceptance_20261113/ui/build-01/command-result.json`、build.log。
+- UI对象压力执行：同运行器 `-Group ui -Stage run -Attempt 01 -Scenario all -MaxSeconds 2400` 退出1，7场景通过6、失败1、未运行0；PID9728正常结束、无残留，110.05秒。主菜单100轮/2900动作、用户上下文100轮、列表边界、快捷键1000轮及两类延迟回调各1000轮通过；生命周期50轮均执行，但主菜单Disposed事件计数均为0（期望1），不能单据事件计数判资源泄漏。原生HMENU释放需补核对。证据 `artifacts/runs/full_acceptance_20261113/ui/run-01/command-result.json`、data下result.json；控制台中文解码有损，实际JSON证据以UTF-8文件为准。
+- 生命周期原生检查编译：同运行器 `-Group ui -Stage build -Attempt native-lifetime` 退出0；探针在销毁前保存并验证HMENU存在、销毁后要求IsMenu为false，保留Disposed事件计数作为观测。其他原断言不变，不改生产窗口代码。证据 `artifacts/runs/full_acceptance_20261113/ui/build-native-lifetime/command-result.json`、build.log。
+- 生命周期专项补验：同运行器 `-Group ui -Stage run -Attempt native-lifetime -Scenario lifecycle -MaxSeconds 120` 退出0，通过1、失败0、未运行0；50轮隐藏窗体/控件创建销毁、主菜单原生句柄即时释放、其他菜单释放及延迟任务取消通过。主菜单没有Disposed通知的旧记录保留，不能外推长期内存无泄漏或正常UI退出。证据 `artifacts/runs/full_acceptance_20261113/ui/run-native-lifetime/command-result.json`、data下result.json。
+- surface首次编译未执行测试：`-Group surface -Stage build -Attempt 01` 退出1，CS2001；新运行器用于哈希核对的循环覆盖了探针名变量，误找“沙河批量打开器.exe.cs”，属于夹具错误。修正局部变量后重新编译，不计产品失败。证据 `artifacts/runs/full_acceptance_20261113/surface/build-01/command-result.json`、build.log。
+- surface修正编译：`-Group surface -Stage build -Attempt corrected` 退出0，计数不适用；测试依赖取自本地包同次构建，Core与主EXE哈希逐一相等，未混入旧Core.dll。追加本轮辅助朗读结果测试组，每方法/数据行20次；无测试初始化/清理属性需额外调用，但此反射宿主仍只算契约重复验证。证据 `artifacts/runs/full_acceptance_20261113/surface/build-corrected/command-result.json`、build.log。
+
+- surface/settings：`run-probe.ps1 -Group surface -Stage run -Attempt settings -Scenario settings -MaxSeconds 330` 退出0，16方法/数据行各20轮均通过，失败0、未运行0。设置、配置目录及服务契约重复通过，非实际设置窗口操作。证据 `artifacts/runs/full_acceptance_20261113/surface/run-settings/command-result.json`、data/result.json。
+
+- surface/paths：`run-probe.ps1 -Group surface -Stage run -Attempt paths -Scenario paths -MaxSeconds 330` 退出0，25方法/数据行各20轮通过，失败0、未运行0；路径历史、数量边界、对话框文案和模拟剪贴板粘贴契约验证，不计实际文件选择器/系统剪贴板验收。证据 `artifacts/runs/full_acceptance_20261113/surface/run-paths/command-result.json`、data/result.json。
+
+- surface/dialogs：`run-probe.ps1 -Group surface -Stage run -Attempt dialogs -Scenario dialogs -MaxSeconds 330` 退出0，19方法/数据行各20轮，通过19、失败0、未运行0；契约重复验证不等于真实输入/外部效果。命令、PID、超时与清理见 `artifacts/runs/full_acceptance_20261113/surface/run-dialogs/command-result.json`，实际逐用例结果见同目录data/result.json，异常见stdout/stderr日志。
+
+- surface/tray：`run-probe.ps1 -Group surface -Stage run -Attempt tray -Scenario tray -MaxSeconds 330` 退出0，3方法/数据行各20轮，通过3、失败0、未运行0；契约重复验证不等于真实输入/外部效果。命令、PID、超时与清理见 `artifacts/runs/full_acceptance_20261113/surface/run-tray/command-result.json`，实际逐用例结果见同目录data/result.json，异常见stdout/stderr日志。
+
+- surface/groups：`run-probe.ps1 -Group surface -Stage run -Attempt groups -Scenario groups -MaxSeconds 330` 退出0，19方法/数据行各20轮，通过19、失败0、未运行0；契约重复验证不等于真实输入/外部效果。命令、PID、超时与清理见 `artifacts/runs/full_acceptance_20261113/surface/run-groups/command-result.json`，实际逐用例结果见同目录data/result.json，异常见stdout/stderr日志。
+
+- surface/hotkey-actions：`run-probe.ps1 -Group surface -Stage run -Attempt hotkey-actions -Scenario hotkey-actions -MaxSeconds 330` 退出0，6方法/数据行各20轮，通过6、失败0、未运行0；契约重复验证不等于真实输入/外部效果。命令、PID、超时与清理见 `artifacts/runs/full_acceptance_20261113/surface/run-hotkey-actions/command-result.json`，实际逐用例结果见同目录data/result.json，异常见stdout/stderr日志。
+
+- surface/lifecycle-exit：`run-probe.ps1 -Group surface -Stage run -Attempt lifecycle-exit -Scenario lifecycle-exit -MaxSeconds 330` 退出0，15方法/数据行各20轮，通过15、失败0、未运行0；契约重复验证不等于真实输入/外部效果。命令、PID、超时与清理见 `artifacts/runs/full_acceptance_20261113/surface/run-lifecycle-exit/command-result.json`，实际逐用例结果见同目录data/result.json，异常见stdout/stderr日志。
+
+- surface/logging：`run-probe.ps1 -Group surface -Stage run -Attempt logging -Scenario logging -MaxSeconds 330` 退出0，9方法/数据行各20轮，通过9、失败0、未运行0；契约重复验证不等于真实输入/外部效果。命令、PID、超时与清理见 `artifacts/runs/full_acceptance_20261113/surface/run-logging/command-result.json`，实际逐用例结果见同目录data/result.json，异常见stdout/stderr日志。
+
+- surface/reader-selection：`run-probe.ps1 -Group surface -Stage run -Attempt reader-selection -Scenario reader-selection -MaxSeconds 330` 退出0，23方法/数据行各20轮，通过23、失败0、未运行0；契约重复验证不等于真实输入/外部效果。命令、PID、超时与清理见 `artifacts/runs/full_acceptance_20261113/surface/run-reader-selection/command-result.json`，实际逐用例结果见同目录data/result.json，异常见stdout/stderr日志。
+
+- surface/assist-results：`run-probe.ps1 -Group surface -Stage run -Attempt assist-results -Scenario assist-results -MaxSeconds 330` 退出0，85方法/数据行各20轮，通过85、失败0、未运行0；契约重复验证不等于真实输入/外部效果。命令、PID、超时与清理见 `artifacts/runs/full_acceptance_20261113/surface/run-assist-results/command-result.json`，实际逐用例结果见同目录data/result.json，异常见stdout/stderr日志。
+
+- surface/update-security：`run-probe.ps1 -Group surface -Stage run -Attempt update-security -Scenario update-security -MaxSeconds 330` 退出0，13方法/数据行各20轮，通过13、失败0、未运行0；契约重复验证不等于真实输入/外部效果。命令、PID、超时与清理见 `artifacts/runs/full_acceptance_20261113/surface/run-update-security/command-result.json`，实际逐用例结果见同目录data/result.json，异常见stdout/stderr日志。
+
+- surface/single-instance：`run-probe.ps1 -Group surface -Stage run -Attempt single-instance -Scenario single-instance -MaxSeconds 330` 退出0，3方法/数据行各20轮，通过3、失败0、未运行0；契约重复验证不等于真实输入/外部效果。命令、PID、超时与清理见 `artifacts/runs/full_acceptance_20261113/surface/run-single-instance/command-result.json`，实际逐用例结果见同目录data/result.json，异常见stdout/stderr日志。
+
+- 真实计时器探针编译：`pwsh -NoProfile -File artifacts/runs/full_acceptance_20261113/native-probe.ps1 -Probe timers -Stage build -Attempt 01` 退出0，计数不适用；复用原TimerHandle探针，仅改当前候选Core.dll身份与输出路径。证据 `artifacts/runs/full_acceptance_20261113/timers/build-01/command-result.json`、build.log。
+
+- surface/main-dispatch：`run-probe.ps1 -Group surface -Stage run -Attempt main-dispatch -Scenario main-dispatch -MaxSeconds 330` 退出0，45方法/数据行各20轮，通过45、失败0、未运行0；契约重复验证不等于真实输入/外部效果。命令、PID、超时与清理见 `artifacts/runs/full_acceptance_20261113/surface/run-main-dispatch/command-result.json`，实际逐用例结果见同目录data/result.json，异常见stdout/stderr日志。
+
+- 真实计时器执行：`native-probe.ps1 -Probe timers -Stage run -Attempt 01` 退出0，5场景通过5、失败0、未运行0；生产TimerHandle的触发、取消、重试、关闭抑制和异常反馈通过，清理后剩余任务0，PID20404已退出。证据 `artifacts/runs/full_acceptance_20261113/timers/run-01/command-result.json`、`timers/RealTimerProbe-e85c5724e1644a009b23cbffab758e46.json`；实际时钟，不计真实沙盒启动。
+
+- 原生设置探针编译：`native-probe.ps1 -Probe native-settings -Stage build -Attempt 01` 退出0，计数不适用；测试专用HKCU子树及独立进程配置往返，输出 `artifacts/runs/full_acceptance_20261113/native-settings/build-01/command-result.json`、build.log。
+
+- 原生设置执行：`native-probe.ps1 -Probe native-settings -Stage run -Attempt 01` 退出0；专用注册表子树20轮开关及独立进程配置往返均通过，失败0，两类场景实际输出见result；专用注册表/配置清理、子进程退出通过。未访问正式Run项，未验证实际Windows重新登录自启动。证据 `artifacts/runs/full_acceptance_20261113/native-settings/run-01/command-result.json`、native-settings/runs下result.json。
+
+- 隔离更新restart-marker编译：`native-probe.ps1 -Probe restart-marker -Stage build -Attempt 01` 退出0，计数不适用；证据 `artifacts/runs/full_acceptance_20261113/restart-marker/build-01/command-result.json`、build.log。更新助手采用当前主EXE和Core.dll、无主EXE配置文件，重启目标是隔离标记程序。
+
+- 隔离更新native-update编译：`native-probe.ps1 -Probe native-update -Stage build -Attempt 01` 退出0，计数不适用；证据 `artifacts/runs/full_acceptance_20261113/native-update/build-01/command-result.json`、build.log。更新助手采用当前主EXE和Core.dll、无主EXE配置文件，重启目标是隔离标记程序。
+
+- 真实内置更新机制：`native-probe.ps1 -Probe native-update -Stage run -Attempt 01` 退出0；当前无exe.config主EXE的安装模式完成真实父进程等待、回环HTTP下载、校验、替换Core.dll、新增DLL、保留配置/日志、重启标记进程及临时目录清理。证据 `artifacts/runs/full_acceptance_20261113/native-update/run-01/command-result.json`、native-update/runs下result.json；不对GitCode发压力流量，也不等于完整主窗口更新选择/正常退出/新版主窗口验收。
+
+- 上项内置更新原始结果补充：17检查通过17、失败0，HTTP请求1次且在父进程退出后发生，installer退出0，cleanupErrors为空；权威细节仍见该result.json。
+- 非默认音频探针编译：`pwsh -NoProfile -File artifacts/runs/full_acceptance_20261113/audio/run-audio.ps1 -Stage build -Probe nondefault -Attempt 01` 退出0，计数不适用。只使用本轮拥有的无声WinMM进程，不修改系统默认设备或用户音频。证据 `artifacts/runs/full_acceptance_20261113/audio/nondefault/build-01/result.json`、stdout/stderr日志。
+
+- 真实非默认音频执行：`audio/run-audio.ps1 -Stage run -Probe nondefault -Attempt 01 -BuildAttempt 01` 退出0，5检查通过5、失败0；当前/全部音量、静音均在原生活动会话读回一致。所属PID18844、3504正常退出，无强制清理；未改变默认设备及路由。证据 `artifacts/runs/full_acceptance_20261113/audio/nondefault/run-01/result.json`，原生测量见该文件evidence路径；全部操作本次只有一个目标PID，不替代多目标切换验收。
+
+- 音频路由探针编译：`audio/run-audio.ps1 -Stage build -Probe routing -Attempt 01` 退出0，计数不适用；证据 `artifacts/runs/full_acceptance_20261113/audio/routing/build-01/result.json`。固定当前Core.dll和WMP无声所属进程。
+
+- 真实WMP路由及重开：`audio/run-audio.ps1 -Stage run -Probe routing -Attempt reopen-01 -BuildAttempt 01` 退出0；实际活动流迁移、重新打开媒体后仍在目标端点两项通过，原路由恢复且所属进程正常退出。证据 `artifacts/runs/full_acceptance_20261113/audio/routing/run-reopen-01/result.json`及evidence原生结果；只覆盖WMP和单目标，不覆盖所有播放框架。
+
+- 路由后音量/静音组合：`audio/run-audio.ps1 -Stage run -Probe routing -Attempt post-01 -BuildAttempt 01 -PostSwitch` 退出0；实际活动流迁移、迁移后45%音量读回、静音读回通过，原路由恢复且所属PID13940/2244正常退出。证据 `artifacts/runs/full_acceptance_20261113/audio/routing/run-post-01/result.json`及evidence结果；本模式不执行重开媒体，reopenedMigrated=false不是失败，前项已覆盖。
+
+- 暂停音频探针编译：`audio/run-audio.ps1 -Stage build -Probe paused -Attempt 01` 退出0，计数不适用；证据 `artifacts/runs/full_acceptance_20261113/audio/paused/build-01/result.json`。
+
+- 暂停音频执行：`audio/run-audio.ps1 -Stage run -Probe paused -Attempt 01 -BuildAttempt 01` 退出0；无活动流的暂停状态已校准，生产音量和静音读回通过（两个暂停会话，45%、静音true），清理成功。证据 `artifacts/runs/full_acceptance_20261113/audio/paused/run-01/result.json`及evidence结果；不将单进程暂停覆盖扩大到任意多流/多设备反馈。
+
+- 多目标音频探针首次编译无效：临时编译命令错误地把共享的 `MediaRoutingProbe.cs`、`AudioRoutingProbe.cs`、`NonDefaultAudioProbe.cs` 当作 `audio/all/` 子目录文件，退出1、CS2001三项源文件不存在；没有运行探针、没有启动音频进程。原始命令和日志 `artifacts/runs/full_acceptance_20261113/audio/all/build-01/build-command.json`、`build.log`、`result.json`。下一次只修正源文件路径，不修改探针逻辑。
+
+- 多目标音频探针编译修正：同一编译命令只修正三份共享源文件路径，`AllAudioRoutingProbe.cs`及其依赖均使用当前本地 `Core.dll`，退出0；证据 `artifacts/runs/full_acceptance_20261113/audio/all/build-02/result.json`、`build.log`。尚未运行，下一项才进行一次真实三进程组合测量。
+
+- 多目标音频探针首次运行无效：外层命令先创建了运行目录，而探针自身要求接收一个尚不存在的隔离目录，立即退出2；未启动音频进程、未写路由。证据 `artifacts/runs/full_acceptance_20261113/audio/all/run-01-211940/stdout.log`、`command-result.json`；这是夹具调用错误，下一次只传递新目录路径且由探针创建。
+
+- 多目标音频探针第二次运行失败：探针正确创建隔离目录并启动了A/B所属副本，但在第三个副本完成校准前，`Process.MainModule.FileName`读取到空对象，抛出 `NullReferenceException`；未执行任何生产路由写入，A/B被强制清理，结果 `completed=false`、`checks=0`。证据 `artifacts/runs/full_acceptance_20261113/audio/all/run-02-212025/result.json`、`peers.json`、`restoration.json`。这是探针生命周期诊断失败，不能算产品音频失败；下一步先修正探针身份诊断并保留stderr，再运行一次新的隔离目录。
+
+- 多目标音频探针诊断修正后编译：移除启动阶段过早的 `MainModule` 读取，等待子进程握手后仍由身份检查保护；build-03退出0，当前 `Core.dll`依赖及四份源文件输入均已编译。证据 `artifacts/runs/full_acceptance_20261113/audio/all/build-03/result.json`、`build.log`。这是夹具修正，不是产品代码修改。
+
+- 真实多目标音频组合：`AllAudioRoutingProbe.exe <new-run-dir>` 退出0，9项检查通过、失败0；生产“全部输出设备”路径在快速PID只给A时补查用户A/B，A、B各写入一次并实际迁移到目标端点，重新打开媒体后仍在目标端点；C为非目标保护进程，路由、设备、音量/静音保持不变，系统默认端点未改变。A/B原Console/Multimedia路由均在退出前恢复并读回，3个自有进程正常退出、无强制清理。证据 `artifacts/runs/full_acceptance_20261113/audio/all/run-03-212224/result.json`、`restoration.json`；仍是WMP无声夹具和合成沙盒映射，不替代真实用户沙盒/UI验收。
+
+- 只读Sandboxie探针首次编译无效：PowerShell临时参数把 `/out:` 和输出路径拆成两个参数，csc退出1、CS2005；未运行探针、未查询正式Sandboxie。证据 `artifacts/runs/full_acceptance_20261113/system-readonly/build-01/build-command.json`、`build.log`、`result.json`。下一次只合并该编译参数。
+
+- 只读Sandboxie探针编译修正：仅合并 `/out:<路径>` 参数，使用当前本地 `Core.dll` 和正式发布目录中的程序集身份，退出0；证据 `artifacts/runs/full_acceptance_20261113/system-readonly/build-02/result.json`、`build.log`。尚未运行正式只读查询。
+
+- 只读Sandboxie探针首次运行失败：编译产物直接运行退出 `-532462766`（CLR未处理异常），只生成stdout提示“Exception.ToString失败”，没有正式查询结果或Sandboxie写操作。证据 `artifacts/runs/full_acceptance_20261113/system-readonly/run-01/command-result.json`、`stdout.log`。这不是产品查询失败结论；下一步先让探针输出异常类型/Message，定位运行夹具缺少的依赖或启动条件。
+
+- 只读Sandboxie探针异常输出修正后编译：主入口和最终观测均改为安全输出异常类型/Message，build-03退出0；证据 `artifacts/runs/full_acceptance_20261113/system-readonly/build-03/result.json`、`build.log`。这是探针诊断改动，尚未重新运行正式查询。
+
+- 真实Sandboxie只读查询：`SandboxReadOnlyProbe.exe`退出0，官方 `queryex /boxes *` 返回96个盒名，逐盒执行官方 `/box:<name> /listpids`， native API与CLI结果稳定；20次API采样可用，失败0、不稳定0。正式配置候选哈希未改变，服务前后均为Running；没有创建/删除/启动沙盒，也没有写配置。当前无运行中沙盒，活动PID匹配数为0，所以只关闭查询链通过，不证明活动沙盒PID发现。证据 `artifacts/runs/full_acceptance_20261113/system-readonly/runs/ab0b9a8127f843b188da6cb61f6e010f/result.json`、`run-02/command-result.json`、`stdout.log`。
+
+- 原生单实例探针编译：`NativeSingleInstanceProbe.cs`使用当前发布目录的主EXE/Core.dll作为加载基线，编译退出0；证据 `artifacts/runs/full_acceptance_20261113/system-readonly/single-build-01/result.json`、`build.log`。尚未运行竞争、显式释放和崩溃后重新获取场景。
+
+- 真实OS单实例竞争：`NativeSingleInstanceProbe.exe --run`退出0，4/4场景通过：8进程同时竞争固定Global互斥、不同临时目录不绕过、显式Release后重新获取、持有者崩溃后重新获取；每个子进程均记录native mutex句柄和正常清理，探针无残留。证据 `artifacts/runs/full_acceptance_20261113/system-readonly/runs/4ae5812e5f80440598ae3b64a399f60b/result.json`、`single-run-01/command-result.json`、`stdout.log`。只验证互斥组件，不启动正式主窗口，不覆盖第二实例提示/置前。
+
+- 业务边界定向回归：`run-tests.ps1 -Stage contract-followup-01 -Filter 'FullyQualifiedName~CloseProcessFeedbackRuntimeContractTests|FullyQualifiedName~AssistSpeechQueueContractTests|FullyQualifiedName~SettingsDialogsCSharpContractTests|FullyQualifiedName~GroupSelectionLaunchContractTests|FullyQualifiedName~PathMemoryRuntimeContractTests'` 退出0，总计62、通过62、失败0、跳过0。覆盖关闭全部先取消启动、辅助朗读事件键、设置重置保存边界、分组与定时/管理混选目标、路径对话框边界；证据 `artifacts/runs/full_acceptance_20261113/contract-followup-01/result.json`、`tests.trx`、`test.log`。这些是注入式业务回归，不替代真实键盘和外部沙盒效果。
+
+- 批量创建无障碍失败诊断：只运行 `SandboxieLifecycleAuditRunnerTests.BatchCreateValuesAreSetByAccessibleNamesNotWindowOrder`，退出1，总计1、通过0、失败1、跳过0。诊断显示窗口及全部子句柄已创建、Shown和Activated均发生，但自动化调用在 `EnsureForegroundWindow` 阶段失败，未发生选择输入；清理事件和UI线程正常，不能据此认定生产批量创建逻辑失败。证据 `artifacts/runs/full_acceptance_20261113/diagnostic-batch-create-01/result.json`、`tests.trx`、`test.log`，完整生命周期诊断在TRX标准输出。
+
+- 当前源码C#全量回归：`run-tests.ps1 -Stage main-full-01`退出0，总计679、通过679、失败0、跳过0；包含本轮新增业务边界测试和批量创建诊断代码的编译，TRX无错误/中止/未运行项。证据 `artifacts/runs/full_acceptance_20261113/main-full-01/result.json`、`tests.trx`、`test.log`。全量自动化通过不撤销上一项批量创建真实输入层环境阻断，也不等于真实桌面/外部沙盒验收。
+
+- 当前源码Release x64构建：`dotnet build csharp\\ShaheBulkLauncher.sln --configuration Release --no-restore --property:Platform=x64 --property:BaseOutputPath=artifacts/runs/full_acceptance_20261113/release-bin/`退出0，警告0、错误0；输出包含当前Core.dll、主EXE、AuditRunner和Tests。证据 `artifacts/runs/full_acceptance_20261113/release-build-01/result.json`、`build.log`。
+
+- 本轮最终边界检查：`verify-final.ps1`退出0；源码基线变化仅为6个测试文件，未发现额外生产源码变化；UTF-8无替换字符、`git diff --check`退出0、所属测试进程残留0、正式HKCU自启动项与开始快照相同、本地4.0.51包SHA256仍为原值。证据 `artifacts/runs/full_acceptance_20261113/final-check-result.json`、`diff-check.log`。本轮没有改包或发布。
+
+- 计划状态追加后的最终边界复核：再次运行 `verify-final.ps1`退出0；计划新增状态记录未引入编码/空白问题，测试源码变化仍仅为6个预期文件，进程残留0、自启动项未改变、本地包未改变。最新结果覆盖前一次同名检查，证据仍为 `artifacts/runs/full_acceptance_20261113/final-check-result.json`、`diff-check.log`，完成时间以该JSON为准。
+
+<!-- FULL-ACCEPTANCE-APPEND -->
+
+## GROUP-READING-PREFIX-20261114：删除分组前置朗读并发布
+
+- 用户已确认本轮计划及 GitCode 公开发布。修改前 RED：`artifacts/runs/group_reading_prefix_20261114/run-tests.ps1 -Stage red -Filter 'FullyQualifiedName~NativeGroupNamesOmitOnlyAddedPrefixAcrossRefreshAndHandleRecreation|FullyQualifiedName~CheckableListAnnouncementsOmitGroupPrefixAndPreserveToggleAndClear'`退出1，总计2、通过0、失败2、跳过0。原生 `AccessibleObjectFromWindow` 返回 `[分组] sss`，状态名称返回 `未选中 [分组] 常用 分组`；证据 red/test.log、tests.trx、result.json（均在上述本轮目录）。这证明两处需同步处理，尚未做真实听感验收。
+
+<!-- GROUP-READING-APPEND -->
+- 首次GREEN未通过：`run-tests.ps1 -Stage green -Filter 'FullyQualifiedName~UiControlsCSharpContractTests|FullyQualifiedName~GroupSelectionLaunchContractTests'`退出1，总计25、通过24、失败1、跳过0。状态名已去前缀、分组功能回归通过；原生名称仍为 `[分组] sss`。Windows原生注解未覆盖当前WinForms提供者返回的名称，不能作为完成；保留 green/test.log、tests.trx、result.json，继续修正真正提供名称的层。
+
+<!-- GROUP-READING-CONTINUE -->
+- 发布准备：已用命令行克隆 GitCode releases/main，远端清单仍为4.0.51；当前修复拟发布4.0.52。使用原始公开4.0.51发布目录中的程序集编译 `OldVersionCheck.cs`，Framework64 csc退出0；仅生成隔离旧版检测宿主，尚未运行线上检测。命令参数及日志为本轮 old-client-build-result.json、old-client-build.log，不修改正式安装。
+
+<!-- GROUP-READING-NEXT -->
+- 上一条编译返回码记载更正：实际 old-client-build-result.json 返回1（CS0012，缺少System.Net.Http编译引用），未生成有效检测宿主；上一条“退出0”不可作为通过证据。下一步只补齐编译引用后重建；原始失败日志保留。
+
+<!-- GROUP-READING-LOG -->
+- UIA名称属性对照诊断退出0，但原生MSAA返回仍为 `[分组] sss`；native-probe-uia.log。两种属性注解均未改变当前提供者实际返回值，不扩大为修复成功。
+
+<!-- GROUP-READING-LOG -->
+- 诊断宿主追加UIA名称属性对照后编译退出0，命令同native-probe-build，日志 native-probe-uia-build.log；产品源码未因本探针改变。
+
+<!-- GROUP-READING-LOG -->
+- 旧版检测宿主引用修正后重建：相同Framework64 csc命令补 `/r:System.Net.Http.dll /utf8output` 后退出0，日志 old-client-build-fixed.log；此GREEN只关闭宿主编译失败，线上更新检测仍待发布后执行。
+
+<!-- GROUP-READING-LOG -->
+- 原生名称诊断运行退出0（诊断完成，不是修复通过）：进程内、独立读者进程、句柄创建后重设名称的三种路径均仍返回 `[分组] sss`。排除单纯测试同进程或注解时机问题；证据 native-probe.log，读者均正常退出，列表由using释放。
+
+<!-- GROUP-READING-LOG -->
+- 原生名称诊断宿主构建：Framework64 `csc /target:exe /platform:x64 /r:System.Windows.Forms.dll /r:Accessibility.dll /r:当前主EXE NativeNameProbe.cs`退出0，日志 native-probe-build.log；宿主只创建自身列表并读取自身句柄，比较进程内/独立进程的名称及句柄创建后重设效果，不发送桌面输入。
+
+<!-- GROUP-READING-LOG -->
+
+- 原生提供者修正GREEN：`run-tests.ps1 -Stage green-native`，筛选UiControls及GroupSelectionLaunch，退出0，总计25、通过25、失败0、跳过0。仅OBJID_CLIENT名称查询委托原生ListView，根名称同步注解；原生组名sss、原名含“分组”、刷新换位、句柄重建、清空后普通用户名称及分组勾选/启动回归均通过。日志 green-native/test.log、tests.trx、result.json。子代理审查指出的根名称/原生角色状态仍需专门断言，实际听感未验收。
+
+<!-- GROUP-READING-FINAL-LOG -->
+
+- 4.0.52当前源码全量：`run-tests.ps1 -Stage full`退出0，总计680、通过680、失败0、跳过0，37秒。包含原生根/组名、角色与默认动作名称对照、Checked切换、刷新及句柄重建、全部分组启动和版本/更新回归；关闭本轮名称RED及补验断言失败。原生默认动作名称与基线一致，未声称默认动作调用或真实键盘已验收。证据 full/test.log、tests.trx、result.json。Python仅作原始行为参考，本次是用户明确的新文案需求，未改未重跑Python。
+
+<!-- GROUP-READING-RELEASE -->
+- 绿色包门禁：`package.ps1`退出0，包为delivery/shahe-bulk-launcher-4.0.52-win-x64.zip，大小3023028字节，SHA256 `CA2AA78B86AF6D3ACCA0AB60B32709D732A45AB0CF908808B6F1C31A259C0669`。Core.dll存在；Configurations/logs为空；无旧Core、exe.config、PDB、Python、测试或独立updater。精确文件清单/哈希见package-result.json，日志package.log。尚未推送。
+
+<!-- GROUP-READING-RELEASE -->
+- 包烟雾宿主编译：Framework64 csc编译PackageSmoke.cs退出0，引用新ZIP解压目录中的真实主EXE/Core.dll；smoke-build.log。宿主在自己的MainForm内初始化界面、读取原生组名并正常Close，启动/自启动/外部沙盒回调隔离，不接管正式进程。
+
+<!-- GROUP-READING-SMOKE -->
+- 新ZIP包烟雾通过：smoke/PackageSmoke.exe退出0，1场景通过；实际MainForm进入Shown并正常FormClosed，独立读者返回sss。目标PID16888、读者PID15540，程序集目录为本轮smoke，error=null；证据smoke-result.json。此为包内主窗体隔离宿主验证，非原始Program入口/真实按键/读屏听感验收；不扩大旧缺口。
+
+<!-- GROUP-READING-DELIVERY -->
+- GitCode包提交/推送：暂存仅shahe-bulk-launcher-4.0.52-win-x64.zip，diff --cached --check退出0；commit及push origin main均退出0，提交1979c01，blob `527adc1fe5d0ebb8d9261b56ef68606227f5f36b`。日志package-commit.log、package-push.log；此时线上清单仍为4.0.51。可用 `git revert 1979c01` 回退包提交。
+
+<!-- GROUP-READING-ONLINE -->
+- 公开包匿名下载：curl使用4.0.51生产User-Agent读取blob地址，退出0、HTTP200，SHA256与本地绿色包完全相同；证据online-package-result.json、online-package.headers/log/zip。先包后清单门禁已通过。
+
+<!-- GROUP-READING-MANIFEST -->
+- 清单提交/推送：暂存仅update.json，cached diff check退出0；commit及push origin main退出0，提交ed23525。清单4.0.52引用已通过匿名下载哈希校验的包；日志manifest-commit.log、manifest-push.log。回退发布入口使用 `git revert ed23525`，恢复旧清单后可再回退1979c01。
+
+<!-- GROUP-READING-OLD-CHECK -->
+- 原始4.0.51生产更新客户端首次在线检测退出1，GitCode清单请求HTTP403；old-client-online-result.json（实际为原始异常文本）。包下载此前HTTP200，清单已推送，尚不能宣称旧版在线检测通过。与此前发布时观察到的短时403一致但根因未确认；下一步匿名读取清单并做一次新时间戳复核，不改客户端掩盖失败。
+
+<!-- GROUP-READING-VERIFY -->
+- 匿名curl清单复核同样HTTP403、退出22，日志online-manifest.log/headers；未取得可解析JSON。说明该次失败不只出现在.NET客户端；继续区分仓库原始内容与公开raw网关可用性。
+
+<!-- GROUP-READING-GATEWAY -->
+- 清单去时间戳/浏览器UA对照仍HTTP403、curl退出22，manifest-noquery.log/headers；响应含GitCode网关Trace-Id及WAF会话头。本轮未使用会话Cookie绕过，当前不能确认网关何时恢复；先完成源码/包差异检查，之后只做一次生产客户端复核。
+
+<!-- GROUP-READING-CLOSEOUT -->
+- 原始4.0.51生产客户端复核GREEN：不改DLL/请求头/清单地址，OldVersionCheck.exe第二次运行退出0；HasUpdate=true、LatestVersion=4.0.52、ShouldPrompt=true，状态“发现新版本4.0.52”，完整包URL/大小/SHA256与已匿名下载包一致。证据old-client-online-retry.json。首次HTTP403保留为发布时临时网关风险；本轮验证在线检测及包下载，不声称重新实测完整替换/重启UI链。
+
+<!-- GROUP-READING-FINISH -->
+- 交付最终检查：final-check.ps1退出0，严格UTF8及替换字符检查通过，限定任务文件git diff --check退出0；GitCode main远端匹配本地清单提交，发布检出干净。下载包/旧版所选包/本地包SHA256和大小一致，本轮目录所属进程残留0。精确提交及源码哈希见final-check-result.json，diff日志final-diff.log；后续文档状态更新不改已验证产品/包。
+
+<!-- GROUP-READING-REVIEW-END -->
+- 收尾复核：已逐项重读本轮计划并核对已完成步骤与未验收边界；主代理已对本轮控件基线差异复核。首个子代理定位WinForms提供者及根名称问题已落实；第二次子代理未完成文件基线比较，其“无已证实阻断”不计独立审查通过。交付结论以实际全量/原生名称/包烟雾/线上旧客户端证据为准。未提交主目录混合源码到GitHub，GitCode仅提交公开包与清单；真实听感及完整UI更新替换链未在本轮重验。
+
+## UPDATE-CLEANUP-20261114：用户反馈更新后下载文件残留
+
+- 只读源码确认：UpdateRunner下载包到系统临时目录ShaheUpdater_<随机值>/update.package，成功后finally递归删除该workDirectory；安装/重启异常需要保留备份时跳过清理，清理自身失败仅记日志，不改变成功返回码。
+- 另一路UpdateService.PrepareUpdaterCommand在软件目录tenp下创建updater_helper_<PID>_<时间戳>及update_request_<PID>_<时间戳>.json；这两者不在workDirectory内，当前安装结束及新主程序启动均未清理，是已确认的清理遗漏。不能直接删除整个tenp，该目录还供还原流程使用。
+- 尚未取得用户实际残留文件路径，不能断定其看到的是自动下载包、helper副本或手动下载ZIP；本轮没有运行更新、删除文件或修改产品。用户上下文菜单分类方案仍待确认，不因本说明擅自写入新菜单计划。
+- 用户随后明确要求代理自行执行更新。本次沿用已批准发布计划的旧版更新验证范围，补做真实4.0.51→当前线上版本的下载、替换、重启及清理观察；隔离目录为artifacts/runs/update_cleanup_repro_20261114/。仅记录事实，不改产品或菜单；原始主入口的HKCU自启动写入将快照并恢复，正式沙盒保持不变，结束只清理精确所属进程，保留残留文件作为证据。
+
+<!-- UPDATE-CLEANUP-REPRO-START -->
+- 升级清理探针首次构建退出1：使用Framework自带旧版csc，无法编译JObject索引初始化语法（CS1525/CS1003）。证据artifacts/runs/update_cleanup_repro_20261114/build.log、build-result.json。本次尚未启动更新或改变安装目录；改用现有.NET SDK Roslyn编译器，保持产品程序集及探针逻辑不变。
+
+<!-- UPDATE-CLEANUP-REPRO-BUILD-FIX -->
+- publish：`run-build.ps1 -Phase publish`退出0，当前App发布目录生成；完整参数publish-result.json、日志publish.log。下一步白名单打包并排除config/PDB。
+
+<!-- GROUP-READING-RELEASE -->
+- Release x64：`run-build.ps1 -Phase build`退出0，警告0、错误0；隔离test-bin/x64/Release/net48输出Core.dll及主EXE。完整dotnet参数在build-result.json，日志build.log。
+
+<!-- GROUP-READING-RELEASE -->
+- 原生状态修正补验仍退出1（green-state-fixed，1项失败）：原生角色与未修改SingleColumnListCtrl一致，Checked状态正确；对无显示宿主的行调用accDoDefaultAction返回DISP_E_MEMBERNOTFOUND，不能声称该路径可操作。将默认动作能力与原对照返回值一并核对，原生状态切换使用已有生产CheckItem；真实输入验收继续保留。
+
+<!-- GROUP-READING-FINAL-LOG -->
+- 原生状态补验首次退出1（green-state，总计1、通过0、失败1）：根名称断言通过，角色断言将带复选框行错误预期为ListItem(34)，实际为CheckButton(44)。尚未执行默认动作断言；保留green-state日志/TRX。改用未修改的同类原生列表作角色对照，避免测试假设误报产品问题。
+
+<!-- GROUP-READING-FINAL-LOG -->
+
+### UPDATE-CLEANUP-20261114：真实升级复现续记
+
+- 升级清理探针修正构建通过：使用已安装 .NET SDK 8.0.408 的 Roslyn csc.dll，目标 net48/x64/C# 7.3，引用原始 4.0.51 Core；实际退出码0，编译器无标准输出。命令及完整参数见 artifacts/runs/update_cleanup_repro_20261114/build-fixed-result.json；静默成功没有生成 Tee-Object 的 build-fixed.log，不将缺失日志伪记为已有。此时尚未执行升级；本结果仅确认诊断程序可启动。
+
+<!-- UPDATE-CLEANUP-REPRO-RUN-RESULT -->
+- 真实升级复现完成：运行 artifacts/runs/update_cleanup_repro_20261114/probe51/UpgradeCleanupProbe.exe，退出0，21项诊断断言通过、0失败、0跳过，耗时16181ms；run-result.json记录启动命令，run.log保存输出。原始4.0.51 UpdateService读取真实GitCode清单并使用未经替换的包URL/请求文件，原始EXE执行下载、校验、替换、重启；实际4.0.52主入口及主窗口消息循环日志均已取得。核心EXE/Core.dll及抽查依赖哈希匹配已发布包，Configurations原配置字节及标记、logs标记保留。
+- 本轮权威证据目录：artifacts/runs/update_cleanup_repro_20261114/runs/a4b42b4b828940e987b7332cd44f3ba4/，result.json记录检查/残留/清理，application.log记录真实安装及重启，before-files.json/after-files.json记录安装目录快照，temp-events.json记录下载临时目录事件；实际目标目录为该目录下app51。监督PID1720、受控等待父进程PID148、原始安装器PID15080、新版主进程PID3104；安装器退出0、无超时，等待父进程正常退出后安装。
+- 清理观察：重启后下载工作目录ShaheUpdater_*为0，update.package为0；tenp/updater_helper_148_1794629628仍存在且包含5个程序/依赖文件，tenp/update_request_148_1794629628.json仍存在；安装根目录旧ShaheLauncher.Core.dll和沙河批量打开器.exe.config也存在。证明本轮下载包已清理，辅助程序/请求及旧版发布文件的清理缺口已复现；不能把诊断通过解释为残留问题修好。
+- 隔离清理完成：仅精确路径位于本轮目录的新主程序被强制结束用于测试收尾，不记为正常界面退出；HKCU自启动值已按运行前快照恢复并核对，cleanupErrors为空。残留文件保留用于证据，未删除正式用户文件、未触发沙盒操作。本轮没有真实UI输入/读屏听感验收；未改产品、未发布新版；用户上下文菜单分类仍为待确认的独立任务。
+
+<!-- UPDATE-CLEANUP-REPRO-CLOSEOUT -->
+- 收尾检查：执行 artifacts/runs/update_cleanup_repro_20261114/final-check.ps1，退出0，7项检查通过、0失败、0跳过；结果final-check-result.json，日志final-check.log/final-diff.log。文件事件确认update.package真实创建后删除，本轮所属进程残留0，自启动恢复证据有效，PROJECT_STRUCTURE.md严格UTF8/无替换字符且git diff --check退出0；Git仅提示后续LF转CRLF，不属于内容错误。
+- 已重新读取当前活动计划逐项核对：原分组修复/发布各步骤已完成；本次按用户新增要求补做升级残留诊断，未把原计划明确排除的旧DLL/config清理擅自改为已修复。当前摘要及阅读顺序已同步到现行计划与最新证据；此次未改产品源码、未提交或推送新版本。下一项若处理清理缺口，应限定更新辅助文件及确定废弃的发布文件，保护配置、日志和tenp中的还原文件。
+
+## UPDATE-CLEANUP-FIX-20261114：更新残留清理修复
+
+- 用户已确认展示的完整计划并允许写入、切换执行入口及按实测结果记录。采用新版主程序后台清理，兼容原始旧更新器安装新版后首次启动；保护未知文件、还原数据和失败备份。产品版本暂保持当前值，本轮不发布远端；主目录无关改动保留。
+- 本轮证据根目录：artifacts/runs/update_cleanup_fix_20261114/。问题复现沿用上节真实升级证据，不重复无变化的旧版在线升级。
+
+<!-- UPDATE-CLEANUP-FIX-RECORD -->
+- 首轮RED：run-tests.ps1 -Stage red -Filter "FullyQualifiedName~UpdateCleanupContractTests|FullyQualifiedName~ProgramPreservesCleanupSingleInstanceRunAndReleaseOrder"，退出1，总计19、通过12、失败7、跳过0；命令参数red/command.json，日志red/test.log与tests.trx。已复现完成更新的helper/request和旧文件不清理、无清理日志及启动接线缺失；其中运行中辅助程序场景因夹具假config触发原生cmd的并行配置错误，属于无效夹具证据；日志场景先补明确存在断言以避免DirectoryNotFound掩盖预期失败。产品代码尚未修改。
+
+<!-- UPDATE-CLEANUP-FIX-RED-CORRECTED -->
+- 夹具修正后RED有效：仅重跑运行中辅助程序和日志场景，run-tests.ps1 -Stage red-corrected -Filter "FullyQualifiedName~KeepsRunningHelperUntilItsProcessExits|FullyQualifiedName~CleanupUsesExistingLoggingPreference"退出1，总计3、通过1、失败2、跳过0。受控原生辅助进程正常启动/退出后仍残留，日志开启后缺少清理日志，均为明确行为断言失败；red-corrected/test.log、tests.trx、result.json。原始错误保留，不计产品失败；进入实现。
+
+<!-- UPDATE-CLEANUP-FIX-GREEN -->
+- 首次实现GREEN：run-tests.ps1 -Stage green -Filter "FullyQualifiedName~UpdateCleanupContractTests|FullyQualifiedName~ProgramPreservesCleanupSingleInstanceRunAndReleaseOrder"退出0，总计19、通过19、失败0、跳过0。green/test.log、tests.trx、result.json；覆盖原RED以及真实受控辅助进程存活/退出、文件和请求占用、未安装版本、未知文件、目录/文件链接、日志开关和单实例之后的后台接线。清理前锁定全部目标文件，非递归删除已清空目录，保留请求直到辅助目录删除成功；下载/安装/回滚源码未改。
+
+<!-- UPDATE-CLEANUP-FIX-AFFECTED -->
+- 受影响回归通过：run-tests.ps1 -Stage affected -Filter "TestCategory=Updates|FullyQualifiedName~BootstrapContractTests|FullyQualifiedName~MainFormApplicationContractTests|FullyQualifiedName~DiagnosticLoggingContractTests"退出0，总计116、通过116、失败0、跳过0。affected/command.json、test.log、tests.trx、result.json；包含更新失败回滚/备份保留、更新请求、日志和启动生命周期既有测试。删除范围/进程竞争独立只读审查已启动，最终全量前处理审查结论。
+
+<!-- UPDATE-CLEANUP-FIX-NEXT -->
+- 候选升级探针首次编译退出1：build-probe.ps1的PowerShell数组表达式把输出参数和源文件路径拼为一个参数，Roslyn报CS2008/CS5001，未启动升级。probe-build-result.json保留实际参数，probe-build.log记录错误；仅修正脚本参数括号，不改产品逻辑。
+
+<!-- UPDATE-CLEANUP-FIX-PROBE-BUILD -->
+- 候选升级探针编译GREEN：build-probe.ps1 -Stage probe-build-fixed退出0，编译器无警告/错误输出；完整参数probe-build-fixed-result.json，静默输出probe-build-fixed.log。探针仍引用原始4.0.51程序集，候选包通过仅监听127.0.0.1的HTTP服务提供，不把本地候选验证记为GitCode在线发布验证。
+
+<!-- UPDATE-CLEANUP-FIX-REVIEW -->
+- 独立审查提出internal子树未知文件保护缺口；新增嵌套未知文件及无来源DLL场景确认：run-tests.ps1 -Stage review-red -Filter "FullyQualifiedName~PreservesUnknownFilesAndUnmatchedNames|FullyQualifiedName~RemovesUnchangedInternalCopiesAndKeepsOriginalResources"退出1，总计5、通过2、失败3、跳过0。review-red/test.log、tests.trx、result.json；失败均为应保留的测试文件实际已被删，未触及正式文件。修复将核对internal原始资源路径和字节；没有来源的DLL也整组保留。同时补齐进程对象提前返回后的释放路径，不将静态观察夸大为已测句柄泄漏。
+
+<!-- UPDATE-CLEANUP-FIX-REVIEW-GREEN -->
+- 审查修正后受影响GREEN：run-tests.ps1 -Stage reviewed-affected，筛选与affected一致，退出0，总计120、通过120、失败0、跳过0。reviewed-affected/command.json、test.log、tests.trx、result.json；新增未知嵌套文件/无来源DLL保护及合法资源副本清理均通过，所有本轮RED已有对应GREEN。当前实现只有确认原资源一致的internal副本才可删除，无法确认时保留整个helper/request。
+
+<!-- UPDATE-CLEANUP-FIX-FULL -->
+- 本轮一次C#全量通过：run-tests.ps1 -Stage full退出0，总计702、通过702、失败0、跳过0，测试持续38秒。full/command.json保存完整dotnet参数，full/test.log、tests.trx、result.json保存实际结果；当前源码通过，不把自动化全量等同于全部真实UI验收。
+
+<!-- UPDATE-CLEANUP-FIX-RELEASE -->
+- Release x64构建通过：run-build.ps1 -Phase build退出0，警告0、错误0；生产Core/App及测试项目均在本轮test-bin/x64/Release/net48隔离输出成功。build-result.json记录完整参数，build.log记录构建输出；未停止或覆盖用户运行中的正式程序。
+
+<!-- UPDATE-CLEANUP-FIX-PUBLISH -->
+- 本地候选发布目录生成：run-build.ps1 -Phase publish退出0，使用已验证的隔离Release输出生成publish/；publish-result.json记录完整dotnet publish参数，publish.log记录输出。此为本地构建目录，不是向GitCode发布。
+
+<!-- UPDATE-CLEANUP-FIX-PACKAGE -->
+- 候选绿色包门禁通过：package.ps1退出0；delivery/shahe-bulk-launcher-4.0.52-cleanup-candidate-win-x64.zip，3025691字节，SHA256=3AFAD366BD8F4BD654F1029E0F6BC654B5A89029C5906B47B549E686162F33A7。包使用Core.dll，不含旧Core/.config/PDB/Python/测试/外置updater，Configurations和logs为空。package-result.json记录文件清单及哈希，package.log保存输出；localOnly=true，尚未推送远端。
+
+<!-- UPDATE-CLEANUP-FIX-UPGRADE -->
+- 首次候选真实升级未通过清理验收：probe51/UpgradeCleanupProbe.exe退出1，已执行22项检查，其中21通过、1失败（finished-artifacts-cleaned在35秒内未满足），后续保护文件及清理日志检查未执行。原始4.0.51安装器退出0，本地HTTP下载、包校验、实际文件替换、候选主入口/消息循环和配置日志保留均通过；不能以全量GREEN覆盖此真实失败。证据upgrade.log、upgrade-result.json及runs/a372b662cc3d4cd998f27d43270852a7/result.json、application.log；监督PID13984、父进程PID16280、安装器PID16096、新版PID17064，实际目录为该run下app51。隔离进程已清理，自启动值已恢复，cleanupErrors为空。下一步仅调查真实残留原因。
+
+<!-- UPDATE-CLEANUP-FIX-UPGRADE-DIAGNOSIS -->
+- 真实失败根因已缩小为继承工作目录：旧安装器从helper目录启动，重启的新主程序继承该目录；日志显示文件已删，但空helper目录持续被占用。新增直接/嵌套工作目录回归，run-tests.ps1 -Stage working-directory-red -Filter "FullyQualifiedName~ReleasesWorkingDirectoryInheritedFromFinishedUpdater"退出1，总计2、通过0、失败2、跳过0，两项均复现相同目录无法清理。证据working-directory-red/test.log、tests.trx、result.json。修复仅在当前目录位于已确认的已完成helper内时切换到本安装目录；不改变一般启动工作目录。
+
+<!-- UPDATE-CLEANUP-FIX-WORKDIR-GREEN -->
+- 工作目录修正GREEN：run-tests.ps1 -Stage final-targeted -Filter "FullyQualifiedName~UpdateCleanupContractTests|FullyQualifiedName~ProgramPreservesCleanupSingleInstanceRunAndReleaseOrder"退出0，总计25、通过25、失败0、跳过0；final-targeted/test.log、tests.trx、result.json。新增直接/嵌套继承工作目录两项RED均转GREEN，一般工作目录保持不变。因真实升级发现并修改了新问题，需要对当前最终源码再跑一次全量，不重复无变化测试。
+
+<!-- UPDATE-CLEANUP-FIX-FINAL-FULL -->
+- 工作目录修正后全量未全绿：run-tests.ps1 -Stage final-full退出1，总计704、通过703、失败1、跳过0，持续2分21秒。唯一失败为未改动的ConfigSaveReliabilityContractTests.ConcurrentStoreInstancesRetainEveryAcknowledgedKey：其15秒Task.WaitAll之后finally删除目录遇到仍被写入的config.ini.tmp，清理异常遮住原始等待断言。证据final-full/test.log、tests.trx、result.json；不得记成全量通过。仅对该失败项做独立核对，原始失败保持记录；本次更新清理相关项目均通过。
+
+<!-- UPDATE-CLEANUP-FIX-CONFIG-CHECK -->
+- 配置并发单项核对仍失败：run-tests.ps1 -Stage config-failure-check -Filter "FullyQualifiedName~ConcurrentStoreInstancesRetainEveryAcknowledgedKey"退出1，总计1、通过0、失败1、跳过0，同样在15秒等待后以清理config.ini.tmp占用异常结束；config-failure-check/test.log、tests.trx、result.json。尚不能将其归为偶发通过，下一步用相同写入负载保留数据并测实际完成时长，区分固定测试期限和数据保存错误；不修改配置保存产品实现。
+
+<!-- UPDATE-CLEANUP-FIX-CONFIG-DIAGNOSIS -->
+- 配置并发计时探针编译退出0，参数及返回码config-diagnosis/build-result.json，编译器无输出。探针使用当前生产Core、同样的8个独立实例各写32次，延长观察至120秒并保留实际数据；此为定位原15秒失败的独立证据，不改变原测试通过标准。
+
+<!-- UPDATE-CLEANUP-FIX-CONFIG-TIMING -->
+- 同负载配置计时探针通过：config-diagnosis/ConfigWriteProbe.exe退出0，8路各32次保存全部确认成功（失败0），8个最终键均为31，original保留；实际24491ms，证据config-diagnosis/e771c0522c0d453eb41fbf5677b23661/result.json、config-diagnosis/run.log/run-result.json，PID16396。该结果支持固定15秒测试等待不足的判断，并未证明15秒内通过。必要的验证夹具修正仅将原测试等待改为60秒并在清理目录前收拢写入任务，保持8×32负载及全部数据断言；生产配置保存逻辑不变，旧失败保留。
+
+<!-- UPDATE-CLEANUP-FIX-FINAL-RECHECK -->
+- 最终源码全量复核仍有既有原生输入缺口：run-tests.ps1 -Stage final-full-recheck退出1，总计704、通过703、失败1、跳过0，持续2分38秒；配置并发项已通过，当前唯一失败为历史已记录的SandboxieLifecycleAuditRunnerTests.BatchCreateValuesAreSetByAccessibleNamesNotWindowOrder。事件显示位数选项SelectedIndexChanged=1后又变0，实际值为ShaheAudit_Test_ | 1 | 0 | 2；对话框正常关闭、UI线程已退出。证据final-full-recheck/test.log、tests.trx、result.json；该批量创建原生输入审计未通过，不改忽略标记、不记为整体全量GREEN，不在本更新清理任务中改菜单/原生输入实现。当前更新清理定向与相关回归均已有通过证据，继续完成候选升级及收尾。
+
+<!-- UPDATE-CLEANUP-FIX-FINAL-BUILD -->
+- 最终源码Release x64构建通过：run-build.ps1 -Phase build -Stage final-build退出0，警告0、错误0，final-build.log/final-build-result.json。此构建包含继承工作目录修复；本轮全量唯一未通过项仍为上条原生输入审计，构建成功不覆盖该缺口。
+
+<!-- UPDATE-CLEANUP-FIX-FINAL-PUBLISH -->
+- 最终候选发布目录生成：run-build.ps1 -Phase publish -Stage final-publish -PublishDirectory publish-final退出0，final-publish.log/final-publish-result.json。首次失败候选的publish/delivery及其日志保留，最终候选使用独立publish-final/delivery-final目录。
+
+<!-- UPDATE-CLEANUP-FIX-FINAL-PACKAGE -->
+- 最终候选包门禁通过：package.ps1 -Stage final-package -PublishDirectory publish-final -DeliveryDirectory delivery-final退出0；delivery-final/shahe-bulk-launcher-4.0.52-cleanup-candidate-win-x64.zip，3025722字节，SHA256=4F0D407FA2FFA58D37DC12872D0F3EB3F142E341B5715BDD30E5DCAFB9D64B87。空Configurations/logs及无旧Core/config/PDB/Python/测试/外置updater检查通过；final-package-result.json、final-package.log。最终候选尚未发布远端。
+
+<!-- UPDATE-CLEANUP-FIX-FINAL-PROBE-BUILD -->
+- 最终候选升级探针编译退出0：build-probe.ps1 -Stage probe-build-final，参数probe-build-final-result.json，编译器无输出；仅将候选路径指向delivery-final及其已验证清单，原始4.0.51安装器程序集保持不变。
+
+<!-- UPDATE-CLEANUP-FIX-FINAL-UPGRADE -->
+- 最终候选真实升级GREEN：probe51/UpgradeCleanupProbe.exe退出0，24项检查全部通过、0失败、0跳过，耗时15797ms；upgrade-final.log/upgrade-final-result.json及runs/87a83075d1ad46769970924c809e5f2c/result.json为权威证据。原始4.0.51服务生成原始EXE内置安装命令，从仅监听本机的HTTP服务下载最终候选，安装器退出0，实际候选4.0.52主入口/消息循环已启动。此前目录占用RED已被本轮GREEN关闭。
+- 该次真实升级监督PID14152、受控等待父进程PID2556、安装器PID14472、新版主程序PID10688；实际安装目录为该run下app51。重启后下载工作目录及update.package均为0，helperRemains/requestRemains/oldCoreRemains/oldExeConfigRemains均为false；原配置字节、日志标记、tenp/restore_temp标记及未知user-note.txt保留。application.log含工作目录恢复与清理完成记录，before-files.json/after-files.json及temp-events.json保存文件证据。
+- 测试收尾仅强制结束精确所属路径的新主程序，不计正常UI退出；自启动值恢复核对通过，cleanupErrors为空，无超时/真实按键/索引输入场景。本结果为本地候选安装验证，不是线上GitCode包已更新。Python源码未改，原版对照继续引用artifacts/runs/updater_added_dll_20261023/python-complete-result.json与compile-result.json的既有记录，不冒充本轮重跑。
+
+<!-- UPDATE-CLEANUP-FIX-FINAL-CHECK -->
+- 收尾检查通过：final-check.ps1退出0，10项文件/安装/清理检查均通过；final-check-result.json、final-check.log、final-diff.log。实际安装EXE/Core哈希与最终候选一致，已执行的失败备份保护回归通过，本轮所属进程残留0，自启动项再次核对一致，严格UTF8/无替换字符和限定差异检查通过。结果明确保留fullSuitePassed=false及唯一失败测试名，不把收尾检查成功写成全量成功。
+- 当前结论：更新残留修复、继承工作目录修复及本地候选实际升级已完成；全量既有批量创建原生输入审计仍未通过，计划该项保持未勾选，整体软件验收及迁移完成状态不提升。源码和本地候选未提交/推送远端，未改在线清单，主目录其他已有改动保留。文档后续仅同步结论/勾选，不更改已验证的产品及候选字节。
+
+<!-- UPDATE-CLEANUP-FIX-AUDIT-SELECTION-DIAGNOSIS -->
+- 继续定位全量遗留项：仅在既有批量创建审计测试的SelectedIndexChanged记录中补充调用栈，未改应用或审计器行为。执行 `artifacts/runs/update_cleanup_fix_20261114/run-tests.ps1 -Stage audit-selection-diagnosis -Filter FullyQualifiedName~BatchCreateValuesAreSetByAccessibleNamesNotWindowOrder`，退出0，总计1、通过1、失败0、跳过0；命令、日志和TRX分别为该目录command.json、test.log、tests.trx，汇总result.json。本次独立执行未复现先前全量中的编号格式回退，单项通过不覆盖原始全量失败，也不说明问题已修复；不重复已通过的升级/清理验证。
+
+<!-- UPDATE-CLEANUP-FIX-AUDIT-SELECTION-GROUP -->
+- 检查同组测试影响：执行 `artifacts/runs/update_cleanup_fix_20261114/run-tests.ps1 -Stage audit-selection-group -Filter FullyQualifiedName~SandboxieLifecycleAuditRunnerTests`，退出0，总计38、通过38、失败0、跳过0；该目录command.json/test.log/tests.trx/result.json保留完整证据。单项和该组均未复现，当前不能定位先前全量失败的触发条件；不通过重试通过率、删断言或更改产品选择逻辑掩盖失败。保留测试调用栈诊断，当前仍只有本地候选交付，公开包及候选字节未改。
+- 本次诊断收尾：上述测试文件、当前计划、项目结构文档严格UTF8读取及替换字符检查通过，限定文件 `git diff --check` 退出0；仅有Git换行转换提示。证据 `artifacts/runs/update_cleanup_fix_20261114/audit-diagnostic-check-result.json`、`audit-diagnostic-diff.log`。已重新读取活动计划，保留原全量未完成状态；本轮没有重复升级探针、发布构建或推送远端。
+
+<!-- UPDATE-CLEANUP-FIX-ACCEPTANCE-FULL -->
+- 用户要求“开始验收”后，保留编号格式事件调用栈并按完整测试顺序执行一次：`artifacts/runs/update_cleanup_fix_20261114/run-tests.ps1 -Stage acceptance-full`，实际dotnet Release/x64/隔离BaseOutputPath完整参数见acceptance-full/command.json。退出0，总计704、通过704、失败0、跳过0，测试耗时3分55秒；证据acceptance-full/test.log、tests.trx、result.json。此前批量创建失败项本轮全量通过，配置并发和更新清理测试均通过；没有删除或放宽断言，没有修改产品或审计器行为。本轮通过使当前全量验证门槛获得有效证据，但不代表此前编号格式回退根因已修复，历史失败及间歇性风险继续保留。
+
+<!-- UPDATE-CLEANUP-FIX-ACCEPTANCE-CHECK -->
+- 验收产物一致性检查退出0，8项通过、0失败：清理实现/主入口源码与已验证基线一致，本地ZIP字节未变，最新全量所用EXE与Core.dll均与候选包哈希一致；全量无失败/跳过、严格UTF8及限定差异检查通过。证据 `artifacts/runs/update_cleanup_fix_20261114/acceptance-check-result.json`、`acceptance-diff.log`，命令为读取final-check-result.json/final-package-result.json后Get-FileHash比对、读取acceptance-full/tests.trx及git diff --check。没有重建或重跑已通过的实际升级，沿用同字节候选的已有Release和真实升级证据。
+- 本地更新清理计划逐项验收完成；C#候选有原始旧版安装、真实启动主入口和全部现有自动化测试通过证据。之前审计的编号格式回退仍属未解释的间歇性风险；全软件真实键盘/菜单/托盘等未验收项继续保留，不能宣布整个软件迁移完成。计划勾选仅关闭本地修复的验证步骤；没有提交源码、推送GitCode或改线上清单。
+
+## RUNTIME-REVIEW-FIXES-20261115
+
+- 基线来自本轮开始的工作树，已有未提交改动保留。相关原文件、完整已跟踪工作树差异和状态保存于 artifacts/runs/runtime_review_fixes_20261115/baseline/；新修复计划已获确认并落盘。测试使用该目录内隔离输出，不停止正式程序/读屏/服务，不修改正式配置。执行状态及精确结果在此逐轮追加。
+
+- 第一项有效 RED：run-tests.ps1 -Stage launch-red -Filter FullyQualifiedName~AsyncLaunchReportsHistorySaveFailureWithoutStartingSession，退出1，通过0/失败1/跳过0；真实 MainForm 启动选择、后台解析回调、生产 PostToUi/SafeCallAfter、实际隔离损坏配置已执行，断言失败为 History save failure was silently swallowed。证据 artifacts/runs/runtime_review_fixes_20261115/launch-red/{command.json,test.log,tests.trx,result.json}。下一步只修复共享 StartLaunch 保存失败边界。
+
+- 第一项首次修复回归：launch-green 退出1，通过21/失败1/跳过0。保存失败提示及状态断言已通过；新增测试日志断言失败，需核对 LogOperationSafe 的真实日志入口（测试仅替换 LogOperationCallback）。原始结果保留于本轮 launch-green/，尚不记为 GREEN。
+
+- 第一项 GREEN：launch-green-final 退出0，通过24/失败0/跳过0，筛选 LaunchEntryPreflightRuntimeContractTests、SettingsSaveEntryPointsRuntimeTests、LaunchSchedulerContractTests。修复共享 StartLaunch 的 BeginLaunch 保存异常边界，输出日志、状态和保存失败提示，保持未启动状态；普通异步、定时与分组三入口均验证损坏配置字节保留、未执行启动、按钮可用。首次日志断言失败是测试未开启详细日志，已依真实日志契约开启后验证。证据本轮 launch-green-final/{command.json,test.log,tests.trx,result.json}。当前进入第二项。
+
+- 第二项有效 RED：process-red，筛选 AllProcessSnapshotRuntimeTests，退出1，通过0/失败2/跳过0。生产 MainForm 回调接线下目标收集及全部音量记忆均走旧回调，快照获取次数实际0（分别期望两次收集2次、一次音量操作1次），PID/音量/记忆前置断言通过。证据本轮 process-red/{command.json,test.log,tests.trx,result.json}。下一步复用已有 SandboxieClient 快照解析和回退能力。
+第二项首次回归 process-green 退出1，通过46/失败1/跳过0，日志在本轮 process-green/。失败为新增生产接线音量测试的记忆键不存在，需核对显示映射夹具与真实名称转换；其它快照/补查/关闭后重新观察断言通过，暂不记第二项完成。
+第二项 GREEN：process-green-final 退出0，通过47/失败0/跳过0，筛选 AllProcessSnapshotRuntimeTests、AllProcessTargetsContractTests、ProcessActionServiceContractTests、SandboxieClientContractTests、CloseProcessFeedbackRuntimeContractTests。每次目标收集只取一次快照，生产逐用户解析及全部音量记忆复用；部分快照、空/异常快照、缺失/空用户回退、去重、单用户异常隔离、不同操作及关闭后新快照均通过。首次记忆失败定位为新增夹具 alias map 大小写不符生产键规则，已改字典比较器并增加名称映射断言。证据本轮 process-green-final/{command.json,test.log,tests.trx,result.json}；当前进入第三项。
+第三项有效 RED：speech-red 退出1，通过1/失败6/跳过0。慢 Output 的入队/关闭、慢 Silence 的关闭/重新启用/新音量均在后端释放前被状态锁阻塞，窗口关闭期间旧消息仍输出；原生卸载串行回归已通过。假后端均由 finally 释放并收拢，无自行超时。证据本轮 speech-red/{command.json,test.log,tests.trx,result.json}。修复保留原生调用锁，仅缩小状态锁并在 Silence 后复核失效。
+第三项 GREEN：speech-green 退出0，通过83/失败0/跳过0，覆盖 AssistSpeechQueue、SpeechService、SpeechSelectionRuntime、AssistSpeechMenuRuntime。状态锁不再跨 Silence/Output；外层原生锁保留，Silence 后再次检查提示代际、最新音量、启用状态和窗口关闭。慢接口期间入队/关闭可完成，失效消息被丢弃，卸载不会与原生输出并发。菜单夹具同步替换新增快照回调以维持隔离，原断言不变。证据本轮 speech-green/{command.json,test.log,tests.trx,result.json}。三个修复均已完成定向验证，当前进行综合回归。
+综合受影响回归 affected：退出0，通过309/失败0/跳过0，筛选进程、朗读、调度、设置服务及 MainForm/菜单运行契约，完整命令见本轮 affected/command.json，日志/TRX/result.json 同目录。当前最终源码综合回归通过，下一步一次 C# 全量。
+Python 源码只读对照：settings.py 的 save_settings 吞保存异常，因此本轮 C# 显式保存失败反馈是用户授权修复，不声称与原版异常行为等价；process_actions.py 快速PID非空即返回，原版不保证部分用户补查；speech.py 使用原生调用锁串行且设置/去重不等该锁，但没有 C# 提示代际和最新音量失效语义。本轮不改Python。对应 Python unittest 及安全假后端探针待全量后执行，不调用配置未隔离的完整 ProbeFrame。
+独立代码复核完成：按本轮 baseline 而非 HEAD 比较三源码及对应测试，未发现需追加修复的问题。确认保存异常发生在启动状态变化前、快照按观察阶段更新、原生调用/卸载串行且 Silence 后复核失效；菜单夹具新增回调保持隔离。边界保留：不能撤回已经进入的原生 Output，保存失败不承诺回滚全部内存历史。本条为静态复核，不代替运行验证。
+本轮 C# 全量 full：退出0，通过720/失败0/跳过0，耗时4分9秒，完整命令为 full/command.json，日志/TRX/result.json 同目录。此前既有批量创建审计本次通过，但不代表已解释历史间歇性根因。当前最终工作树全量通过，随后执行 Python 对照及构建。
+
+- RUNTIME-REVIEW-FIXES python-full：命令 `python -m unittest discover -s tests -p test_*.py -v`；返回码 0，通过 31、失败 0、跳过 0。日志与命令索引：`artifacts/runs/runtime_review_fixes_20261115/python-full.log`、`python-full-result.json`；如为 C# 测试，另有同名 TRX。
+
+- Python隔离行为探针 speech_assist_no_blocking_probe：命令 python tests/probes/speech_assist_no_blocking_probe.py，退出0，通过1/失败0/跳过0；证据 artifacts/runs/runtime_review_fixes_20261115/speech_assist_no_blocking_probe.log 及 speech_assist_no_blocking_probe-result.json。使用假对象/后端，不连接正式程序或读屏。
+
+- Python隔离行为探针 launch_done_no_sync_menu_probe：命令 python tests/probes/launch_done_no_sync_menu_probe.py，退出0，通过1/失败0/跳过0；证据 artifacts/runs/runtime_review_fixes_20261115/launch_done_no_sync_menu_probe.log 及 launch_done_no_sync_menu_probe-result.json。使用假对象/后端，不连接正式程序或读屏。
+
+- Python生产源码/测试编译：python -m compileall -q shahe_bulk_launcher 沙河批量打开器.py tests，退出0；测试通过/失败/跳过计数不适用。缓存隔离到本轮python-cache，日志 compile.log，完整参数 compile-result.json。
+
+- 最终 Release x64 构建：run-build.ps1 -Phase build -Stage release，退出0，警告0/错误0，测试计数不适用；生产 Core/App、AuditRunner 和测试程序集输出到本轮 test-bin/x64/Release/net48/，完整参数 release-result.json、输出 release.log。未使用正式输出目录，无需停止用户进程。
+
+- 全工作树差异检查：git diff --check 退出0，测试计数不适用；本轮 diff-check.log、diff-check-result.json 保存实际结果。
+
+- 最终计划核对：已重新读取活动计划，三个问题分别先取得有效RED再修复并得到GREEN；受影响、全量、Python对照/行为探针、生产源码编译、Release构建及差异检查均有本轮结果。计划内容已按用户确认落盘，当前无本轮代码待办。未进行正式读屏/完整真实EXE操作验收、发布或Git提交；全部修复留在当前工作树。C#已有主窗口运行/退出证据，本轮源码构建和测试通过，但完整功能实际验收及整体迁移仍未完成。
+
+- 工作树保留及编码核对：本轮基线和最终 tracked diff 按文件逐段比较，排除明确任务文件后，49 个原有文件差异保持原样，非任务新增变化0；本轮源码/测试/计划/结构文档严格UTF8及无替换字符检查通过。退出0，通过1/失败0/跳过0，证据 preservation-check-result.json 及 baseline/worktree.patch、final-worktree.patch。
+
+## GITCODE-4053-20261115
+
+- 用户已授权发布并确认计划落盘。GitCode releases/main 克隆成功（退出0），远端基线 ed23525792f95df704f81f3f0c3b12921d0a47fc，公开清单4.0.52；本轮拟发布4.0.53。clone.log/clone-result.json 位于 artifacts/runs/gitcode_4.0.53_20261115/。保留当前工作树已有改动，版本文件基线在该目录baseline；不推GitHub、不修改正式配置。
+
+- 版本有效RED：run-tests.ps1 -Stage version-red -Filter FullyQualifiedName~ExposesExactScalarConstantsAndChoices，退出1，通过0/失败1/跳过0；期望4.0.53，实际4.0.52。证据本轮version-red/command.json、test.log、tests.trx、result.json。
+
+- 版本/更新GREEN：run-tests.ps1 -Stage version-green，退出0，通过85/失败0/跳过0；当前版本已改4.0.53，版本依赖测试随之更新，更新清理及完整包/反馈回归通过。证据本轮version-green/command.json、test.log、tests.trx、result.json。下一步发布版C#全量。
+
+- 发布版C#全量GREEN：run-tests.ps1 -Stage full，退出0，通过720/失败0/跳过0，耗时2分45秒；证据本轮full/command.json、test.log、tests.trx、result.json。三项运行时修复及更新清理在版本4.0.53下均纳入完整回归，既有原生审计历史风险仍保留。
+
+- 发布版Release x64构建：run-build.ps1 -Phase build退出0，警告0/错误0，测试计数不适用；build.log/build-result.json保存实际命令与结果，输出为本轮test-bin/x64/Release/net48。
+
+- 发布目录生成：run-build.ps1 -Phase publish退出0，使用已验证Release输出并排除旧兼容updater；publish.log/publish-result.json保存实际命令与结果，目录本轮publish/，本步骤不代表已在线发布。
+
+- 绿色包门禁通过：package.ps1退出0，包delivery/shahe-bulk-launcher-4.0.53-win-x64.zip，3026442字节，SHA256=FF58A9B823474E78400E228CFCB67B1F5AF6C74563B8EE45255A758BFF408C29。Core.dll及所需资源齐全，Configurations/logs为空，无旧Core/config/PDB/Python/Tests/AuditRunner/updater。完整清单和哈希为package-result.json，输出package.log；尚未推送。
+
+- 隔离包烟雾宿主编译：Framework64 csc退出0，测试计数不适用；直接引用本轮ZIP解压出的EXE/Core和依赖，完整参数/日志为smoke-build-result.json、smoke-build.log。
+
+- 隔离包MainForm烟雾GREEN：smoke/PackageSmoke.exe退出0，shown/closed均true，原生组名sss校准通过；主宿主PID16672、读者PID19688，实际程序集为本轮smoke/沙河批量打开器.exe。无按键/焦点输入场景，无超时，所属进程残留0；smoke-result.json、smoke-run-result.json、smoke-error.log为证据。本结果是包内原始MainForm隔离宿主，不冒充完整Program入口或更新替换验收。
+
+- 原始旧版检测宿主编译：使用GitCode原始4.0.52包内Core/依赖，Framework64 csc退出0，测试计数不适用；old-client-build-result.json及old-client-build.log记录参数与输出。尚未运行线上检测。
+
+- GitCode包本地提交：暂存仅shahe-bulk-launcher-4.0.53-win-x64.zip，cached diff check退出0，commit退出0；提交e0427f0095f03bc2b9049aefb433251a357ebe21，blob=d1267017ab7733f1ef2b3ffb78c2ad1b3b946101，分支main。package-staged-files.txt、package-staged-check.log、package-commit.log/result.json保存证据。回退命令 git revert e0427f0095f03bc2b9049aefb433251a357ebe21；尚未推送清单。
+
+- GitCode包推送：git push origin main退出0，package-push.log/package-push-result.json保存输出；本阶段update.json仍为4.0.52，待公开包下载验证后切换。
+
+- GitCode公开ZIP下载/哈希验证：curl匿名GET已推送blob地址，退出0，通过1/失败0/跳过0；大小3026442、SHA256=FF58A9B823474E78400E228CFCB67B1F5AF6C74563B8EE45255A758BFF408C29，与本地包对照。完整URL、headers、下载日志及结果分别为online-package-result.json、online-package.headers、online-package.log；清单尚未切换。
+
+- GitCode清单本地提交：仅暂存update.json，cached diff check退出0，commit退出0；提交abd5a7c03f7d23a29f2bfe3e40e70e0aa6201811。清单4.0.53，force_update=false，release_notes仅为用户指定文案；引用已验证包URL/大小/哈希。证据manifest-staged-files.txt、manifest-staged.diff、manifest-commit.log/result.json。回退入口：git revert abd5a7c03f7d23a29f2bfe3e40e70e0aa6201811。首次文档追加因PowerShell中文引号解析失败，未影响提交，已在本条补记。
+
+- GitCode清单推送：git push origin main退出0，manifest-push.log/manifest-push-result.json保存实际输出；随后用原始4.0.52客户端复核在线检测和包信息。
+
+- 原始4.0.52生产更新客户端线上检测：old-client/OldVersionCheck.exe退出1；保持原Core.dll、默认URL及请求头，用真实FetchUpdateManifest/选择包流程，输出old-client-online.json，错误old-client-online-error.log，命令及返回码old-client-online-result.json。退出0仅表示发现目标版本，完整文案和包字段另行核对。
+
+- 在线清单独立读取：curl带时间戳GET退出22；online-manifest-result.json记录URL/返回码，online-manifest.headers/log/json保存响应。原客户端首次HTTP403保留为真实失败，不混写通过。
+
+- 原始旧客户端复核：同一OldVersionCheck.exe再次执行，未修改Core/URL/请求头，退出0；old-client-online-retry.json、old-client-online-retry-error.log及old-client-online-retry-result.json保存结果，首次403记录保留。
+
+- 发布收尾验证：final-check.ps1退出0，通过1/失败0/跳过0；验证原始4.0.52客户端实际发现4.0.53、精确更新日志、非强制更新、包URL/大小/SHA256、测试/发布/烟雾二进制一致、源码未变、远端main等于本地提交、发布副本干净及所属进程残留。final-check-result.json/final-check.log为完整证据；此前403失败记录保留，不视为永久可用承诺。
+
+- 发布计划最终核对：已重新读取本轮计划；版本RED/GREEN、全量、构建/发布目录、包门禁、隔离包烟雾、先包后清单推送、匿名ZIP校验、原始旧客户端线上发现及精确字段核对全部有实际证据。计划本轮发布范围完成；未提交主源码仓库、未推GitHub，当前源码改动保留。C#已能启动主窗口并正常退出，本轮不宣称完整软件真实验收或整体迁移完成。
+
+- 最终文档差异检查退出0，测试计数不适用；证据final-doc-diff.log、final-doc-diff-result.json。
+
+## GITHUB-FIXES-20261116
+
+- 用户在本地修复验收后明确要求将本次及上次修复推送GitHub，覆盖先前不推送限制；原活动计划作为修复验证依据保持不改写。本次为后续源码交付：核对远端、隔离组装此前修复与本次修复、分别全量验证/构建/差异检查、列出暂存文件、分提交并正常推送，最后核对远端提交及原工作树保留。GitCode、Release、版本升级不在本轮范围。
+- 远端分支`沙河批量打开器`当前为6a52031b7a9a8bdec9ee0693e9739ca1d1172799；在 `D:/mycodex/worktrees/shahe-github-fixes-20261116` 创建隔离交付分支。主目录不换分支、不重置、不暂存；全部已有差异及哈希保存于 `artifacts/runs/github_fixes_20261116/`。实际源码内容比对无远端删除；此前已推送的定时任务修复继续保留。
+- 首次隔离锁定还原 `dotnet restore csharp/ShaheBulkLauncher.sln --locked-mode`退出1：App/AuditRunner/Tests的锁文件仍引用旧ShaheLauncher.Core项目名，而此前布局修复已改为Core，报NU1004。证据本轮restore.log、restore-result.json；不是测试失败，也不能当作构建通过。下一步仅重评估项目引用锁信息，核对所有外部包版本及内容哈希不变，再做锁定还原与全量验证。
+
+- 隔离依赖锁重评估 `dotnet restore csharp/ShaheBulkLauncher.sln --force-evaluate`退出0；证据 `artifacts/runs/github_fixes_20261116/restore-refresh.log`、`restore-refresh-result.json`。随后核对锁文件差异及外部包不变，再执行锁定还原。
+
+- 依赖锁比对退出0，通过1/失败0/跳过0，仅App/AuditRunner/Tests三个锁文件的项目引用改为Core；所有外部包版本、哈希及依赖保持原样，证据lock-check-result.json。再次`dotnet restore csharp/ShaheBulkLauncher.sln --locked-mode`退出0，证据restore-locked.log/result.json；下一步此前修复的隔离完整测试。
+
+- 此前修复提交候选C#全量：`run-tests.ps1 -Stage previous-full`退出0，通过720/失败0/跳过0；隔离远端基线加此前全部已验证源码及锁引用修正，证据 `artifacts/runs/github_fixes_20261116/previous-full/{command.json,test.log,tests.trx,result.json}`。独立只读源码比对确认无远端功能删除，四项旧修复保留；下一步该候选Release构建。
+
+- 此前修复提交候选隔离Release构建退出0，警告0/错误0，测试计数不适用；命令和日志 `artifacts/runs/github_fixes_20261116/previous-release-result.json`、`previous-release.log`。本候选已获得本轮全量和构建证据，准备列明文件后提交；尚未推送。

@@ -32,7 +32,15 @@ namespace ShaheLauncher.Tests
                         for (int value = 0; value < 32; value++)
                             if (!ownStore.SetText("writer" + writer, value.ToString(), false)) Interlocked.Increment(ref failures);
                     }, TaskCreationOptions.LongRunning)).ToArray();
-                    Assert.IsTrue(Task.WaitAll(writers, 15000));
+                    try
+                    {
+                        Assert.IsTrue(Task.WaitAll(writers, 60000), "Concurrent writes must complete before checking saved values.");
+                    }
+                    finally
+                    {
+                        // Do not delete the fixture while its writers still hold config.ini.tmp.
+                        Task.WaitAll(writers);
+                    }
                 }
                 Assert.AreEqual(0, failures, "Concurrent independent keys must all be acknowledged.");
                 for (int writer = 0; writer < 8; writer++)

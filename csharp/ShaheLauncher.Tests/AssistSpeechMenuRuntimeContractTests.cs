@@ -328,6 +328,8 @@ namespace ShaheLauncher.Tests
                 form.ProcessCallbacks.ResolveVolumeMemoryKey = name => name;
                 form.ProcessCallbacks.GetSandboxPids = name => new[] { name == "用户A" ? 101 : 102 };
                 form.ProcessCallbacks.GetAllSandboxPids = () => new[] { 101, 102 };
+                form.ProcessCallbacks.GetSandboxProcessMap = () => null;
+                form.ProcessCallbacks.GetSandboxPidsFromSnapshot = (name, snapshot) => form.ProcessCallbacks.GetSandboxPids(name);
                 form.ProcessCallbacks.ScanSandboxNames = () => new[] { "用户A", "用户B" };
                 form.ProcessCallbacks.GetAudioSessions = () => new ProcessAudioSession[0];
                 form.ProcessCallbacks.ListOutputDevices = () => new ProcessAudioDevice[0];

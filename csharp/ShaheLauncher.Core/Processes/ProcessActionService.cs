@@ -173,6 +173,7 @@ namespace ShaheLauncher.Core.Processes
     public sealed class ProcessActionCallbacks
     {
         public Func<string, IEnumerable<int>> GetSandboxPids { get; set; }
+        public Func<string, IDictionary<string, IList<int>>, IEnumerable<int>> GetSandboxPidsFromSnapshot { get; set; }
         public Func<IEnumerable<int>> GetAllSandboxPids { get; set; }
         public Func<IDictionary<string, IList<int>>> GetSandboxProcessMap { get; set; }
         public Func<IEnumerable<string>> ScanSandboxNames { get; set; }
@@ -1696,7 +1697,8 @@ namespace ShaheLauncher.Core.Processes
                 "正在" + action + "全部打开进程音量...",
                 delegate
                 {
-                    IList<int> pids = GetAllPids(callbacks);
+                    Func<string, IEnumerable<int>> getSandboxPids;
+                    IList<int> pids = GetAllPidsWithResolver(callbacks, out getSandboxPids);
                     if (pids.Count == 0)
                     {
                         callbacks?.Speak?.Invoke("没有可调音量的进程", "volume_all");
@@ -1722,7 +1724,7 @@ namespace ShaheLauncher.Core.Processes
                                 state,
                                 result.AverageLevel.Value,
                                 GetSandboxNames(callbacks),
-                                callbacks?.GetSandboxPids,
+                                getSandboxPids,
                                 callbacks?.ResolveVolumeMemoryKey);
                             if (changed)
                             {
@@ -2394,7 +2396,28 @@ namespace ShaheLauncher.Core.Processes
 
         private IList<int> GetAllPids(ProcessActionCallbacks callbacks)
         {
+            Func<string, IEnumerable<int>> getSandboxPids;
+            return GetAllPidsWithResolver(callbacks, out getSandboxPids);
+        }
+
+        private IList<int> GetAllPidsWithResolver(
+            ProcessActionCallbacks callbacks, out Func<string, IEnumerable<int>> getSandboxPids)
+        {
             IEnumerable<int> fast = null;
+            getSandboxPids = callbacks?.GetSandboxPids;
+            if (callbacks?.GetSandboxPidsFromSnapshot != null)
+            {
+                IDictionary<string, IList<int>> snapshot = null;
+                try
+                {
+                    snapshot = callbacks.GetSandboxProcessMap?.Invoke();
+                    fast = snapshot?.Values.Where(pids => pids != null).SelectMany(pids => pids).ToArray();
+                }
+                catch { }
+                // Keep this collection's snapshot local; later close checks need fresh process state.
+                getSandboxPids = name => callbacks.GetSandboxPidsFromSnapshot(name, snapshot);
+                return GetTargetPidsForAll(fast, GetSandboxNames(callbacks), getSandboxPids);
+            }
             try
             {
                 if (callbacks?.GetAllSandboxPids != null)
@@ -2406,7 +2429,7 @@ namespace ShaheLauncher.Core.Processes
             {
                 fast = null;
             }
-            return GetTargetPidsForAll(fast, GetSandboxNames(callbacks), callbacks?.GetSandboxPids);
+            return GetTargetPidsForAll(fast, GetSandboxNames(callbacks), getSandboxPids);
         }
 
         private static IEnumerable<string> GetSandboxNames(ProcessActionCallbacks callbacks)

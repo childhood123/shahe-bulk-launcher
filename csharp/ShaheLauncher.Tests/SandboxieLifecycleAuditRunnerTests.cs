@@ -714,27 +714,107 @@ namespace ShaheLauncher.Tests
         {
             BatchNameRuleDialog dialog = null;
             var selectionChanges = new List<int>();
+            var diagnostics = new List<string>();
+            var elapsed = Stopwatch.StartNew();
+            Exception firstFailure = null;
+            IntPtr dialogHandle = IntPtr.Zero;
+            IntPtr startHandle = IntPtr.Zero;
+            IntPtr actualStartEdit = IntPtr.Zero;
+            IntPtr actualStartButtons = IntPtr.Zero;
             var ready = new ManualResetEventSlim();
+
+            void Record(string message)
+            {
+                lock (diagnostics)
+                {
+                    diagnostics.Add($"[batch-create-diagnostic] {DateTime.UtcNow:O} +{elapsed.ElapsedMilliseconds}ms thread={Thread.CurrentThread.ManagedThreadId}: {message}");
+                }
+            }
+
+            void RecordFailure(string phase, Exception exception)
+            {
+                lock (diagnostics)
+                {
+                    if (firstFailure == null) firstFailure = exception;
+                    Record(phase + ": " + exception);
+                }
+            }
+
+            void ObserveControl(string name, Control control)
+            {
+                IntPtr lastHandle = control.IsHandleCreated ? control.Handle : IntPtr.Zero;
+                control.HandleCreated += (sender, args) =>
+                {
+                    lastHandle = control.Handle;
+                    Record(name + " HandleCreated=0x" + lastHandle.ToInt64().ToString("X"));
+                };
+                control.HandleDestroyed += (sender, args) =>
+                    Record(name + " HandleDestroyed=0x" + lastHandle.ToInt64().ToString("X"));
+                control.Enter += (sender, args) => Record(name + " Enter");
+                control.Leave += (sender, args) => Record(name + " Leave");
+                control.Disposed += (sender, args) => Record(name + " Disposed");
+            }
+
             var uiThread = new Thread(() =>
             {
-                dialog = new BatchNameRuleDialog(
-                    null,
-                    "批量创建沙盒用户",
-                    string.Empty,
-                    "王五",
-                    8,
-                    0,
-                    1,
-                    null,
-                    new[]
+                try
+                {
+                    Record("UI thread started");
+                    dialog = new BatchNameRuleDialog(
+                        null,
+                        "批量创建沙盒用户",
+                        string.Empty,
+                        "王五",
+                        8,
+                        0,
+                        1,
+                        null,
+                        new[]
+                        {
+                            new KeyValuePair<int, string>(0, "不加0"),
+                            new KeyValuePair<int, string>(2, "前面加0（01）")
+                        });
+                    ObserveControl("Dialog", dialog);
+                    ObserveControl("Prefix", dialog.PrefixTextBox);
+                    ObserveControl("Start", dialog.StartInput);
+                    ObserveControl("Digits", dialog.DigitsChoice);
+                    ObserveControl("Count", dialog.CountInput);
+                    dialog.Activated += (sender, args) => Record("Dialog Activated");
+                    dialog.Deactivate += (sender, args) => Record("Dialog Deactivate");
+                    dialog.FormClosing += (sender, args) =>
+                        Record("Dialog FormClosing: " + args.CloseReason + "; Cancel=" + args.Cancel);
+                    dialog.FormClosed += (sender, args) => Record("Dialog FormClosed: " + args.CloseReason);
+                    dialog.DigitsChoice.SelectedIndexChanged += (sender, args) =>
                     {
-                        new KeyValuePair<int, string>(0, "不加0"),
-                        new KeyValuePair<int, string>(2, "前面加0（01）")
-                    });
-                dialog.DigitsChoice.SelectedIndexChanged += (sender, args) =>
-                    selectionChanges.Add(dialog.DigitsChoice.SelectedIndex);
-                dialog.Shown += (sender, args) => ready.Set();
-                Application.Run(dialog);
+                        selectionChanges.Add(dialog.DigitsChoice.SelectedIndex);
+                        Record("Digits SelectedIndexChanged=" + dialog.DigitsChoice.SelectedIndex);
+                        Record("Digits selection stack: " + Environment.StackTrace);
+                    };
+                    dialog.Shown += (sender, args) =>
+                    {
+                        dialogHandle = dialog.Handle;
+                        startHandle = dialog.StartInput.Handle;
+                        actualStartEdit = dialog.StartInput.Controls.Cast<Control>()
+                            .Single(control => control.GetType().Name == "UpDownEdit").Handle;
+                        actualStartButtons = dialog.StartInput.Controls.Cast<Control>()
+                            .Single(control => control.GetType().Name == "UpDownButtons").Handle;
+                        Record("Dialog Shown; Start edit=0x" + actualStartEdit.ToInt64().ToString("X")
+                            + "; Start buttons=0x" + actualStartButtons.ToInt64().ToString("X"));
+                        ready.Set();
+                    };
+                    Application.Run(dialog);
+                    Record("Application.Run returned");
+                }
+                catch (Exception exception)
+                {
+                    RecordFailure("UI thread failure", exception);
+                }
+                finally
+                {
+                    try { dialog?.Dispose(); }
+                    catch (Exception exception) { RecordFailure("UI dispose failure", exception); }
+                    Record("UI thread exiting");
+                }
             });
             uiThread.SetApartmentState(ApartmentState.STA);
             uiThread.Start();
@@ -773,56 +853,93 @@ namespace ShaheLauncher.Tests
                 Assert.AreEqual(0x00B1, (int)editSelectAll.GetRawConstantValue());
                 Assert.AreEqual(0x00C2, (int)editReplaceSelection.GetRawConstantValue());
                 Assert.IsNotNull(getParent);
-                IntPtr actualStartEdit = dialog.StartInput.Controls.Cast<Control>()
-                    .Single(control => control.GetType().Name == "UpDownEdit").Handle;
                 Assert.AreEqual(
-                    dialog.StartInput.Handle,
+                    startHandle,
                     (IntPtr)getParent.Invoke(null, new object[] { actualStartEdit }),
                     "The native edit parent must be the NumericUpDown window.");
-                IntPtr actualStartButtons = dialog.StartInput.Controls.Cast<Control>()
-                    .Single(control => control.GetType().Name == "UpDownButtons").Handle;
                 Assert.AreEqual(
                     actualStartButtons,
-                    (IntPtr)findButtons.Invoke(null, new object[] { dialog.Handle, "起始编号" }),
+                    (IntPtr)findButtons.Invoke(null, new object[] { dialogHandle, "起始编号" }),
                     "Runner must resolve the exact UpDownButtons child window.");
                 MethodInfo trySet = automation.GetMethod(
                     "TrySetBatchCreateValuesByAccessibleName", BindingFlags.NonPublic | BindingFlags.Static);
                 Assert.IsNotNull(trySet);
-                var arguments = new object[] { dialog.Handle, "ShaheAudit_Test_", 1, 1, 2, null };
+                var arguments = new object[] { dialogHandle, "ShaheAudit_Test_", 1, 1, 2, null };
+                Record("Native input starting");
                 bool updated = (bool)trySet.Invoke(null, arguments);
                 string failure = Convert.ToString(arguments[5]);
+                Record("Native input returned: Updated=" + updated + "; Failure=" + failure);
+                Console.WriteLine("[batch-create-diagnostic] Updated=" + updated + "; Failure=" + failure);
 
-                object[] values = (object[])dialog.Invoke(new Func<object[]>(() => new object[]
+                object[] values = null;
+                int[] observedSelections = null;
+                string startChildren = null;
+                string countChildren = null;
+                Record("UI snapshot requested");
+                dialog.Invoke(new Action(() =>
                 {
-                    dialog.PrefixTextBox.Text,
-                    Decimal.ToInt32(dialog.StartInput.Value),
-                    dialog.DigitsChoice.SelectedIndex,
-                    Decimal.ToInt32(dialog.CountInput.Value)
+                    values = new object[]
+                    {
+                        dialog.PrefixTextBox.Text,
+                        Decimal.ToInt32(dialog.StartInput.Value),
+                        dialog.DigitsChoice.SelectedIndex,
+                        Decimal.ToInt32(dialog.CountInput.Value)
+                    };
+                    observedSelections = selectionChanges.ToArray();
+                    startChildren = string.Join(", ", dialog.StartInput.Controls.Cast<Control>().Select(control =>
+                        control.GetType().FullName + "=0x" + (control.IsHandleCreated ? control.Handle : IntPtr.Zero).ToInt64().ToString("X")));
+                    countChildren = string.Join(", ", dialog.CountInput.Controls.Cast<Control>().Select(control =>
+                        control.GetType().FullName + "=0x" + (control.IsHandleCreated ? control.Handle : IntPtr.Zero).ToInt64().ToString("X")));
+                    Record("UI snapshot: " + string.Join(" | ", values) + "; Selections=" + string.Join(",", observedSelections)
+                        + "; Start children: " + startChildren + "; Count children: " + countChildren);
                 }));
-                int[] observedSelections = (int[])dialog.Invoke(new Func<int[]>(() => selectionChanges.ToArray()));
                 CollectionAssert.Contains(observedSelections, 1,
                     "Native selection must notify the managed control. Updated=" + updated + "; " + failure);
                 CollectionAssert.AreEqual(
                     new object[] { "ShaheAudit_Test_", 1, 1, 2 },
                     values,
                     "Updated=" + updated + "; Failure=" + failure + "; Actual: " + string.Join(" | ", values.Select(value => value == null ? "<null>" : value.ToString()))
-                    + "; Start children: "
-                    + string.Join(", ", dialog.StartInput.Controls.Cast<Control>().Select(control =>
-                        control.GetType().FullName + "=0x" + control.Handle.ToInt64().ToString("X")))
-                    + "; Count children: "
-                    + string.Join(", ", dialog.CountInput.Controls.Cast<Control>().Select(control =>
-                        control.GetType().FullName + "=0x" + control.Handle.ToInt64().ToString("X"))));
+                    + "; Start children: " + startChildren + "; Count children: " + countChildren);
                 Assert.IsTrue(updated, "Semantic values changed but the Runner did not verify them.");
+            }
+            catch (Exception exception)
+            {
+                RecordFailure("Test failure", exception);
             }
             finally
             {
-                if (dialog != null && dialog.IsHandleCreated)
+                Record("Cleanup requested");
+                try
                 {
-                    dialog.BeginInvoke(new Action(dialog.Close));
+                    if (dialog != null && uiThread.IsAlive)
+                    {
+                        dialog.BeginInvoke(new Action(() =>
+                        {
+                            try { if (!dialog.IsDisposed) dialog.Close(); }
+                            catch (Exception exception) { RecordFailure("UI close failure", exception); }
+                        }));
+                    }
                 }
-                Assert.IsTrue(uiThread.Join(TimeSpan.FromSeconds(5)), "Test dialog did not close.");
-                ready.Dispose();
+                catch (Exception exception) { RecordFailure("Cleanup dispatch failure", exception); }
+                try
+                {
+                    bool joined = uiThread.Join(TimeSpan.FromSeconds(5));
+                    Record("UI thread joined=" + joined);
+                    if (joined) ready.Dispose();
+                    Assert.IsTrue(joined, "Test dialog did not close.");
+                }
+                catch (Exception exception) { RecordFailure("Cleanup wait failure", exception); }
+                try
+                {
+                    lock (diagnostics) Console.WriteLine(string.Join(Environment.NewLine, diagnostics));
+                }
+                catch (Exception exception) { RecordFailure("Diagnostic output failure", exception); }
             }
+
+            Exception failureToThrow;
+            lock (diagnostics) failureToThrow = firstFailure;
+            if (failureToThrow != null)
+                System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failureToThrow).Throw();
         }
 
         [TestMethod]

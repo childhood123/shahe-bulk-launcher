@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
 using ShaheLauncher.Core.Constants;
@@ -17,6 +18,9 @@ namespace ShaheLauncher.App.UI.Controls
         public const string IdleSuffix = "【空闲中】";
 
         private readonly HashSet<int> _groupItemIndexes = new HashSet<int>();
+        private readonly HashSet<int> _namedGroupIndexes = new HashSet<int>();
+        private IAccPropServices _accessibleNames;
+        private static readonly Guid AccessibleNameProperty = new Guid("608d3df8-8128-4aa7-a428-f55e49267291");
         private int? _lastCheckedIndex;
         private bool _batchChecking;
         private bool _rangeAutoCheckEnabled;
@@ -106,6 +110,7 @@ namespace ShaheLauncher.App.UI.Controls
 
         public void SetSpecialItemIndexes(IEnumerable<int> groupIndexes)
         {
+            ClearGroupAccessibleNames();
             _groupItemIndexes.Clear();
             foreach (int index in groupIndexes ?? Enumerable.Empty<int>())
             {
@@ -114,6 +119,77 @@ namespace ShaheLauncher.App.UI.Controls
                     _groupItemIndexes.Add(index);
                 }
             }
+            SetGroupAccessibleNames();
+        }
+
+        private string GetItemReadingText(int index)
+        {
+            string text = Items[index].Text;
+            return IsGroupIndex(index) && text.StartsWith(GroupPrefix, StringComparison.Ordinal)
+                ? text.Substring(GroupPrefix.Length) : text;
+        }
+
+        private void SetGroupAccessibleNames()
+        {
+            if (!IsHandleCreated) return;
+            foreach (int index in _groupItemIndexes.Where(value => value < Items.Count))
+            {
+                SetAccessibleName((uint)index + 1, GetItemReadingText(index));
+                _namedGroupIndexes.Add(index);
+            }
+        }
+
+        private void SetAccessibleName(uint childId, string name)
+        {
+            if (!IsHandleCreated) return;
+            if (_accessibleNames == null)
+                _accessibleNames = (IAccPropServices)Activator.CreateInstance(Type.GetTypeFromCLSID(
+                    new Guid("b5f8350b-0548-48b1-a6ee-88bd00b4a5e7")));
+            _accessibleNames.SetHwndPropStr(Handle, 0xfffffffc, childId, AccessibleNameProperty, name ?? string.Empty);
+        }
+
+        private void ClearGroupAccessibleNames()
+        {
+            if (IsHandleCreated && _accessibleNames != null)
+            {
+                Guid property = AccessibleNameProperty;
+                foreach (int index in _namedGroupIndexes)
+                    _accessibleNames.ClearHwndProps(Handle, 0xfffffffc, (uint)index + 1, ref property, 1);
+            }
+            _namedGroupIndexes.Clear();
+        }
+
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+            SetAccessibleName(0, AccessibleName);
+            SetGroupAccessibleNames();
+        }
+
+        protected override void OnHandleDestroyed(EventArgs e)
+        {
+            ClearGroupAccessibleNames();
+            if (_accessibleNames != null)
+            {
+                Guid property = AccessibleNameProperty;
+                _accessibleNames.ClearHwndProps(Handle, 0xfffffffc, 0, ref property, 1);
+                Marshal.ReleaseComObject(_accessibleNames);
+                _accessibleNames = null;
+            }
+            base.OnHandleDestroyed(e);
+        }
+
+        // Native HWND signatures avoid the Framework wrapper's RPC _RemotableHandle marshaling.
+        [ComImport, Guid("6e26e776-04f0-495d-80e4-3330352e3169"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+        private interface IAccPropServices
+        {
+            void SetPropValue(IntPtr identity, uint size, Guid property, [MarshalAs(UnmanagedType.Struct)] object value);
+            void SetPropServer(IntPtr identity, uint size, IntPtr properties, int count, IntPtr server, int scope);
+            void ClearProps(IntPtr identity, uint size, IntPtr properties, int count);
+            void SetHwndProp(IntPtr hwnd, uint objectId, uint childId, Guid property, [MarshalAs(UnmanagedType.Struct)] object value);
+            void SetHwndPropStr(IntPtr hwnd, uint objectId, uint childId, Guid property, [MarshalAs(UnmanagedType.LPWStr)] string value);
+            void SetHwndPropServer(IntPtr hwnd, uint objectId, uint childId, IntPtr properties, int count, IntPtr server, int scope);
+            void ClearHwndProps(IntPtr hwnd, uint objectId, uint childId, ref Guid properties, int count);
         }
 
         public void SetRangeAutoCheckEnabled(bool enabled)
@@ -269,7 +345,7 @@ namespace ShaheLauncher.App.UI.Controls
 
             bool isGroup = IsSpecialIndex(index);
             string text = (Items[index].Checked ? "已选中 " : "未选中 ")
-                + Items[index].Text
+                + GetItemReadingText(index)
                 + (isGroup ? " 分组" : " 用户");
             if (!isGroup && PinStateProvider != null)
             {
@@ -280,6 +356,7 @@ namespace ShaheLauncher.App.UI.Controls
             }
 
             AccessibleName = text;
+            SetAccessibleName(0, text);
         }
 
         public void ToggleItem(int index)
@@ -292,6 +369,7 @@ namespace ShaheLauncher.App.UI.Controls
 
         public override void ClearItems()
         {
+            ClearGroupAccessibleNames();
             base.ClearItems();
             ContextItemIndex = -1;
             _lastCheckedIndex = null;
@@ -311,6 +389,7 @@ namespace ShaheLauncher.App.UI.Controls
             BeginUpdate();
             try
             {
+                ClearGroupAccessibleNames();
                 Items.Clear();
                 SetSpecialItemIndexes(newGroupIndexes);
                 int restoreSelectedIndex = -1;
@@ -331,6 +410,7 @@ namespace ShaheLauncher.App.UI.Controls
                     }
                 }
 
+                SetGroupAccessibleNames();
                 if (restoreSelectedIndex >= 0)
                 {
                     Items[restoreSelectedIndex].Selected = true;
@@ -394,6 +474,12 @@ namespace ShaheLauncher.App.UI.Controls
 
         protected override void WndProc(ref Message message)
         {
+            // Use the native ListView provider so MSAA name annotations reach screen readers.
+            if (message.Msg == 0x003D && unchecked((int)message.LParam.ToInt64()) == -4)
+            {
+                DefWndProc(ref message);
+                return;
+            }
             if (message.Msg == 0x007B) // WM_CONTEXTMENU covers mouse, Apps and Shift+F10.
             {
                 long position = message.LParam.ToInt64();

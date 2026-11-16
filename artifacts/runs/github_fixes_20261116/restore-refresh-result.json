@@ -1,0 +1,4 @@
+{
+  "command": "dotnet restore csharp/ShaheBulkLauncher.sln --force-evaluate",
+  "exitCode": 0
+}

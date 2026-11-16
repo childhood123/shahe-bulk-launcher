@@ -299,6 +299,65 @@ namespace ShaheLauncher.Tests
             });
         }
 
+        [DataTestMethod]
+        [DataRow(true, false)]
+        [DataRow(true, true)]
+        [DataRow(false, false)]
+        [DataRow(false, true)]
+        public void SettingsResetOnlyPersistsOnSave(bool confirmReset, bool save)
+        {
+            RunInSta(() =>
+            {
+                Type type = RequireType("SettingsDialog");
+                Type messagesType = RequireCommonType("DialogMessageService");
+                var settings = Map("launch_interval", 1, "show_tray", true, "unrelated", "keep");
+                var defaults = Map("launch_interval", 7, "show_tray", false);
+                IDictionary<string, object> saved = null;
+                int saves = 0;
+                var callback = new Action<IDictionary<string, object>>(value =>
+                {
+                    saved = new Dictionary<string, object>(value);
+                    saves++;
+                });
+                SetStaticProperty(messagesType, "ConfirmHandler",
+                    new Func<string, string, MessageBoxIcon, bool>((text, title, icon) => confirmReset));
+                try
+                {
+                    using (var dialog = (Form)Activator.CreateInstance(type, null, settings, callback, defaults))
+                    {
+                        dialog.Show();
+                        GetProperty<Button>(type, dialog, "ResetButton").PerformClick();
+                        Assert.AreEqual(confirmReset ? 7m : 1m,
+                            GetProperty<NumericUpDown>(type, dialog, "LaunchIntervalInput").Value);
+                        Assert.AreEqual(0, saves, "重置仅修改待保存选项，不能提前提交。");
+                        Assert.AreEqual(1, settings["launch_interval"]);
+                        Assert.AreEqual(true, settings["show_tray"]);
+
+                        GetProperty<Button>(type, dialog, save ? "OkButton" : "CancelActionButton").PerformClick();
+                        Assert.AreEqual(save ? 1 : 0, saves);
+                        Assert.AreEqual(save && confirmReset ? 7 : 1, settings["launch_interval"]);
+                        Assert.AreEqual(!(save && confirmReset), settings["show_tray"]);
+                        Assert.AreEqual("keep", settings["unrelated"]);
+                        Assert.AreEqual(save ? DialogResult.OK : DialogResult.Cancel, dialog.DialogResult);
+                        if (save)
+                        {
+                            Assert.AreEqual(confirmReset ? 7 : 1, saved["launch_interval"]);
+                            Assert.AreEqual(!confirmReset, saved["show_tray"]);
+                            Assert.AreEqual("keep", saved["unrelated"]);
+                        }
+                        else
+                        {
+                            Assert.IsNull(saved, "取消不得发送任何保存输出。");
+                        }
+                    }
+                }
+                finally
+                {
+                    SetStaticProperty(messagesType, "ConfirmHandler", null);
+                }
+            });
+        }
+
         [TestMethod]
         public void PathMemoryDialogOnlyShowsQuantityAndConfirmation()
         {

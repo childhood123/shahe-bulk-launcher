@@ -23,7 +23,7 @@ namespace ShaheLauncher.Tests
                 string exe = Path.Combine(root, "沙河批量打开器.exe");
                 File.WriteAllText(exe, "main-with-update-mode");
                 File.WriteAllText(exe + ".config", "runtime-config");
-                File.WriteAllText(Path.Combine(root, "ShaheLauncher.Core.dll"), "core");
+                File.WriteAllText(Path.Combine(root, "Core.dll"), "core");
                 using (var service = new UpdateService(root, true, exe, null, new UpdateServiceCallbacks()))
                 {
                     var prepared = service.PrepareUpdaterCommand(new UpdatePackageInfo { Url = "https://example.invalid/update.zip", Size = 1, Sha256 = "abc" }, "9.0.0");

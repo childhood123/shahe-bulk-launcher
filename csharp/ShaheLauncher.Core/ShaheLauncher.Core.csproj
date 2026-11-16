@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <RootNamespace>ShaheLauncher.Core</RootNamespace>
-    <AssemblyName>ShaheLauncher.Core</AssemblyName>
+    <AssemblyName>Core</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>

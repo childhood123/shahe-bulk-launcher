@@ -11,6 +11,49 @@ namespace ShaheLauncher.Tests
     public sealed class CloseProcessFeedbackRuntimeContractTests
     {
         [DataTestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void CloseAllCancelsLaunchBeforeQueryingOrTerminatingProcesses(bool hasTargets)
+        {
+            using (var service = new ProcessActionService())
+            using (var posted = new BlockingCollection<Action>())
+            {
+                var operations = new ConcurrentQueue<string>();
+                var callbacks = new ProcessActionCallbacks
+                {
+                    CancelActiveLaunch = () => operations.Enqueue("cancel"),
+                    GetAllSandboxPids = () =>
+                    {
+                        operations.Enqueue("query");
+                        return hasTargets ? new[] { int.MaxValue } : new int[0];
+                    },
+                    GetSandboxieStartExecutable = () => @"C:\test-only\Start.exe",
+                    RunSandboxieStart = args =>
+                    {
+                        operations.Enqueue("terminate");
+                        return Tuple.Create(0, "");
+                    },
+                    PidExists = pid => false,
+                    RunProcessCommand = args => operations.Enqueue("terminate"),
+                    PostToUi = action => posted.Add(action)
+                };
+
+                Assert.IsTrue(service.OnCloseAllSandboxes(callbacks));
+                Action complete;
+                Assert.IsTrue(posted.TryTake(out complete, 5000), "Close worker did not post its result");
+                complete();
+
+                string[] observed = operations.ToArray();
+                Assert.AreEqual(1, Array.FindAll(observed, operation => operation == "cancel").Length,
+                    "Close all must cancel pending launches once, even when no process has started yet.");
+                Assert.AreEqual("cancel", observed[0],
+                    "Pending launches must be cancelled before discovering or terminating their processes.");
+                CollectionAssert.Contains(observed, "query");
+                if (hasTargets) CollectionAssert.Contains(observed, "terminate");
+            }
+        }
+
+        [DataTestMethod]
         [DataRow(false, false)]
         [DataRow(false, true)]
         [DataRow(true, false)]
