@@ -612,8 +612,10 @@ namespace ShaheLauncher.Core.Scheduling
             var stopwatch = Stopwatch.StartNew();
             IList<LaunchAppTarget> appTargets = state?.AppTargets?.Where(target => target != null).ToList()
                 ?? new List<LaunchAppTarget>();
-            IList<string> targets = (sandboxes ?? Enumerable.Empty<string>()).ToList();
-            int totalSandboxes = targets.Count;
+            // Keep this session's live targets; rename/delete share the batch snapshot lock.
+            IList<string> targets = sandboxes as IList<string> ?? (sandboxes ?? Enumerable.Empty<string>()).ToList();
+            int totalSandboxes;
+            lock (targets) totalSandboxes = targets.Count;
             int totalApps = appTargets.Count;
             int total = totalSandboxes * totalApps;
             int success = 0;
@@ -636,7 +638,8 @@ namespace ShaheLauncher.Core.Scheduling
                     {
                         break;
                     }
-                    IList<string> batch = targets.Skip(batchStart).Take(batchSize).ToList();
+                    IList<string> batch;
+                    lock (targets) batch = targets.Skip(batchStart).Take(batchSize).ToList();
                     var launchTargets = new List<Tuple<string, LaunchAppTarget>>();
                     foreach (string sandboxName in batch)
                     {

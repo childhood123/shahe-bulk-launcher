@@ -1,0 +1,65 @@
+{
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "scenarios": [
+    {
+      "beforeFirst": true,
+      "change": "rename",
+      "started": [
+        "用户A",
+        "用户B-新",
+        "用户C"
+      ]
+    },
+    {
+      "beforeFirst": true,
+      "change": "delete",
+      "started": [
+        "用户A",
+        "用户C"
+      ]
+    },
+    {
+      "beforeFirst": true,
+      "change": "all-delete",
+      "started": []
+    },
+    {
+      "beforeFirst": true,
+      "change": "cancel",
+      "started": []
+    },
+    {
+      "beforeFirst": false,
+      "change": "rename",
+      "started": [
+        "用户A",
+        "用户B-新",
+        "用户C"
+      ]
+    },
+    {
+      "beforeFirst": false,
+      "change": "delete",
+      "started": [
+        "用户A",
+        "用户C"
+      ]
+    },
+    {
+      "beforeFirst": false,
+      "change": "all-delete",
+      "started": [
+        "用户A"
+      ]
+    },
+    {
+      "beforeFirst": false,
+      "change": "cancel",
+      "started": [
+        "用户A"
+      ]
+    }
+  ]
+}

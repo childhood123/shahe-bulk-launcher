@@ -4302,7 +4302,7 @@ namespace ShaheLauncher.App
             LaunchScheduler.RunLaunchTaskAsync(
                 LaunchState,
                 LaunchState.LaunchSessionId,
-                targets,
+                ActiveLaunchTargets,
                 LaunchCallbacks);
         }
 

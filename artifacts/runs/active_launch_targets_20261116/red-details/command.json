@@ -1,0 +1,19 @@
+{
+  "command": "dotnet",
+  "arguments": [
+    "test",
+    "csharp\\ShaheBulkLauncher.sln",
+    "--configuration",
+    "Release",
+    "--no-restore",
+    "--property:Platform=x64",
+    "--property:BaseOutputPath=D:\\mycodex\\git\\artifacts\\runs\\active_launch_targets_20261116\\test-bin\\",
+    "--results-directory",
+    "D:\\mycodex\\git\\artifacts\\runs\\active_launch_targets_20261116\\red-details",
+    "--logger",
+    "trx;LogFileName=tests.trx",
+    "--filter",
+    "FullyQualifiedName~ActiveLaunchTargetUpdatesContractTests"
+  ],
+  "workingDirectory": "D:\\mycodex\\git"
+}

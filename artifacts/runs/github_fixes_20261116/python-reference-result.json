@@ -1,0 +1,5 @@
+{
+  "command": "python -m unittest discover -s tests -p test_*.py -v",
+  "workingDirectory": "D:\\mycodex\\git",
+  "exitCode": 0
+}

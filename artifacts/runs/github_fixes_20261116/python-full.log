@@ -1,0 +1,167 @@
+C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\site-packages\tests\test_conf_loader.py:3: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+tests.test_basic_launcher (unittest.loader._FailedTest.tests.test_basic_launcher) ... ERROR
+tests.test_completion (unittest.loader._FailedTest.tests.test_completion) ... ERROR
+tests.test_compose (unittest.loader._FailedTest.tests.test_compose) ... ERROR
+tests.test_conf_loader (unittest.loader._FailedTest.tests.test_conf_loader) ... ERROR
+tests.test_config_search_path (unittest.loader._FailedTest.tests.test_config_search_path) ... ERROR
+tests.test_hydra (unittest.loader._FailedTest.tests.test_hydra) ... ERROR
+tests.test_integration (unittest.loader._FailedTest.tests.test_integration) ... ERROR
+tests.test_plugin_interface (unittest.loader._FailedTest.tests.test_plugin_interface) ... ERROR
+tests.test_tutorials (unittest.loader._FailedTest.tests.test_tutorials) ... ERROR
+tests.test_utils (unittest.loader._FailedTest.tests.test_utils) ... ERROR
+
+======================================================================
+ERROR: tests.test_basic_launcher (unittest.loader._FailedTest.tests.test_basic_launcher)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.test_basic_launcher
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\site-packages\tests\test_basic_launcher.py", line 2, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: tests.test_completion (unittest.loader._FailedTest.tests.test_completion)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.test_completion
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\site-packages\tests\test_completion.py", line 6, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: tests.test_compose (unittest.loader._FailedTest.tests.test_compose)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.test_compose
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\site-packages\tests\test_compose.py", line 2, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: tests.test_conf_loader (unittest.loader._FailedTest.tests.test_conf_loader)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.test_conf_loader
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\site-packages\tests\test_conf_loader.py", line 4, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: tests.test_config_search_path (unittest.loader._FailedTest.tests.test_config_search_path)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.test_config_search_path
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\site-packages\tests\test_config_search_path.py", line 4, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: tests.test_hydra (unittest.loader._FailedTest.tests.test_hydra)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.test_hydra
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\site-packages\tests\test_hydra.py", line 6, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: tests.test_integration (unittest.loader._FailedTest.tests.test_integration)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.test_integration
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\site-packages\tests\test_integration.py", line 2, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: tests.test_plugin_interface (unittest.loader._FailedTest.tests.test_plugin_interface)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.test_plugin_interface
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\site-packages\tests\test_plugin_interface.py", line 2, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: tests.test_tutorials (unittest.loader._FailedTest.tests.test_tutorials)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.test_tutorials
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\site-packages\tests\test_tutorials.py", line 3, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: tests.test_utils (unittest.loader._FailedTest.tests.test_utils)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tests.test_utils
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python314\Lib\site-packages\tests\test_utils.py", line 2, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+FAILED (errors=10)

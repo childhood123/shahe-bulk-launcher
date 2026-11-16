@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="c495ca75-ab70-4a42-aa5d-12017aa4b616" name="Administrator@CHILDHOOD 2026-11-16 10:57:52" runUser="CHILDHOOD\Administrator" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-16T10:57:52.7903637+08:00" queuing="2026-11-16T10:57:52.7903640+08:00" start="2026-11-16T10:57:47.8406055+08:00" finish="2026-11-16T10:57:52.9970079+08:00" />
+  <TestSettings name="default" id="e52670f7-3d65-470f-85c1-0abb2b910222">
+    <Deployment runDeploymentRoot="Administrator_CHILDHOOD_2026-11-16_10_57_52" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="de86371d-8e06-427f-92c6-1a7f0536de4b" testId="0daceffd-4eac-9e70-fa36-c0c0c3e53471" testName="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,False,&quot;delete&quot;)" computerName="CHILDHOOD" duration="00:00:00.0189805" startTime="2026-11-16T10:57:52.6547510+08:00" endTime="2026-11-16T10:57:52.6737009+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="de86371d-8e06-427f-92c6-1a7f0536de4b" />
+    <UnitTestResult executionId="49e1931d-2e61-44d5-87f6-41cbcec51695" testId="63f95206-d18f-6937-04ea-7f8831e7658c" testName="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,False,&quot;cancel&quot;)" computerName="CHILDHOOD" duration="00:00:00.0156705" startTime="2026-11-16T10:57:52.6916516+08:00" endTime="2026-11-16T10:57:52.7076095+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="49e1931d-2e61-44d5-87f6-41cbcec51695" />
+    <UnitTestResult executionId="5224dc68-9c33-44ae-adb4-21f1dd7e14ad" testId="5ab298e2-7498-9e7c-dcbc-bc1ebcfdaa9c" testName="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,True,&quot;rename&quot;)" computerName="CHILDHOOD" duration="00:00:00.7767451" startTime="2026-11-16T10:57:51.3564937+08:00" endTime="2026-11-16T10:57:52.5749654+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5224dc68-9c33-44ae-adb4-21f1dd7e14ad" />
+    <UnitTestResult executionId="11d4f7d9-bc72-4397-9ee8-f8816668f8b4" testId="1cdf1c60-6e73-c130-18f0-070023884ae6" testName="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,False,&quot;rename&quot;)" computerName="CHILDHOOD" duration="00:00:00.0175487" startTime="2026-11-16T10:57:52.6367989+08:00" endTime="2026-11-16T10:57:52.6547510+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="11d4f7d9-bc72-4397-9ee8-f8816668f8b4" />
+    <UnitTestResult executionId="e773e1b0-48ee-43b2-ba16-7620626f9ccf" testId="831d3878-35e8-a646-47d7-600086283a60" testName="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,True,&quot;cancel&quot;)" computerName="CHILDHOOD" duration="00:00:00.0154063" startTime="2026-11-16T10:57:52.6208412+08:00" endTime="2026-11-16T10:57:52.6367989+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e773e1b0-48ee-43b2-ba16-7620626f9ccf" />
+    <UnitTestResult executionId="432e1db7-cc59-44ce-8e84-66dd97d09c82" testId="79debc07-1ea3-f84d-ba1c-ab1288489bae" testName="PendingBatchesUseMainWindowTargetUpdates (&quot;selected&quot;,False,&quot;rename&quot;)" computerName="CHILDHOOD" duration="00:00:00.0410299" startTime="2026-11-16T10:57:52.7076095+08:00" endTime="2026-11-16T10:57:52.7484999+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="432e1db7-cc59-44ce-8e84-66dd97d09c82" />
+    <UnitTestResult executionId="b9020a0f-3215-41be-a6fe-8fc5dae0300c" testId="e4c4597b-a86f-8332-8191-70aa43ea4976" testName="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,False,&quot;all-delete&quot;)" computerName="CHILDHOOD" duration="00:00:00.0171802" startTime="2026-11-16T10:57:52.6737009+08:00" endTime="2026-11-16T10:57:52.6916516+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b9020a0f-3215-41be-a6fe-8fc5dae0300c" />
+    <UnitTestResult executionId="48a26f00-61ce-47f7-8138-b8cfcd6943e1" testId="3f12c3a4-2f8d-d42b-7b33-1365a5d3e76d" testName="PendingBatchesUseMainWindowTargetUpdates (&quot;group&quot;,False,&quot;rename&quot;)" computerName="CHILDHOOD" duration="00:00:00.0186998" startTime="2026-11-16T10:57:52.7624625+08:00" endTime="2026-11-16T10:57:52.7814121+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="48a26f00-61ce-47f7-8138-b8cfcd6943e1" />
+    <UnitTestResult executionId="7e745e18-f5e3-4fd5-9a89-10ac57741264" testId="bed97e9d-1c0c-d974-e088-1de09e6e506d" testName="PendingBatchesUseMainWindowTargetUpdates (&quot;scheduled&quot;,False,&quot;rename&quot;)" computerName="CHILDHOOD" duration="00:00:00.0207372" startTime="2026-11-16T10:57:52.7814121+08:00" endTime="2026-11-16T10:57:52.8063449+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7e745e18-f5e3-4fd5-9a89-10ac57741264" />
+    <UnitTestResult executionId="cc2ec8b4-8ec5-4d7f-9bc4-11e97c759482" testId="56754d39-5c26-6bfb-d30f-9f6459fe0471" testName="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,True,&quot;all-delete&quot;)" computerName="CHILDHOOD" duration="00:00:00.0151803" startTime="2026-11-16T10:57:52.6048855+08:00" endTime="2026-11-16T10:57:52.6208412+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cc2ec8b4-8ec5-4d7f-9bc4-11e97c759482" />
+    <UnitTestResult executionId="d59d2074-a4de-49c3-9243-0066cf7d47ca" testId="3ac93fb7-102d-7cd2-5791-6e0c4f1a6a17" testName="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,True,&quot;delete&quot;)" computerName="CHILDHOOD" duration="00:00:00.0181879" startTime="2026-11-16T10:57:52.5859344+08:00" endTime="2026-11-16T10:57:52.6048855+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d59d2074-a4de-49c3-9243-0066cf7d47ca" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,False,&quot;rename&quot;)" storage="d:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\release\net48\shahelauncher.tests.dll" id="1cdf1c60-6e73-c130-18f0-070023884ae6">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Application" />
+        <TestCategoryItem TestCategory="Scheduling" />
+      </TestCategory>
+      <Execution id="11d4f7d9-bc72-4397-9ee8-f8816668f8b4" />
+      <TestMethod codeBase="D:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\Release\net48\ShaheLauncher.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests" name="PendingBatchesUseMainWindowTargetUpdates" />
+    </UnitTest>
+    <UnitTest name="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,False,&quot;all-delete&quot;)" storage="d:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\release\net48\shahelauncher.tests.dll" id="e4c4597b-a86f-8332-8191-70aa43ea4976">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Application" />
+        <TestCategoryItem TestCategory="Scheduling" />
+      </TestCategory>
+      <Execution id="b9020a0f-3215-41be-a6fe-8fc5dae0300c" />
+      <TestMethod codeBase="D:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\Release\net48\ShaheLauncher.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests" name="PendingBatchesUseMainWindowTargetUpdates" />
+    </UnitTest>
+    <UnitTest name="PendingBatchesUseMainWindowTargetUpdates (&quot;group&quot;,False,&quot;rename&quot;)" storage="d:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\release\net48\shahelauncher.tests.dll" id="3f12c3a4-2f8d-d42b-7b33-1365a5d3e76d">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Application" />
+        <TestCategoryItem TestCategory="Scheduling" />
+      </TestCategory>
+      <Execution id="48a26f00-61ce-47f7-8138-b8cfcd6943e1" />
+      <TestMethod codeBase="D:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\Release\net48\ShaheLauncher.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests" name="PendingBatchesUseMainWindowTargetUpdates" />
+    </UnitTest>
+    <UnitTest name="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,True,&quot;all-delete&quot;)" storage="d:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\release\net48\shahelauncher.tests.dll" id="56754d39-5c26-6bfb-d30f-9f6459fe0471">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Application" />
+        <TestCategoryItem TestCategory="Scheduling" />
+      </TestCategory>
+      <Execution id="cc2ec8b4-8ec5-4d7f-9bc4-11e97c759482" />
+      <TestMethod codeBase="D:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\Release\net48\ShaheLauncher.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests" name="PendingBatchesUseMainWindowTargetUpdates" />
+    </UnitTest>
+    <UnitTest name="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,False,&quot;cancel&quot;)" storage="d:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\release\net48\shahelauncher.tests.dll" id="63f95206-d18f-6937-04ea-7f8831e7658c">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Application" />
+        <TestCategoryItem TestCategory="Scheduling" />
+      </TestCategory>
+      <Execution id="49e1931d-2e61-44d5-87f6-41cbcec51695" />
+      <TestMethod codeBase="D:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\Release\net48\ShaheLauncher.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests" name="PendingBatchesUseMainWindowTargetUpdates" />
+    </UnitTest>
+    <UnitTest name="PendingBatchesUseMainWindowTargetUpdates (&quot;scheduled&quot;,False,&quot;rename&quot;)" storage="d:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\release\net48\shahelauncher.tests.dll" id="bed97e9d-1c0c-d974-e088-1de09e6e506d">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Application" />
+        <TestCategoryItem TestCategory="Scheduling" />
+      </TestCategory>
+      <Execution id="7e745e18-f5e3-4fd5-9a89-10ac57741264" />
+      <TestMethod codeBase="D:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\Release\net48\ShaheLauncher.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests" name="PendingBatchesUseMainWindowTargetUpdates" />
+    </UnitTest>
+    <UnitTest name="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,True,&quot;cancel&quot;)" storage="d:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\release\net48\shahelauncher.tests.dll" id="831d3878-35e8-a646-47d7-600086283a60">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Application" />
+        <TestCategoryItem TestCategory="Scheduling" />
+      </TestCategory>
+      <Execution id="e773e1b0-48ee-43b2-ba16-7620626f9ccf" />
+      <TestMethod codeBase="D:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\Release\net48\ShaheLauncher.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests" name="PendingBatchesUseMainWindowTargetUpdates" />
+    </UnitTest>
+    <UnitTest name="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,True,&quot;delete&quot;)" storage="d:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\release\net48\shahelauncher.tests.dll" id="3ac93fb7-102d-7cd2-5791-6e0c4f1a6a17">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Application" />
+        <TestCategoryItem TestCategory="Scheduling" />
+      </TestCategory>
+      <Execution id="d59d2074-a4de-49c3-9243-0066cf7d47ca" />
+      <TestMethod codeBase="D:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\Release\net48\ShaheLauncher.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests" name="PendingBatchesUseMainWindowTargetUpdates" />
+    </UnitTest>
+    <UnitTest name="PendingBatchesUseMainWindowTargetUpdates (&quot;selected&quot;,False,&quot;rename&quot;)" storage="d:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\release\net48\shahelauncher.tests.dll" id="79debc07-1ea3-f84d-ba1c-ab1288489bae">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Application" />
+        <TestCategoryItem TestCategory="Scheduling" />
+      </TestCategory>
+      <Execution id="432e1db7-cc59-44ce-8e84-66dd97d09c82" />
+      <TestMethod codeBase="D:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\Release\net48\ShaheLauncher.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests" name="PendingBatchesUseMainWindowTargetUpdates" />
+    </UnitTest>
+    <UnitTest name="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,True,&quot;rename&quot;)" storage="d:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\release\net48\shahelauncher.tests.dll" id="5ab298e2-7498-9e7c-dcbc-bc1ebcfdaa9c">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Application" />
+        <TestCategoryItem TestCategory="Scheduling" />
+      </TestCategory>
+      <Execution id="5224dc68-9c33-44ae-adb4-21f1dd7e14ad" />
+      <TestMethod codeBase="D:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\Release\net48\ShaheLauncher.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests" name="PendingBatchesUseMainWindowTargetUpdates" />
+    </UnitTest>
+    <UnitTest name="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,False,&quot;delete&quot;)" storage="d:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\release\net48\shahelauncher.tests.dll" id="0daceffd-4eac-9e70-fa36-c0c0c3e53471">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Application" />
+        <TestCategoryItem TestCategory="Scheduling" />
+      </TestCategory>
+      <Execution id="de86371d-8e06-427f-92c6-1a7f0536de4b" />
+      <TestMethod codeBase="D:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\Release\net48\ShaheLauncher.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests" name="PendingBatchesUseMainWindowTargetUpdates" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="0daceffd-4eac-9e70-fa36-c0c0c3e53471" executionId="de86371d-8e06-427f-92c6-1a7f0536de4b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="63f95206-d18f-6937-04ea-7f8831e7658c" executionId="49e1931d-2e61-44d5-87f6-41cbcec51695" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5ab298e2-7498-9e7c-dcbc-bc1ebcfdaa9c" executionId="5224dc68-9c33-44ae-adb4-21f1dd7e14ad" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1cdf1c60-6e73-c130-18f0-070023884ae6" executionId="11d4f7d9-bc72-4397-9ee8-f8816668f8b4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="831d3878-35e8-a646-47d7-600086283a60" executionId="e773e1b0-48ee-43b2-ba16-7620626f9ccf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="79debc07-1ea3-f84d-ba1c-ab1288489bae" executionId="432e1db7-cc59-44ce-8e84-66dd97d09c82" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e4c4597b-a86f-8332-8191-70aa43ea4976" executionId="b9020a0f-3215-41be-a6fe-8fc5dae0300c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3f12c3a4-2f8d-d42b-7b33-1365a5d3e76d" executionId="48a26f00-61ce-47f7-8138-b8cfcd6943e1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bed97e9d-1c0c-d974-e088-1de09e6e506d" executionId="7e745e18-f5e3-4fd5-9a89-10ac57741264" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="56754d39-5c26-6bfb-d30f-9f6459fe0471" executionId="cc2ec8b4-8ec5-4d7f-9bc4-11e97c759482" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3ac93fb7-102d-7cd2-5791-6e0c4f1a6a17" executionId="d59d2074-a4de-49c3-9243-0066cf7d47ca" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="11" executed="11" passed="11" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+  </ResultSummary>
+</TestRun>

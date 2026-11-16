@@ -1,0 +1,22 @@
+[delivery/github-fixes-20261116 ca67d7f] fix: sync verified runtime and update fixes through 4.0.53
+ 61 files changed, 9279 insertions(+), 155 deletions(-)
+ create mode 100644 artifacts/runs/github_fixes_20261116/lock-check-result.json
+ create mode 100644 artifacts/runs/github_fixes_20261116/previous-full/command.json
+ create mode 100644 artifacts/runs/github_fixes_20261116/previous-full/result.json
+ create mode 100644 artifacts/runs/github_fixes_20261116/previous-full/test.log
+ create mode 100644 artifacts/runs/github_fixes_20261116/previous-full/tests.trx
+ create mode 100644 artifacts/runs/github_fixes_20261116/previous-release-result.json
+ create mode 100644 artifacts/runs/github_fixes_20261116/previous-release.log
+ create mode 100644 artifacts/runs/github_fixes_20261116/restore-locked-result.json
+ create mode 100644 artifacts/runs/github_fixes_20261116/restore-locked.log
+ create mode 100644 artifacts/runs/github_fixes_20261116/restore-refresh-result.json
+ create mode 100644 artifacts/runs/github_fixes_20261116/restore-refresh.log
+ create mode 100644 artifacts/runs/github_fixes_20261116/restore-result.json
+ create mode 100644 artifacts/runs/github_fixes_20261116/restore.log
+ create mode 100644 csharp/ShaheLauncher.Tests/AllProcessSnapshotRuntimeTests.cs
+ create mode 100644 csharp/ShaheLauncher.Tests/UpdateCleanupContractTests.cs
+ create mode 100644 docs/superpowers/plans/2026-11-13-package-layout-local.md
+ create mode 100644 docs/superpowers/plans/2026-11-14-group-reading-prefix.md
+ create mode 100644 docs/superpowers/plans/2026-11-14-update-artifact-cleanup.md
+ create mode 100644 docs/superpowers/plans/2026-11-15-gitcode-4.0.53.md
+ create mode 100644 docs/superpowers/plans/2026-11-15-runtime-review-fixes.md

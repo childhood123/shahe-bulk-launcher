@@ -1,0 +1,5 @@
+{
+  "workingDirectory": "D:\\mycodex\\git",
+  "exitCode": 0,
+  "command": "python -m compileall -q shahe_bulk_launcher 沙河批量打开器.py tests"
+}

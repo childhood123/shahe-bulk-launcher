@@ -1,0 +1,17 @@
+{
+  "arguments": [
+    "test",
+    "csharp\\ShaheBulkLauncher.sln",
+    "--configuration",
+    "Release",
+    "--no-restore",
+    "--property:Platform=x64",
+    "--property:BaseOutputPath=D:\\mycodex\\git\\artifacts\\runs\\github_fixes_20261116\\test-bin\\",
+    "--results-directory",
+    "D:\\mycodex\\git\\artifacts\\runs\\github_fixes_20261116\\final-full",
+    "--logger",
+    "trx;LogFileName=tests.trx"
+  ],
+  "command": "dotnet",
+  "workingDirectory": "D:\\mycodex\\worktrees\\shahe-github-fixes-20261116"
+}

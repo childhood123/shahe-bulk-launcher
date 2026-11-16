@@ -1,0 +1,13 @@
+{
+  "arguments": [
+    "build",
+    "csharp\\ShaheBulkLauncher.sln",
+    "--configuration",
+    "Release",
+    "--no-restore",
+    "--property:Platform=x64",
+    "--property:BaseOutputPath=D:\\mycodex\\git\\artifacts\\runs\\github_fixes_20261116\\test-bin\\"
+  ],
+  "exitCode": 0,
+  "command": "dotnet"
+}

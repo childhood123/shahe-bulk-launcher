@@ -1,20 +1,20 @@
 # 沙河批量打开器项目结构
 
-## 当前执行摘要（2026-11-15）
+## 当前执行摘要（2026-11-16）
 
-- **唯一当前执行计划：** `docs/superpowers/plans/2026-11-15-gitcode-4.0.53.md`，用户已确认落盘；版本/全量/构建、绿色包门禁、隔离包主窗口烟雾、GitCode包与清单推送、公开包下载和原始旧客户端线上检测及收尾核对均完成。三项运行时修复计划保留为历史。精确结果以文末 `GITCODE-4053-20261115` 为准，整体软件验收仍未完成。
+- **唯一当前执行计划：** `docs/superpowers/plans/2026-11-16-active-launch-targets.md`，本轮活动目标与后台批次脱节修复及本地验证已完成，计划已逐项核对。有效RED/GREEN、受影响/全量、Python对照、源码编译、隔离Release、独立复核及基线保留证据见文末 `ACTIVE-LAUNCH-TARGETS-20261116`。保留主目录全部已有改动及四项已有修复；用户随后授权GitHub源码推送，隔离交付记录见文末GITHUB-FIXES-20261116。此前4.0.53发布和三项运行时修复计划保留为历史，整体软件验收仍未完成。
 - **当前结论：用户要求的所有功能压测尚未完成。** 本轮已完成大规模进程/存储/服务/界面对象压力、全部现有功能契约分组重复，以及真实计时器、注册表/跨进程配置、内置安装和音频补验；实际数字与原始失败均在末尾。用户明确暂时不便手工操作，先完成其余测试；真实菜单、键盘/托盘、完整读屏、运行中沙盒外部效果及完整UI更新链继续未验收。全局快捷键未找到系统注册接线，Python也仅有窗口加速键，不擅自新增。新交接报告为 `docs/migration/2026-11-13-full-acceptance.md`，入口矩阵为本轮coverage-inventory.md；整体迁移未完成。
 - **最新交付：** GitCode公开绿色包及在线清单现为4.0.53，更新日志为“解决了一些影响使用的bug”，非强制更新。原始4.0.52客户端已实际发现新版，包下载哈希及文案/URL/大小均核对通过；包和清单提交、SHA256、大小仅以文末 `GITCODE-4053-20261115` 为权威。首次原客户端及独立curl清单请求HTTP403，后续原客户端成功，暂时网关失败风险继续保留。
 - **最新更新清理结论：** 此前本地候选中的更新残留及继承工作目录修复已随本次4.0.53一同发布。原始旧版安装候选的清理和保护文件证据仍见 `UPDATE-CLEANUP-FIX-20261114`；本次新版完成包内主窗口烟雾和线上检测/下载校验，未重跑完整替换/重启及UI更新按钮验收。旧“线上包不含清理修复”的描述仅适用于此前4.0.52。
 - **最新运行审计：** 用户配合在候选原始界面的隔离宿主中实际按键，分组空格勾选/取消、Enter进入、Back返回、整组启动目标及空选择保护已有输入消息和状态日志；整组启动只包含组内成员。桌面工具自动观察/输入仍受阻，实际按键来自用户；外部启动由捕获回调记录，不计真实Sandboxie进程创建。组内单选启动、正常退出及完整读屏继续按末尾GROUP-ACCEPTANCE最新证据推进，其余菜单/托盘/更新验收仍保留。此前候选启动记录与工具故障作为历史保留。
-- **最新自动化验证：** 当前4.0.53发布源码的版本/更新回归、C#全量、隔离Release构建、包门禁及烟雾均通过，精确数量/返回码/日志见文末 `GITCODE-4053-20261115`。本轮三项修复的RED/GREEN及Python对照/编译证据保留于 `RUNTIME-REVIEW-FIXES-20261115`；既有批量创建原生输入的间歇性历史风险不因本次通过认定根因已修复。
+- **最新自动化验证：** 本轮活动启动目标修复的定向、受影响、C#全量、Python对照/原方法探针、生产源码编译和隔离Release均通过，精确数量/返回码/日志见文末 `ACTIVE-LAUNCH-TARGETS-20261116`。当前源码正在隔离交付到GitHub；此前4.0.53发布版包门禁/烟雾见 `GITCODE-4053-20261115`，三项运行时修复证据保留于 `RUNTIME-REVIEW-FIXES-20261115`。既有批量创建原生输入的间歇性历史风险不因本次通过认定根因已修复。
 - **本次实际补验：** 无截图计时器、专用注册表/跨进程配置、内置安装、Sandboxie只读查询、4场景OS单实例竞争及朗读/互斥证据保留。非默认音频、WMP路由后控制、两个目标的全部设备切换、暂停会话、配置并发读写、异常清单原失败均已有实际记录；路径菜单已修为立即释放，原生资源循环通过。原始旧版可实际安装当前候选并启动新主程序，配置/日志保留，系统自启动项快照恢复成功。多流/全暂停反馈、设备拔插、其他框架及真实UI/运行中沙盒外部效果仍保留。
 - **旧版更新边界：** 原始 4.0.47 的在线检测、下载校验通过，但安装 4.0.49 被旧外置 updater 的包格式要求阻断；旧程序和配置保持原样，证据 `LEGACY-UPDATE-20261109`。本轮没有恢复该旧兼容设计。
 - **4.0.49 内置更新结论：** 先完成同版安装演练，随后完成 4.0.49 → 4.0.50 的原始主 EXE 内置安装、真实下载、替换和新版主窗口启动，配置及日志标记保留。早先“跨版本待验收”已被本轮新证据推进；首次发布后在线请求出现过 403，后续 curl 与两版原始客户端均通过，失败记录保留。
 - **已完成与可运行状态：** 既有定位、朗读文案、用户列表进程菜单和 4.0.49 绿色包已实现并有验证；C# 有主窗口启动及正常退出证据。GitHub 源码/Release 和 GitCode 包/清单已有发布证据；GitHub 仓库已于 2026-11-06 改为公开，仓库主页和 `v4.0.49` Release 可匿名访问。
 - **必须保留的未完成项：** 查漏报告未被本轮最新证据关闭的确认差异、候选边界、原版共有缺陷、版本边界及真实运行验收。还原回退/服务异常保护的隔离验证通过，正式服务及运行中沙盒外部验收未做；保存失败反馈的重新授权修复已有定向与全量证据，但不承诺恢复已变更的全部内存状态。旧 4.0.47 外置更新器仍不能安装不含 updater.exe 的新包。
 - **历史冲突处理：** 下方 2026-10-24 摘要、E01–E10 和旧计划中的未提交/未发布描述是历史快照；源码、发布和升级结论以末尾新证据为准。旧 Alt+P 菜单通过记录不适用于已删除进程栏的新界面；设置行 Enter/Escape 已有证据，不重测。
-- **后续边界：** 用户授权的本轮三项修复及GitCode绿色包/清单发布已完成，不推GitHub；源码版本与测试改动留在主目录当前工作树，已有未提交改动保留。未停止正式程序、读屏或Sandboxie服务，未修改正式配置。完整真实菜单/按键/托盘/读屏及UI更新替换链未验收项仍保留，整体迁移未完成。
+- **后续边界：** 本轮仅完成活动启动目标单项修复和本地验证，已有未提交改动及四项修复保留；未改变版本、暂存、提交、发布或推送。未停止正式程序、读屏或Sandboxie服务，未修改正式配置。本轮未启动真实EXE，已派发批次不能追溯撤回；下一待办仍为完整真实菜单/按键/托盘/读屏、运行中沙盒外部效果及UI更新替换链验收，整体迁移未完成。
 
 ## PACKAGE-LAYOUT-LOCAL-20261113：4.0.51 本地程序集和包布局调整
 
@@ -35,7 +35,7 @@
 
 ### 文档阅读顺序
 
-1. `AGENTS.md` → 本文顶部当前摘要 → `docs/superpowers/plans/2026-11-15-gitcode-4.0.53.md` → 文末 `GITCODE-4053-20261115`；三项修复见 `RUNTIME-REVIEW-FIXES-20261115`；上一轮见 `UPDATE-CLEANUP-FIX-20261114`，问题基线追溯 `UPDATE-CLEANUP-20261114`。分组前置朗读修复和GitCode交付已完成；全功能压力、布局及辅助朗读计划保留为历史，旧30轮循环不恢复。菜单分类仍为独立待确认任务。
+1. `AGENTS.md` → 本文顶部当前摘要 → `docs/superpowers/plans/2026-11-16-active-launch-targets.md` → 文末 `ACTIVE-LAUNCH-TARGETS-20261116`；历史发布见 `GITCODE-4053-20261115`，三项修复见 `RUNTIME-REVIEW-FIXES-20261115`；上一轮见 `UPDATE-CLEANUP-FIX-20261114`，问题基线追溯 `UPDATE-CLEANUP-20261114`。分组前置朗读修复和GitCode交付已完成；全功能压力、布局及辅助朗读计划保留为历史，旧30轮循环不恢复。菜单分类仍为独立待确认任务。
 2. `docs/migration/2026-11-09-user-list-acceptance.md` 保存本轮逐功能验收结论；`docs/migration/2026-10-25-python-csharp-audit.md` 保存迁移问题台账，全文阅读记录仍在 `docs/migration/2026-10-25-python-full-read.md`。
 3. 本文末尾 `FULL-ONCE-20261112` 与 `docs/migration/2026-11-12-all-functions-stress.md` 是本轮全功能测试交接入口；`GROUP-SELECTION-20261112` 保留分组修复证据。旧压力、用户列表修复、U1 验收和 Python 全文阅读均按历史索引追溯，不重启已完成工作。
 
@@ -5684,6 +5684,42 @@ Python 源码只读对照：settings.py 的 save_settings 吞保存异常，因�
 
 - 最终文档差异检查退出0，测试计数不适用；证据final-doc-diff.log、final-doc-diff-result.json。
 
+## ACTIVE-LAUNCH-TARGETS-20261116
+
+- 用户确认按已展示完整计划开始验证。工作树基线为分支`沙河批量打开器`、HEAD `4e8752630de9f4543a888f8bd71711d811eda085`，暂存区为空；448个已跟踪修改文件保留。完整差异、状态、未跟踪清单及501个已有文件哈希在 `artifacts/runs/active_launch_targets_20261116/baseline/`，其中workspace.json记录精确文件集合。计划已落盘；不修改AGENTS.md或已有历史计划，不发布或推送。
+- 静态调用链：BeginLaunch创建活动列表，StartLaunch仍向RunLaunchTaskAsync传原局部列表，RunLaunchBatch又复制整轮目标；Python同一活动列表按批切片。既有主窗口生命周期测试只断言列表修改，缺少实际启动目标断言。本轮先补真实StartLaunch至后台回调的可控时序测试；此条为源码定位，不代替运行RED。
+- 复用四项已有修复：ScheduleTargetTask执行时读取任务目标；StartLaunch保存失败异常反馈；ProcessActionService单次观察快照及补查；SpeechService原生串行锁与状态锁分离/消息失效复核。当前进入新增失败测试，尚无本轮产品验证结论。
+
+- 新增测试首轮 `run-tests.ps1 -Stage red -Filter FullyQualifiedName~ActiveLaunchTargetUpdatesContractTests`：退出1，通过4/失败7/跳过0；取消和全删保护通过，改名/部分删除及三个入口均在实际启动目标数组比较处失败。证据 `artifacts/runs/active_launch_targets_20261116/red/{command.json,test.log,tests.trx,result.json}`。同步门禁未超时、后台已释放并收拢；首轮框架错误未展示具体数组，下一步仅补充断言输出后再核实有效RED，不改产品。
+
+- 有效RED复核 `run-tests.ps1 -Stage red-details -Filter FullyQualifiedName~ActiveLaunchTargetUpdatesContractTests`：退出1，通过4/失败7/跳过0，证据 `artifacts/runs/active_launch_targets_20261116/red-details/{command.json,test.log,tests.trx,result.json}`。改名期望[用户A,用户B-新,用户C]、实际[用户A,用户B,用户C]；部分删除期望[用户A,用户C]、实际仍含用户B。第一批前/批次间及普通、分组、定时接线均捕获同一产品缺陷；同步门禁无超时，取消/全删通过。当前只修复同一会话活动列表传递和整轮复制，并同步每批快照与原位改名/删除，保留已派发批次边界。
+
+- 新增目标更新测试GREEN：`run-tests.ps1 -Stage green -Filter FullyQualifiedName~ActiveLaunchTargetUpdatesContractTests`退出0，通过11/失败0/跳过0。改名/部分删除的原7项RED全部转GREEN，取消/全删、三个共享启动入口及完成后列表清理/按钮恢复/朗读断言保持通过。证据 `artifacts/runs/active_launch_targets_20261116/green/{command.json,test.log,tests.trx,result.json}`。实现仅在MainForm传递活动列表、RunLaunchBatch保留会话列表并逐批快照，MainForm.Lifecycle同一列表短锁内改名/置空；外部启动、等待和UI回调不持锁。当前进入受影响回归。
+
+- 受影响回归 `run-tests.ps1 -Stage affected`退出0，通过236/失败0/跳过0；完整筛选命令及TRX在 `artifacts/runs/active_launch_targets_20261116/affected/{command.json,test.log,tests.trx,result.json}`。覆盖活动/定时目标、普通/分组启动、取消、反馈、生命周期，以及保存失败、进程快照/补查和辅助朗读四项既有修复。下一步C#全量，既有原生审计间歇性风险继续保留。
+
+- C#全量 `run-tests.ps1 -Stage full`退出0，通过731/失败0/跳过0，测试耗时40秒；证据 `artifacts/runs/active_launch_targets_20261116/full/{command.json,test.log,tests.trx,result.json}`。本轮新增目标更新场景与全部现有契约共同通过，既有原生输入审计本次通过但不代表其历史间歇性根因已修复。下一步Python对照、生产源码编译、隔离Release和最终差异/保留核对；不扩大为真实Sandboxie或整体软件验收。
+
+- Python全量对照 `python -m unittest discover -s tests -p test_*.py -v`退出0，通过31/失败0/跳过0；证据 `artifacts/runs/active_launch_targets_20261116/python-full.log`、`python-full-result.json`。Python生产源码未改，缓存位于本轮python-cache；下一步运行原版活动批次方法的隔离行为探针。
+
+- Python原版活动目标行为探针 `python artifacts/runs/active_launch_targets_20261116/probes/python-active-targets.py`退出0，通过8/失败0/跳过0；源码AST直接提取原 `_launch_thread`、改名、删除和取消方法，外部启动回调/等待隔离。第一批前和批次间改名/删除/全删/取消的实际启动目标与C#修复后断言一致；线程由原循环join收拢，未连接正式Sandboxie。证据本轮 `python-active-targets.log`、`python-active-targets-result.json`。原版已派发批次竞争边界仍保留。
+
+- Python启动完成反馈探针 `python tests/probes/launch_done_no_sync_menu_probe.py`退出0，通过1/失败0/跳过0；按钮恢复、状态输出及不在收尾同步重建进程菜单的断言通过。证据 `artifacts/runs/active_launch_targets_20261116/python-launch-done.log`、`python-launch-done-result.json`。下一步源码编译。
+
+- Python生产源码/测试编译 `python -m compileall -q shahe_bulk_launcher 沙河批量打开器.py tests`退出0，测试通过/失败/跳过数不适用；证据 `artifacts/runs/active_launch_targets_20261116/compile.log`、`compile-result.json`。缓存隔离到本轮python-cache。下一步隔离Release构建。
+
+- 隔离Release x64构建退出0，警告0/错误0，测试计数不适用；完整命令与输出为 `artifacts/runs/active_launch_targets_20261116/release-result.json`、`release.log`。生产Core/App、AuditRunner和测试程序集输出到本轮 `test-bin/x64/Release/net48/`；未使用默认输出目录、未停止用户进程。当前进入独立只读代码复核、差异和基线保留检查。
+
+- 全工作树差异检查 `git diff --check`退出0，测试通过/失败/跳过数不适用；证据 `artifacts/runs/active_launch_targets_20261116/diff-check.log`、`diff-check-result.json`。检查包含已有差异，未为通过检查修改历史文件。下一步按本轮baseline核对非任务文件内容及任务差异。
+
+- 基线保留/编码核对退出0：497个非任务既有文件内容哈希保持不变，包含AGENTS.md、旧计划和四项已有修复的非任务文件；未发现非任务已有文件变更。HEAD和空暂存区保持原样，三生产文件及新增测试/计划/结构文档严格UTF8与无替换字符检查通过。证据 `artifacts/runs/active_launch_targets_20261116/preservation-result.json`、`preservation.log`；本轮相对原工作树的源码差异为 `implementation.diff`。计数为文件核对，非测试项数量。
+
+- 最终结果关联检查 `python artifacts/runs/active_launch_targets_20261116/verify-final.py`退出0，通过1/失败0/跳过0；逐项核对有效RED的测试名称在GREEN中全部通过、受影响/全量无失败或跳过、Python/编译/构建/差异/保留结果均有效、已验证生产源码哈希未变。新增csharp/docs文件仅本轮测试和计划，暂存为空；二进制路径及EXE/Core哈希见 `artifacts/runs/active_launch_targets_20261116/final-check-result.json`，输出为 `final-check.log`。
+- 独立只读代码复核通过：逐文件与本轮baseline比较，未发现新增阻塞问题或必须补齐的重要回归缺口。确认三个启动入口汇入共享接线、每会话列表引用保持、锁只覆盖列表操作、数组/列表和非列表直接调用兼容；既有定时目标测试覆盖新测试中定时回调的上游链。复核说明 `artifacts/runs/active_launch_targets_20261116/code-review.md`，审查未运行额外测试或修改文件。
+- 已重新读取活动计划并逐项核对：基线保存、有效RED/GREEN、最小修复、四项既有修复回归、C#全量、Python对照/原方法探针、生产源码编译、隔离Release及差异/保留检查均有证据。本轮单项修复与本地验证完成，无本轮代码待办；旧发布计划保持历史，源码版本未变，未暂存/提交/发布/推送。C#具备既有主窗口运行/退出证据，本轮构建通过，但未启动本轮真实EXE，不把注入式后台回调当作真实Sandboxie或读屏验收；完整真实功能验收和整体迁移仍未完成，已派发批次无法追溯撤回的边界保留。
+
+- 文档收尾差异检查 `git diff --check`退出0，测试通过/失败/跳过数不适用；证据 `artifacts/runs/active_launch_targets_20261116/final-doc-diff.log`、`final-doc-diff-result.json`。顶部摘要已切换为本轮已验证结果，历史记录只追加保留，活动计划本身未改写执行数字。
+
 ## GITHUB-FIXES-20261116
 
 - 用户在本地修复验收后明确要求将本次及上次修复推送GitHub，覆盖先前不推送限制；原活动计划作为修复验证依据保持不改写。本次为后续源码交付：核对远端、隔离组装此前修复与本次修复、分别全量验证/构建/差异检查、列出暂存文件、分提交并正常推送，最后核对远端提交及原工作树保留。GitCode、Release、版本升级不在本轮范围。
@@ -5697,3 +5733,18 @@ Python 源码只读对照：settings.py 的 save_settings 吞保存异常，因�
 - 此前修复提交候选C#全量：`run-tests.ps1 -Stage previous-full`退出0，通过720/失败0/跳过0；隔离远端基线加此前全部已验证源码及锁引用修正，证据 `artifacts/runs/github_fixes_20261116/previous-full/{command.json,test.log,tests.trx,result.json}`。独立只读源码比对确认无远端功能删除，四项旧修复保留；下一步该候选Release构建。
 
 - 此前修复提交候选隔离Release构建退出0，警告0/错误0，测试计数不适用；命令和日志 `artifacts/runs/github_fixes_20261116/previous-release-result.json`、`previous-release.log`。本候选已获得本轮全量和构建证据，准备列明文件后提交；尚未推送。
+
+- 此前修复已在隔离分支形成提交 ca67d7fe61bc832a5451b336e59059bf47fb5f8d，提交/暂存差异检查退出0；完整暂存清单为本轮previous-staged-files.txt和previous-actual-staged.txt，提交输出previous-commit.log。回退命令 git revert ca67d7fe61bc832a5451b336e59059bf47fb5f8d；尚未推送。下一步本次活动目标同步独立提交。
+
+
+- 最终候选源码一致性检查退出0，通过1/失败0/跳过0；144个C#源码/项目文件与主目录已验证版本对照，只有本轮修正的三个依赖锁文件不同，外部包未改。证据 `artifacts/runs/github_fixes_20261116/final-source-check-result.json`。最终全量仍在运行，未提前写通过。
+
+- 最终交付候选C#全量 `run-tests.ps1 -Stage final-full`退出0，通过731/失败0/跳过0；证据 `artifacts/runs/github_fixes_20261116/final-full/{command.json,test.log,tests.trx,result.json}`。这是隔离远端基线加全部已验证修复及锁修正的最终源码，下一步最终隔离Release构建。
+
+- 最终交付候选隔离Release构建退出0，警告0/错误0，测试计数不适用；证据 `artifacts/runs/github_fixes_20261116/final-release-result.json`、`final-release.log`。最终生产程序集输出到本轮test-bin/x64/Release/net48，未覆盖正式输出。下一步Python对照与交付差异检查。
+
+- Python对照首次命令在隔离GitHub源码目录执行返回1：该远端树不包含Python对照tests目录，unittest误发现site-packages的同名tests，10个导入错误（缺pytest）；这是工作目录错误、无有效产品测试，不添加依赖或修改产品。原始输出 `artifacts/runs/github_fixes_20261116/python-full.log`、`python-full-result.json`保留。改在保留Python参照的主目录执行。
+
+- Python对照在正确的主目录执行 `python -m unittest discover -s tests -p test_*.py -v`退出0，通过31/失败0/跳过0；证据本轮python-reference.log、python-reference-result.json，前一无效工作目录记录保留。Python仅为参照，不加入GitHub的C#源码树。
+
+- Python生产源码及测试编译 `python -m compileall -q shahe_bulk_launcher 沙河批量打开器.py tests`退出0，测试计数不适用；证据 `artifacts/runs/github_fixes_20261116/compile.log`、`compile-result.json`。本轮已重新核对原活动计划的验证步骤；推送属于用户随后授权的源码交付，原计划不改写。

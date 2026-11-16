@@ -1,0 +1,10 @@
+{
+  "counters": {
+    "notExecuted": "0",
+    "total": "11",
+    "passed": "4",
+    "failed": "7"
+  },
+  "exitCode": 1,
+  "trx": "D:\\mycodex\\git\\artifacts\\runs\\active_launch_targets_20261116\\red-details\\tests.trx"
+}

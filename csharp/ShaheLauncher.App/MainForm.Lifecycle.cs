@@ -557,7 +557,8 @@ namespace ShaheLauncher.App
 
         public bool RenameSandboxRefsInActiveLaunchByDisplay(IDictionary<string, string> displayRenameMap)
         {
-            if (ActiveLaunchTargets == null || ActiveLaunchTargets.Count == 0 || displayRenameMap == null)
+            IList<string> targets = ActiveLaunchTargets;
+            if (targets == null || targets.Count == 0 || displayRenameMap == null)
             {
                 return false;
             }
@@ -574,14 +575,17 @@ namespace ShaheLauncher.App
             }
 
             bool changed = false;
-            for (int index = 0; index < ActiveLaunchTargets.Count; index++)
+            lock (targets)
             {
-                string name = (ActiveLaunchTargets[index] ?? string.Empty).Trim();
-                string newName;
-                if (name.Length != 0 && lookup.TryGetValue(name, out newName) && newName != ActiveLaunchTargets[index])
+                for (int index = 0; index < targets.Count; index++)
                 {
-                    ActiveLaunchTargets[index] = newName;
-                    changed = true;
+                    string name = (targets[index] ?? string.Empty).Trim();
+                    string newName;
+                    if (name.Length != 0 && lookup.TryGetValue(name, out newName) && newName != targets[index])
+                    {
+                        targets[index] = newName;
+                        changed = true;
+                    }
                 }
             }
 
@@ -590,7 +594,8 @@ namespace ShaheLauncher.App
 
         public bool DeleteSandboxRefsInActiveLaunchByDisplay(IEnumerable<string> namesToDelete)
         {
-            if (ActiveLaunchTargets == null || ActiveLaunchTargets.Count == 0)
+            IList<string> targets = ActiveLaunchTargets;
+            if (targets == null || targets.Count == 0)
             {
                 return false;
             }
@@ -607,22 +612,25 @@ namespace ShaheLauncher.App
 
             bool changed = false;
             bool hasRemainingTargets = false;
-            for (int index = 0; index < ActiveLaunchTargets.Count; index++)
+            lock (targets)
             {
-                string name = (ActiveLaunchTargets[index] ?? string.Empty).Trim();
-                if (name.Length == 0)
+                for (int index = 0; index < targets.Count; index++)
                 {
-                    continue;
-                }
+                    string name = (targets[index] ?? string.Empty).Trim();
+                    if (name.Length == 0)
+                    {
+                        continue;
+                    }
 
-                if (names.Contains(name))
-                {
-                    ActiveLaunchTargets[index] = string.Empty;
-                    changed = true;
-                }
-                else
-                {
-                    hasRemainingTargets = true;
+                    if (names.Contains(name))
+                    {
+                        targets[index] = string.Empty;
+                        changed = true;
+                    }
+                    else
+                    {
+                        hasRemainingTargets = true;
+                    }
                 }
             }
 

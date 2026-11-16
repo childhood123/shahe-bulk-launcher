@@ -1,0 +1,214 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="b139ee94-97a8-45fd-a25a-853e01be9e40" name="Administrator@CHILDHOOD 2026-11-16 10:56:53" runUser="CHILDHOOD\Administrator" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-16T10:56:53.0204100+08:00" queuing="2026-11-16T10:56:53.0204104+08:00" start="2026-11-16T10:56:48.3014740+08:00" finish="2026-11-16T10:56:53.1365395+08:00" />
+  <TestSettings name="default" id="c28dd519-0cf6-4565-a356-f9079a921edf">
+    <Deployment runDeploymentRoot="Administrator_CHILDHOOD_2026-11-16_10_56_53" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="601b0198-8255-400e-a749-cfb406d640a0" testId="0daceffd-4eac-9e70-fa36-c0c0c3e53471" testName="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,False,&quot;delete&quot;)" computerName="CHILDHOOD" duration="00:00:00.0216288" startTime="2026-11-16T10:56:52.8797635+08:00" endTime="2026-11-16T10:56:52.9017048+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="601b0198-8255-400e-a749-cfb406d640a0">
+      <Output>
+        <ErrorInfo>
+          <Message>STA action failed: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: CollectionAssert.AreEqual 失败。Expected starts: [用户A,用户C]; actual: [用户A,用户B,用户C](不同数量的元素。)&#xD;
+   在 Microsoft.VisualStudio.TestTools.UnitTesting.Assert.ThrowAssertFailed(String assertionName, String message) 位置 /_/src/TestFramework/TestFramework/Assertions/Assert.cs:行号 60&#xD;
+   在 Microsoft.VisualStudio.TestTools.UnitTesting.CollectionAssert.AreEqual(ICollection expected, ICollection actual, String message, Object[] parameters) 位置 /_/src/TestFramework/TestFramework/Assertions/CollectionAssert.cs:行号 1163&#xD;
+   在 ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests.&lt;&gt;c__DisplayClass0_0.&lt;PendingBatchesUseMainWindowTargetUpdates&gt;b__0(String root, MainForm form) 位置 D:\mycodex\git\csharp\ShaheLauncher.Tests\ActiveLaunchTargetUpdatesContractTests.cs:行号 116&#xD;
+   在 ShaheLauncher.Tests.MigrationRuntimeTestHelpers.&lt;&gt;c__DisplayClass1_0.&lt;WithForm&gt;b__0() 位置 D:\mycodex\git\csharp\ShaheLauncher.Tests\MigrationRuntimeTestHelpers.cs:行号 36</Message>
+          <StackTrace>   在 ShaheLauncher.Tests.MigrationRuntimeTestHelpers.WithForm(Action`2 action) 位置 D:\mycodex\git\csharp\ShaheLauncher.Tests\MigrationRuntimeTestHelpers.cs:行号 45&#xD;
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0922ce0a-a702-4380-bc14-bb77fee8e9fd" testId="3f12c3a4-2f8d-d42b-7b33-1365a5d3e76d" testName="PendingBatchesUseMainWindowTargetUpdates (&quot;group&quot;,False,&quot;rename&quot;)" computerName="CHILDHOOD" duration="00:00:00.0190975" startTime="2026-11-16T10:56:52.9954548+08:00" endTime="2026-11-16T10:56:53.0144035+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0922ce0a-a702-4380-bc14-bb77fee8e9fd">
+      <Output>
+        <ErrorInfo>
+          <Message>STA action failed: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: CollectionAssert.AreEqual 失败。Expected starts: [用户A,用户B-新,用户C]; actual: [用户A,用户B,用户C](不同数量的元素。)&#xD;
+   在 Microsoft.VisualStudio.TestTools.UnitTesting.Assert.ThrowAssertFailed(String assertionName, String message) 位置 /_/src/TestFramework/TestFramework/Assertions/Assert.cs:行号 60&#xD;
+   在 Microsoft.VisualStudio.TestTools.UnitTesting.CollectionAssert.AreEqual(ICollection expected, ICollection actual, String message, Object[] parameters) 位置 /_/src/TestFramework/TestFramework/Assertions/CollectionAssert.cs:行号 1163&#xD;
+   在 ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests.&lt;&gt;c__DisplayClass0_0.&lt;PendingBatchesUseMainWindowTargetUpdates&gt;b__0(String root, MainForm form) 位置 D:\mycodex\git\csharp\ShaheLauncher.Tests\ActiveLaunchTargetUpdatesContractTests.cs:行号 116&#xD;
+   在 ShaheLauncher.Tests.MigrationRuntimeTestHelpers.&lt;&gt;c__DisplayClass1_0.&lt;WithForm&gt;b__0() 位置 D:\mycodex\git\csharp\ShaheLauncher.Tests\MigrationRuntimeTestHelpers.cs:行号 36</Message>
+          <StackTrace>   在 ShaheLauncher.Tests.MigrationRuntimeTestHelpers.WithForm(Action`2 action) 位置 D:\mycodex\git\csharp\ShaheLauncher.Tests\MigrationRuntimeTestHelpers.cs:行号 45&#xD;
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="4ea21fce-cb33-4320-b7b5-4a747d65a746" testId="e4c4597b-a86f-8332-8191-70aa43ea4976" testName="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,False,&quot;all-delete&quot;)" computerName="CHILDHOOD" duration="00:00:00.0146567" startTime="2026-11-16T10:56:52.9017048+08:00" endTime="2026-11-16T10:56:52.9166646+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4ea21fce-cb33-4320-b7b5-4a747d65a746" />
+    <UnitTestResult executionId="06e4c43a-aac0-4b31-960f-79c2e1fc5f62" testId="79debc07-1ea3-f84d-ba1c-ab1288489bae" testName="PendingBatchesUseMainWindowTargetUpdates (&quot;selected&quot;,False,&quot;rename&quot;)" computerName="CHILDHOOD" duration="00:00:00.0463071" startTime="2026-11-16T10:56:52.9346176+08:00" endTime="2026-11-16T10:56:52.9804930+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="06e4c43a-aac0-4b31-960f-79c2e1fc5f62">
+      <Output>
+        <ErrorInfo>
+          <Message>STA action failed: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: CollectionAssert.AreEqual 失败。Expected starts: [用户A,用户B-新,用户C]; actual: [用户A,用户B,用户C](不同数量的元素。)&#xD;
+   在 Microsoft.VisualStudio.TestTools.UnitTesting.Assert.ThrowAssertFailed(String assertionName, String message) 位置 /_/src/TestFramework/TestFramework/Assertions/Assert.cs:行号 60&#xD;
+   在 Microsoft.VisualStudio.TestTools.UnitTesting.CollectionAssert.AreEqual(ICollection expected, ICollection actual, String message, Object[] parameters) 位置 /_/src/TestFramework/TestFramework/Assertions/CollectionAssert.cs:行号 1163&#xD;
+   在 ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests.&lt;&gt;c__DisplayClass0_0.&lt;PendingBatchesUseMainWindowTargetUpdates&gt;b__0(String root, MainForm form) 位置 D:\mycodex\git\csharp\ShaheLauncher.Tests\ActiveLaunchTargetUpdatesContractTests.cs:行号 116&#xD;
+   在 ShaheLauncher.Tests.MigrationRuntimeTestHelpers.&lt;&gt;c__DisplayClass1_0.&lt;WithForm&gt;b__0() 位置 D:\mycodex\git\csharp\ShaheLauncher.Tests\MigrationRuntimeTestHelpers.cs:行号 36</Message>
+          <StackTrace>   在 ShaheLauncher.Tests.MigrationRuntimeTestHelpers.WithForm(Action`2 action) 位置 D:\mycodex\git\csharp\ShaheLauncher.Tests\MigrationRuntimeTestHelpers.cs:行号 45&#xD;
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="cdf3c128-cbad-48e3-9a40-4fe0b65b70bc" testId="63f95206-d18f-6937-04ea-7f8831e7658c" testName="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,False,&quot;cancel&quot;)" computerName="CHILDHOOD" duration="00:00:00.0168378" startTime="2026-11-16T10:56:52.9166646+08:00" endTime="2026-11-16T10:56:52.9346176+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cdf3c128-cbad-48e3-9a40-4fe0b65b70bc" />
+    <UnitTestResult executionId="a256ca31-b6db-4589-af94-65dc15dd2242" testId="3ac93fb7-102d-7cd2-5791-6e0c4f1a6a17" testName="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,True,&quot;delete&quot;)" computerName="CHILDHOOD" duration="00:00:00.0205111" startTime="2026-11-16T10:56:52.8079542+08:00" endTime="2026-11-16T10:56:52.8289023+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a256ca31-b6db-4589-af94-65dc15dd2242">
+      <Output>
+        <ErrorInfo>
+          <Message>STA action failed: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: CollectionAssert.AreEqual 失败。Expected starts: [用户A,用户C]; actual: [用户A,用户B,用户C](不同数量的元素。)&#xD;
+   在 Microsoft.VisualStudio.TestTools.UnitTesting.Assert.ThrowAssertFailed(String assertionName, String message) 位置 /_/src/TestFramework/TestFramework/Assertions/Assert.cs:行号 60&#xD;
+   在 Microsoft.VisualStudio.TestTools.UnitTesting.CollectionAssert.AreEqual(ICollection expected, ICollection actual, String message, Object[] parameters) 位置 /_/src/TestFramework/TestFramework/Assertions/CollectionAssert.cs:行号 1163&#xD;
+   在 ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests.&lt;&gt;c__DisplayClass0_0.&lt;PendingBatchesUseMainWindowTargetUpdates&gt;b__0(String root, MainForm form) 位置 D:\mycodex\git\csharp\ShaheLauncher.Tests\ActiveLaunchTargetUpdatesContractTests.cs:行号 116&#xD;
+   在 ShaheLauncher.Tests.MigrationRuntimeTestHelpers.&lt;&gt;c__DisplayClass1_0.&lt;WithForm&gt;b__0() 位置 D:\mycodex\git\csharp\ShaheLauncher.Tests\MigrationRuntimeTestHelpers.cs:行号 36</Message>
+          <StackTrace>   在 ShaheLauncher.Tests.MigrationRuntimeTestHelpers.WithForm(Action`2 action) 位置 D:\mycodex\git\csharp\ShaheLauncher.Tests\MigrationRuntimeTestHelpers.cs:行号 45&#xD;
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e3a67349-bf5e-4dc0-aa48-cbf3f7d55566" testId="bed97e9d-1c0c-d974-e088-1de09e6e506d" testName="PendingBatchesUseMainWindowTargetUpdates (&quot;scheduled&quot;,False,&quot;rename&quot;)" computerName="CHILDHOOD" duration="00:00:00.0239594" startTime="2026-11-16T10:56:53.0144035+08:00" endTime="2026-11-16T10:56:53.0433256+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e3a67349-bf5e-4dc0-aa48-cbf3f7d55566">
+      <Output>
+        <ErrorInfo>
+          <Message>STA action failed: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: CollectionAssert.AreEqual 失败。Expected starts: [用户A,用户B-新,用户C]; actual: [用户A,用户B,用户C](不同数量的元素。)&#xD;
+   在 Microsoft.VisualStudio.TestTools.UnitTesting.Assert.ThrowAssertFailed(String assertionName, String message) 位置 /_/src/TestFramework/TestFramework/Assertions/Assert.cs:行号 60&#xD;
+   在 Microsoft.VisualStudio.TestTools.UnitTesting.CollectionAssert.AreEqual(ICollection expected, ICollection actual, String message, Object[] parameters) 位置 /_/src/TestFramework/TestFramework/Assertions/CollectionAssert.cs:行号 1163&#xD;
+   在 ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests.&lt;&gt;c__DisplayClass0_0.&lt;PendingBatchesUseMainWindowTargetUpdates&gt;b__0(String root, MainForm form) 位置 D:\mycodex\git\csharp\ShaheLauncher.Tests\ActiveLaunchTargetUpdatesContractTests.cs:行号 116&#xD;
+   在 ShaheLauncher.Tests.MigrationRuntimeTestHelpers.&lt;&gt;c__DisplayClass1_0.&lt;WithForm&gt;b__0() 位置 D:\mycodex\git\csharp\ShaheLauncher.Tests\MigrationRuntimeTestHelpers.cs:行号 36</Message>
+          <StackTrace>   在 ShaheLauncher.Tests.MigrationRuntimeTestHelpers.WithForm(Action`2 action) 位置 D:\mycodex\git\csharp\ShaheLauncher.Tests\MigrationRuntimeTestHelpers.cs:行号 45&#xD;
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c515d6ab-cd28-42ca-9e38-3817de34fe40" testId="831d3878-35e8-a646-47d7-600086283a60" testName="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,True,&quot;cancel&quot;)" computerName="CHILDHOOD" duration="00:00:00.0159675" startTime="2026-11-16T10:56:52.8468519+08:00" endTime="2026-11-16T10:56:52.8628077+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c515d6ab-cd28-42ca-9e38-3817de34fe40" />
+    <UnitTestResult executionId="1737d12f-5d0d-42e9-98cc-cb0fee94549a" testId="1cdf1c60-6e73-c130-18f0-070023884ae6" testName="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,False,&quot;rename&quot;)" computerName="CHILDHOOD" duration="00:00:00.0165410" startTime="2026-11-16T10:56:52.8628077+08:00" endTime="2026-11-16T10:56:52.8797635+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1737d12f-5d0d-42e9-98cc-cb0fee94549a">
+      <Output>
+        <ErrorInfo>
+          <Message>STA action failed: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: CollectionAssert.AreEqual 失败。Expected starts: [用户A,用户B-新,用户C]; actual: [用户A,用户B,用户C](不同数量的元素。)&#xD;
+   在 Microsoft.VisualStudio.TestTools.UnitTesting.Assert.ThrowAssertFailed(String assertionName, String message) 位置 /_/src/TestFramework/TestFramework/Assertions/Assert.cs:行号 60&#xD;
+   在 Microsoft.VisualStudio.TestTools.UnitTesting.CollectionAssert.AreEqual(ICollection expected, ICollection actual, String message, Object[] parameters) 位置 /_/src/TestFramework/TestFramework/Assertions/CollectionAssert.cs:行号 1163&#xD;
+   在 ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests.&lt;&gt;c__DisplayClass0_0.&lt;PendingBatchesUseMainWindowTargetUpdates&gt;b__0(String root, MainForm form) 位置 D:\mycodex\git\csharp\ShaheLauncher.Tests\ActiveLaunchTargetUpdatesContractTests.cs:行号 116&#xD;
+   在 ShaheLauncher.Tests.MigrationRuntimeTestHelpers.&lt;&gt;c__DisplayClass1_0.&lt;WithForm&gt;b__0() 位置 D:\mycodex\git\csharp\ShaheLauncher.Tests\MigrationRuntimeTestHelpers.cs:行号 36</Message>
+          <StackTrace>   在 ShaheLauncher.Tests.MigrationRuntimeTestHelpers.WithForm(Action`2 action) 位置 D:\mycodex\git\csharp\ShaheLauncher.Tests\MigrationRuntimeTestHelpers.cs:行号 45&#xD;
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e09847ff-d05b-438e-a3e8-bec627b1362e" testId="56754d39-5c26-6bfb-d30f-9f6459fe0471" testName="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,True,&quot;all-delete&quot;)" computerName="CHILDHOOD" duration="00:00:00.0171939" startTime="2026-11-16T10:56:52.8298997+08:00" endTime="2026-11-16T10:56:52.8468519+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e09847ff-d05b-438e-a3e8-bec627b1362e" />
+    <UnitTestResult executionId="ccaf9830-5c42-4b11-823a-d637ec578209" testId="5ab298e2-7498-9e7c-dcbc-bc1ebcfdaa9c" testName="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,True,&quot;rename&quot;)" computerName="CHILDHOOD" duration="00:00:00.7628259" startTime="2026-11-16T10:56:51.6250600+08:00" endTime="2026-11-16T10:56:52.7979812+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ccaf9830-5c42-4b11-823a-d637ec578209">
+      <Output>
+        <ErrorInfo>
+          <Message>STA action failed: Microsoft.VisualStudio.TestTools.UnitTesting.AssertFailedException: CollectionAssert.AreEqual 失败。Expected starts: [用户A,用户B-新,用户C]; actual: [用户A,用户B,用户C](不同数量的元素。)&#xD;
+   在 Microsoft.VisualStudio.TestTools.UnitTesting.Assert.ThrowAssertFailed(String assertionName, String message) 位置 /_/src/TestFramework/TestFramework/Assertions/Assert.cs:行号 60&#xD;
+   在 Microsoft.VisualStudio.TestTools.UnitTesting.CollectionAssert.AreEqual(ICollection expected, ICollection actual, String message, Object[] parameters) 位置 /_/src/TestFramework/TestFramework/Assertions/CollectionAssert.cs:行号 1163&#xD;
+   在 ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests.&lt;&gt;c__DisplayClass0_0.&lt;PendingBatchesUseMainWindowTargetUpdates&gt;b__0(String root, MainForm form) 位置 D:\mycodex\git\csharp\ShaheLauncher.Tests\ActiveLaunchTargetUpdatesContractTests.cs:行号 116&#xD;
+   在 ShaheLauncher.Tests.MigrationRuntimeTestHelpers.&lt;&gt;c__DisplayClass1_0.&lt;WithForm&gt;b__0() 位置 D:\mycodex\git\csharp\ShaheLauncher.Tests\MigrationRuntimeTestHelpers.cs:行号 36</Message>
+          <StackTrace>   在 ShaheLauncher.Tests.MigrationRuntimeTestHelpers.WithForm(Action`2 action) 位置 D:\mycodex\git\csharp\ShaheLauncher.Tests\MigrationRuntimeTestHelpers.cs:行号 45&#xD;
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,False,&quot;rename&quot;)" storage="d:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\release\net48\shahelauncher.tests.dll" id="1cdf1c60-6e73-c130-18f0-070023884ae6">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Application" />
+        <TestCategoryItem TestCategory="Scheduling" />
+      </TestCategory>
+      <Execution id="1737d12f-5d0d-42e9-98cc-cb0fee94549a" />
+      <TestMethod codeBase="D:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\Release\net48\ShaheLauncher.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests" name="PendingBatchesUseMainWindowTargetUpdates" />
+    </UnitTest>
+    <UnitTest name="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,False,&quot;all-delete&quot;)" storage="d:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\release\net48\shahelauncher.tests.dll" id="e4c4597b-a86f-8332-8191-70aa43ea4976">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Application" />
+        <TestCategoryItem TestCategory="Scheduling" />
+      </TestCategory>
+      <Execution id="4ea21fce-cb33-4320-b7b5-4a747d65a746" />
+      <TestMethod codeBase="D:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\Release\net48\ShaheLauncher.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests" name="PendingBatchesUseMainWindowTargetUpdates" />
+    </UnitTest>
+    <UnitTest name="PendingBatchesUseMainWindowTargetUpdates (&quot;group&quot;,False,&quot;rename&quot;)" storage="d:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\release\net48\shahelauncher.tests.dll" id="3f12c3a4-2f8d-d42b-7b33-1365a5d3e76d">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Application" />
+        <TestCategoryItem TestCategory="Scheduling" />
+      </TestCategory>
+      <Execution id="0922ce0a-a702-4380-bc14-bb77fee8e9fd" />
+      <TestMethod codeBase="D:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\Release\net48\ShaheLauncher.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests" name="PendingBatchesUseMainWindowTargetUpdates" />
+    </UnitTest>
+    <UnitTest name="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,True,&quot;all-delete&quot;)" storage="d:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\release\net48\shahelauncher.tests.dll" id="56754d39-5c26-6bfb-d30f-9f6459fe0471">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Application" />
+        <TestCategoryItem TestCategory="Scheduling" />
+      </TestCategory>
+      <Execution id="e09847ff-d05b-438e-a3e8-bec627b1362e" />
+      <TestMethod codeBase="D:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\Release\net48\ShaheLauncher.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests" name="PendingBatchesUseMainWindowTargetUpdates" />
+    </UnitTest>
+    <UnitTest name="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,False,&quot;cancel&quot;)" storage="d:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\release\net48\shahelauncher.tests.dll" id="63f95206-d18f-6937-04ea-7f8831e7658c">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Application" />
+        <TestCategoryItem TestCategory="Scheduling" />
+      </TestCategory>
+      <Execution id="cdf3c128-cbad-48e3-9a40-4fe0b65b70bc" />
+      <TestMethod codeBase="D:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\Release\net48\ShaheLauncher.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests" name="PendingBatchesUseMainWindowTargetUpdates" />
+    </UnitTest>
+    <UnitTest name="PendingBatchesUseMainWindowTargetUpdates (&quot;scheduled&quot;,False,&quot;rename&quot;)" storage="d:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\release\net48\shahelauncher.tests.dll" id="bed97e9d-1c0c-d974-e088-1de09e6e506d">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Application" />
+        <TestCategoryItem TestCategory="Scheduling" />
+      </TestCategory>
+      <Execution id="e3a67349-bf5e-4dc0-aa48-cbf3f7d55566" />
+      <TestMethod codeBase="D:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\Release\net48\ShaheLauncher.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests" name="PendingBatchesUseMainWindowTargetUpdates" />
+    </UnitTest>
+    <UnitTest name="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,True,&quot;cancel&quot;)" storage="d:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\release\net48\shahelauncher.tests.dll" id="831d3878-35e8-a646-47d7-600086283a60">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Application" />
+        <TestCategoryItem TestCategory="Scheduling" />
+      </TestCategory>
+      <Execution id="c515d6ab-cd28-42ca-9e38-3817de34fe40" />
+      <TestMethod codeBase="D:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\Release\net48\ShaheLauncher.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests" name="PendingBatchesUseMainWindowTargetUpdates" />
+    </UnitTest>
+    <UnitTest name="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,True,&quot;delete&quot;)" storage="d:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\release\net48\shahelauncher.tests.dll" id="3ac93fb7-102d-7cd2-5791-6e0c4f1a6a17">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Application" />
+        <TestCategoryItem TestCategory="Scheduling" />
+      </TestCategory>
+      <Execution id="a256ca31-b6db-4589-af94-65dc15dd2242" />
+      <TestMethod codeBase="D:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\Release\net48\ShaheLauncher.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests" name="PendingBatchesUseMainWindowTargetUpdates" />
+    </UnitTest>
+    <UnitTest name="PendingBatchesUseMainWindowTargetUpdates (&quot;selected&quot;,False,&quot;rename&quot;)" storage="d:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\release\net48\shahelauncher.tests.dll" id="79debc07-1ea3-f84d-ba1c-ab1288489bae">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Application" />
+        <TestCategoryItem TestCategory="Scheduling" />
+      </TestCategory>
+      <Execution id="06e4c43a-aac0-4b31-960f-79c2e1fc5f62" />
+      <TestMethod codeBase="D:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\Release\net48\ShaheLauncher.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests" name="PendingBatchesUseMainWindowTargetUpdates" />
+    </UnitTest>
+    <UnitTest name="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,True,&quot;rename&quot;)" storage="d:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\release\net48\shahelauncher.tests.dll" id="5ab298e2-7498-9e7c-dcbc-bc1ebcfdaa9c">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Application" />
+        <TestCategoryItem TestCategory="Scheduling" />
+      </TestCategory>
+      <Execution id="ccaf9830-5c42-4b11-823a-d637ec578209" />
+      <TestMethod codeBase="D:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\Release\net48\ShaheLauncher.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests" name="PendingBatchesUseMainWindowTargetUpdates" />
+    </UnitTest>
+    <UnitTest name="PendingBatchesUseMainWindowTargetUpdates (&quot;direct&quot;,False,&quot;delete&quot;)" storage="d:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\release\net48\shahelauncher.tests.dll" id="0daceffd-4eac-9e70-fa36-c0c0c3e53471">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Application" />
+        <TestCategoryItem TestCategory="Scheduling" />
+      </TestCategory>
+      <Execution id="601b0198-8255-400e-a749-cfb406d640a0" />
+      <TestMethod codeBase="D:\mycodex\git\artifacts\runs\active_launch_targets_20261116\test-bin\x64\Release\net48\ShaheLauncher.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="ShaheLauncher.Tests.ActiveLaunchTargetUpdatesContractTests" name="PendingBatchesUseMainWindowTargetUpdates" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="0daceffd-4eac-9e70-fa36-c0c0c3e53471" executionId="601b0198-8255-400e-a749-cfb406d640a0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3f12c3a4-2f8d-d42b-7b33-1365a5d3e76d" executionId="0922ce0a-a702-4380-bc14-bb77fee8e9fd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e4c4597b-a86f-8332-8191-70aa43ea4976" executionId="4ea21fce-cb33-4320-b7b5-4a747d65a746" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="79debc07-1ea3-f84d-ba1c-ab1288489bae" executionId="06e4c43a-aac0-4b31-960f-79c2e1fc5f62" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="63f95206-d18f-6937-04ea-7f8831e7658c" executionId="cdf3c128-cbad-48e3-9a40-4fe0b65b70bc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3ac93fb7-102d-7cd2-5791-6e0c4f1a6a17" executionId="a256ca31-b6db-4589-af94-65dc15dd2242" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bed97e9d-1c0c-d974-e088-1de09e6e506d" executionId="e3a67349-bf5e-4dc0-aa48-cbf3f7d55566" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="831d3878-35e8-a646-47d7-600086283a60" executionId="c515d6ab-cd28-42ca-9e38-3817de34fe40" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1cdf1c60-6e73-c130-18f0-070023884ae6" executionId="1737d12f-5d0d-42e9-98cc-cb0fee94549a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="56754d39-5c26-6bfb-d30f-9f6459fe0471" executionId="e09847ff-d05b-438e-a3e8-bec627b1362e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5ab298e2-7498-9e7c-dcbc-bc1ebcfdaa9c" executionId="ccaf9830-5c42-4b11-823a-d637ec578209" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="11" executed="11" passed="4" failed="7" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+  </ResultSummary>
+</TestRun>
