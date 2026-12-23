@@ -5133,8 +5133,7 @@ namespace ShaheLauncher.App
 
         private void ShowMessage(string text, string title, MessageBoxIcon icon)
         {
-            LogOperationSafe("提示: " + title + "，" + text);
-            MessageBox.Show(text, title, MessageBoxButtons.OK, icon);
+            DialogMessageService.Show(this, text, title, icon);
         }
 
         private void DisposeApplicationServices()

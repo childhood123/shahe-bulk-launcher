@@ -5755,3 +5755,12 @@ Python 源码只读对照：settings.py 的 save_settings 吞保存异常，因�
 
 - 交付记录差异检查 git diff --check 退出0，测试计数不适用；最后仅提交结构摘要和推送/远端核验文本，源码保持已验证版本。完整清单为artifacts/runs/github_fixes_20261116/delivery-staged-files.txt。
 - 最后暂存检查首次返回2（文档末尾新增空行），未提交/推送；已删除仅末尾多余空行并重新检查，不涉及源码。
+
+## HOTKEY-SAVE-FEEDBACK-20261223
+
+- 失败归因：快捷键设置写入失败后，`MainForm` 的默认 `ShowMessageCallback` 进入 `ShowMessage`，而该方法直接调用 `MessageBox.Show`，绕过了 `DialogMessageService.Handler`；因此测试无法捕获已经产生的“保存失败”提示。
+- RED：`HotkeySaveFeedbackContractTests.MainFormDefaultMessagePathUsesDialogMessageService` 在旧实现上退出1，通过0/失败1/跳过0；证据 `artifacts/runs/hotkey_save_feedback_pr_20261223/targeted/hotkey-save-feedback-red.trx`。
+- 最小修复：`MainForm.ShowMessage` 统一调用 `DialogMessageService.Show(this, text, title, icon)`，删除重复的直接日志调用；显式注入 `ShowMessageCallback` 的调用方保持不变。
+- GREEN：快捷键反馈契约1/1、配置保存回归6/6、设置入口回归4/4，均退出0；证据位于 `artifacts/runs/hotkey_save_feedback_pr_20261223/targeted/`。
+- C# 全量：`dotnet test csharp\\ShaheBulkLauncher.sln --configuration Release --no-restore` 退出0，通过732/失败0/跳过0；TRX 为 `artifacts/runs/hotkey_save_feedback_pr_20261223/full.trx`。
+- 隔离 Release x64 构建：退出0，警告0/错误0；命令输出为 `artifacts/runs/hotkey_save_feedback_pr_20261223/release-build.log`，使用本轮 `BaseOutputPath`，未覆盖默认输出目录。`git diff --check` 退出0。
