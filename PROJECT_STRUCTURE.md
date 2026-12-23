@@ -5764,3 +5764,4 @@ Python 源码只读对照：settings.py 的 save_settings 吞保存异常，因�
 - GREEN：快捷键反馈契约1/1、配置保存回归6/6、设置入口回归4/4，均退出0；证据位于 `artifacts/runs/hotkey_save_feedback_pr_20261223/targeted/`。
 - C# 全量：`dotnet test csharp\\ShaheBulkLauncher.sln --configuration Release --no-restore` 退出0，通过732/失败0/跳过0；TRX 为 `artifacts/runs/hotkey_save_feedback_pr_20261223/full.trx`。
 - 隔离 Release x64 构建：退出0，警告0/错误0；命令输出为 `artifacts/runs/hotkey_save_feedback_pr_20261223/release-build.log`，使用本轮 `BaseOutputPath`，未覆盖默认输出目录。`git diff --check` 退出0。
+- 测试契约根目录与断言鲁棒性修订后重跑：退出0，通过1/失败0/跳过0；证据 `artifacts/runs/hotkey_save_feedback_pr_20261223/targeted/hotkey-save-feedback-green-rerun.trx`。本次只改测试诊断，不改变生产逻辑。
