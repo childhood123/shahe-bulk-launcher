@@ -1796,6 +1796,10 @@ namespace ShaheLauncher.App
             string disabledText,
             Action<bool> afterApply)
         {
+            bool previousValue = getValue();
+            IDictionary<string, object> previousSettings = Settings;
+            bool hadSetting = previousSettings != null && previousSettings.ContainsKey(settingKey);
+            object previousSetting = hadSetting ? previousSettings[settingKey] : null;
             bool newValue = !getValue();
             setValue(newValue);
             if (Settings == null)
@@ -1814,7 +1818,23 @@ namespace ShaheLauncher.App
             bool finalValue = getValue();
             setValue(finalValue);
             Settings[settingKey] = finalValue;
-            SaveSettings();
+            try
+            {
+                SaveSettings();
+            }
+            catch (SettingsSaveException)
+            {
+                setValue(previousValue);
+                Settings = previousSettings;
+                _settingsState.Settings = previousSettings;
+                if (previousSettings != null)
+                {
+                    if (hadSetting) previousSettings[settingKey] = previousSetting;
+                    else previousSettings.Remove(settingKey);
+                }
+                CreateMenuBar();
+                throw;
+            }
             CreateMenuBar();
             SafeSetStatusLabel(finalValue ? enabledText : disabledText);
             return finalValue;
