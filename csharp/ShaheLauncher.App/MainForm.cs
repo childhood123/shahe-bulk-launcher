@@ -1800,6 +1800,18 @@ namespace ShaheLauncher.App
             IDictionary<string, object> previousSettings = Settings;
             bool hadSetting = previousSettings != null && previousSettings.ContainsKey(settingKey);
             object previousSetting = hadSetting ? previousSettings[settingKey] : null;
+            Action<bool> restore = rebuildMenu =>
+            {
+                setValue(previousValue);
+                Settings = previousSettings;
+                _settingsState.Settings = previousSettings;
+                if (previousSettings != null)
+                {
+                    if (hadSetting) previousSettings[settingKey] = previousSetting;
+                    else previousSettings.Remove(settingKey);
+                }
+                if (rebuildMenu) CreateMenuBar();
+            };
             bool newValue = !getValue();
             setValue(newValue);
             if (Settings == null)
@@ -1813,6 +1825,8 @@ namespace ShaheLauncher.App
             }
             catch
             {
+                restore(false);
+                throw;
             }
 
             bool finalValue = getValue();
@@ -1824,15 +1838,7 @@ namespace ShaheLauncher.App
             }
             catch (SettingsSaveException)
             {
-                setValue(previousValue);
-                Settings = previousSettings;
-                _settingsState.Settings = previousSettings;
-                if (previousSettings != null)
-                {
-                    if (hadSetting) previousSettings[settingKey] = previousSetting;
-                    else previousSettings.Remove(settingKey);
-                }
-                CreateMenuBar();
+                restore(true);
                 throw;
             }
             CreateMenuBar();
