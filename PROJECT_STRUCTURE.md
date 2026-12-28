@@ -1,8 +1,8 @@
 # 沙河批量打开器项目结构
 
-## 当前执行摘要（2026-11-16）
+## 当前执行摘要（截至2026-12-28）
 
-- **唯一当前执行计划：** `docs/superpowers/plans/2026-11-16-active-launch-targets.md`，本轮活动目标与后台批次脱节修复及本地验证已完成，计划已逐项核对。有效RED/GREEN、受影响/全量、Python对照、源码编译、隔离Release、独立复核及基线保留证据见文末 `ACTIVE-LAUNCH-TARGETS-20261116`。本次及此前修复已按用户随后授权同步GitHub，主目录已有改动保留；提交、回退和隔离交付验证记录见文末GITHUB-FIXES-20261116。此前4.0.53发布和三项运行时修复计划保留为历史，整体软件验收仍未完成。
+- **唯一当前执行计划：** `docs/superpowers/plans/2026-12-28-dr01-settings-toggle-rollback.md`，本轮按用户确认先修复 `ToggleBooleanSetting` 的 DR-01 写入失败回滚；RED/GREEN、受影响回归、C# 全量、隔离 Release 和差异检查记录见文末 `DR01-SETTINGS-TOGGLE-ROLLBACK-20261228`。DR-02 的 `afterApply` 异常处理另行执行，整体软件验收仍未完成。
 - **当前结论：用户要求的所有功能压测尚未完成。** 本轮已完成大规模进程/存储/服务/界面对象压力、全部现有功能契约分组重复，以及真实计时器、注册表/跨进程配置、内置安装和音频补验；实际数字与原始失败均在末尾。用户明确暂时不便手工操作，先完成其余测试；真实菜单、键盘/托盘、完整读屏、运行中沙盒外部效果及完整UI更新链继续未验收。全局快捷键未找到系统注册接线，Python也仅有窗口加速键，不擅自新增。新交接报告为 `docs/migration/2026-11-13-full-acceptance.md`，入口矩阵为本轮coverage-inventory.md；整体迁移未完成。
 - **最新交付：** GitCode公开绿色包及在线清单现为4.0.53，更新日志为“解决了一些影响使用的bug”，非强制更新。原始4.0.52客户端已实际发现新版，包下载哈希及文案/URL/大小均核对通过；包和清单提交、SHA256、大小仅以文末 `GITCODE-4053-20261115` 为权威。首次原客户端及独立curl清单请求HTTP403，后续原客户端成功，暂时网关失败风险继续保留。
 - **最新更新清理结论：** 此前本地候选中的更新残留及继承工作目录修复已随本次4.0.53一同发布。原始旧版安装候选的清理和保护文件证据仍见 `UPDATE-CLEANUP-FIX-20261114`；本次新版完成包内主窗口烟雾和线上检测/下载校验，未重跑完整替换/重启及UI更新按钮验收。旧“线上包不含清理修复”的描述仅适用于此前4.0.52。
@@ -5755,3 +5755,13 @@ Python 源码只读对照：settings.py 的 save_settings 吞保存异常，因�
 
 - 交付记录差异检查 git diff --check 退出0，测试计数不适用；最后仅提交结构摘要和推送/远端核验文本，源码保持已验证版本。完整清单为artifacts/runs/github_fixes_20261116/delivery-staged-files.txt。
 - 最后暂存检查首次返回2（文档末尾新增空行），未提交/推送；已删除仅末尾多余空行并重新检查，不涉及源码。
+
+## DR01-SETTINGS-TOGGLE-ROLLBACK-20261228
+
+- 计划已按用户确认建立：`docs/superpowers/plans/2026-12-28-dr01-settings-toggle-rollback.md`。首轮 RED 未进入测试执行，因新增测试缺少 `using ShaheLauncher.App` 在编译阶段退出1（CS0246）；该结果是测试夹具错误，不作为产品失败，原始命令和输出暂存于 `artifacts/runs/dr01_settings_toggle_rollback_20261228/red/`。
+- 有效 RED：`ToggleBooleanSettingSaveFailureTests.RememberVolumeSaveFailureRestoresRuntimeAndSettings` 退出1，通过0/失败1/跳过0；已进入 `ToggleBooleanSetting`，配置写入失败后 `ProcessState.RememberVolume` 仍为新值，确认 DR-01。证据 `artifacts/runs/dr01_settings_toggle_rollback_20261228/red-valid/red-valid.trx`。
+- 定向 GREEN：同一测试退出0，通过1/失败0/跳过0；`SaveSettings` 失败后恢复 setter、原 `Settings` 引用/键值和 `_settingsState.Settings`，并重建菜单后重新抛出异常。证据 `artifacts/runs/dr01_settings_toggle_rollback_20261228/green/green.trx`。
+- 受影响配置保存回归：`ConfigSaveReliabilityContractTests` 通过6/失败0/跳过0，`SettingsSaveEntryPointsRuntimeTests` 通过4/失败0/跳过0，均退出0；证据位于 `artifacts/runs/dr01_settings_toggle_rollback_20261228/affected/`。
+- C# 全量：`dotnet test csharp\\ShaheBulkLauncher.sln --configuration Release --no-restore` 退出0，通过732/失败0/跳过0；TRX 为 `artifacts/runs/dr01_settings_toggle_rollback_20261228/full/full.trx`。
+- 隔离 Release x64 构建：退出0，警告0/错误0；使用本轮 `BaseOutputPath`，输出及日志位于 `artifacts/runs/dr01_settings_toggle_rollback_20261228/release/`，未覆盖默认输出目录。
+- 差异检查：`git diff --check` 退出0；本轮隔离 worktree 仅保留 `MainForm.cs`、DR-01 定向测试、计划和项目结构记录，测试生成目录已清理。
